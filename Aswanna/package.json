@@ -1,0 +1,22 @@
+{
+  "name": "aswanna",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "npx concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "test": "node scripts/test-all.cjs",
+    "seed": "npm run seed --workspace=server",
+    "import:activities": "npm run import:activities --workspace=server",
+    "check:sinhala": "node shared/scripts/checkSinhala.js",
+    "evaluate": "npm run evaluate --workspace=server",
+    "test:e2e": "npm run test:e2e --workspace=client",
+    "build:integrated": "npm run build --workspace=client -- --mode integrated"
+  }
+}
