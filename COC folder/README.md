@@ -1,5 +1,14 @@
 # Sri Lanka Agricultural Cost of Cultivation (COC) Predictive Modeling System
 
+
+> Current deployment (reviewed 2026-10-27): `models/best_model_pipeline.pkl`
+> contains an ExtraTrees regressor, version `extratrees_champion_v2`. The
+> GradientBoosting benchmark table below describes an earlier research stage.
+> The base cost service uses regime-stratified multiplicative log-residual
+> intervals; optimizer conformal calibration is a separate method. See
+> [current artifact status](../MODEL_STATUS.md) and [API entrypoints](README_API.md).
+> Historical performance values below have not been reproduced in this review.
+
 **IT4010 Research Project — Machine Learning Pipeline, Explainable AI & Production API**
 
 ---
@@ -34,7 +43,7 @@ flowchart TD
     C -->|build_features.py\nGrouped Time-Series Lags| D[coc_features.csv\nLags & Financial Ratios]
     D -->|deduplicate_and_engineer.py\nForensic Audit & Cleaning| E[coc_features_dedup.csv\n1,021 Clean Records]
     E -->|Filter High/Med Sample Size\nExclude Target Leaks| F[coc_model_ready.csv\n641 rows, 23 crops, 7 features]
-    F -->|train_evaluate_pipeline.py\nLOSO CV & GridSearch| G[best_model_pipeline.pkl\nTuned GradientBoosting]
+    F -->|train_evaluate_pipeline.py\nLOSO CV & GridSearch| G[best_model_pipeline.pkl\nExtraTrees Deployment]
     G -->|predict_with_intervals.py\nMultiplicative Intervals & SHAP| H[Inference Engine\nCalibrated Intervals + Explainability]
     H -->|prediction_api.py\nFastAPI Production Service| I[REST API Endpoints\n/predict, /health, /metadata]
 ```
@@ -142,9 +151,9 @@ Built using `sklearn.pipeline.Pipeline` with `TransformedTargetRegressor(func=np
   - `OneHotEncoder(handle_unknown='ignore', sparse_output=False)`
 
 #### Validation Strategy: Leave-One-Season-Out (LOSO) Cross-Validation
-Rather than random train-test splitting (which creates temporal leakage), we implemented **Leave-One-Season-Out (LOSO) Cross-Validation** over the 11 calendar years (2014 to 2024). In each fold, 10 years served as training and the unseen calendar year served as testing—simulating real-world forward deployment.
+Rather than random train-test splitting (which creates temporal leakage), we implemented **Leave-One-Season-Out (LOSO) Cross-Validation** over the 11 calendar years (2014 to 2024). In each fold, 10 years served as training and the unseen calendar year served as testing. This held-out-fold protocol is not forward-only if training includes years later than the held-out year; see the separate rolling-origin evaluations.
 
-#### Benchmark Model Comparison
+#### Historical GradientBoosting-Stage Benchmark Comparison
 
 | Model | CV MAE (LKR) | CV RMSE (LKR) | CV $R^2$ Score | Notes |
 |---|---|---|---|---|
@@ -152,7 +161,7 @@ Rather than random train-test splitting (which creates temporal leakage), we imp
 | **Ridge Regression** | Rs 55,200 | Rs 104,110 | 0.8351 | Linear with L2 penalty |
 | **Random Forest Regressor** | Rs 54,120 | Rs 106,850 | 0.8263 | Ensemble trees |
 | **Gradient Boosting (Default)** | Rs 52,340 | Rs 101,230 | 0.8441 | Sequential boosting |
-| **Gradient Boosting (Tuned)** ⭐ | **Rs 50,566.2** | **Rs 98,349.5** | **0.8528** | **Best Champion Model** |
+| **Gradient Boosting (Tuned)** ⭐ | **Rs 50,566.2** | **Rs 98,349.5** | **0.8528** | **Historical stage winner** |
 
 - **Optimal Hyperparameters**: `n_estimators=100`, `learning_rate=0.05`, `max_depth=3`, `subsample=0.8`, `min_samples_split=5`.
 - **Improvement**: Tuned Gradient Boosting reduced Mean Absolute Error by **68.3%** compared to baseline.
@@ -243,7 +252,13 @@ The system is encapsulated within a production-grade FastAPI service.
 
 ---
 
-## 4. API Endpoints Reference
+## 4. Historical Standalone API Examples
+
+These archived examples retain the former `gb_tuned_v1` identifiers and numeric
+results. They are not current runtime responses. Use [README_API.md](README_API.md)
+for the current entrypoints and contracts. The `best_model_pipeline.pkl` filename
+was reused for the ExtraTrees deployment; old benchmark results do not establish
+the identity or accuracy of the file now stored under that name.
 
 ### 1. `POST /predict`
 Predicts cultivation cost per acre with multiplicative intervals and SHAP feature drivers.
@@ -336,7 +351,7 @@ COC folder/
 │       ├── ablation_results.csv
 │       └── baselines.csv
 ├── models/                    # Serialized model pipelines
-│   ├── best_model_pipeline.pkl       # Production champion (GradientBoosting)
+│   ├── best_model_pipeline.pkl       # Deployed ExtraTrees pipeline
 │   └── best_deep_model_pipeline.pkl  # Best deep benchmark (TabNet)
 ├── figures/                   # Diagnostic plots, calibration curves, and benchmark charts
 │   ├── feature_importances.png
@@ -370,7 +385,7 @@ COC folder/
 
 ## 6. How to Run the System
 
-### 1. Launching the API Server
+### 1. Launching the standalone cost API (historical interface)
 ```powershell
 python -m uvicorn prediction_api:app --host 0.0.0.0 --port 8000
 ```

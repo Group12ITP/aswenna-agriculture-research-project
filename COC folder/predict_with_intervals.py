@@ -17,6 +17,7 @@ and directional impact (+ / -).
 import sys
 from pathlib import Path
 import json
+from threading import Lock
 import numpy as np
 import pandas as pd
 import scipy.stats as stats
@@ -93,6 +94,7 @@ FEATURE_COLUMN_MAPPING = {
 _CACHED_MODEL = None
 _CACHED_EXPLAINER = None
 _CACHED_FEAT_NAMES = None
+_EXPLAINER_LOCK = Lock()
 
 
 def get_model():
@@ -108,23 +110,25 @@ def get_model():
 def get_explainer():
     """Load or return the cached SHAP TreeExplainer and transformed feature names."""
     global _CACHED_EXPLAINER, _CACHED_FEAT_NAMES
-    if _CACHED_EXPLAINER is None:
-        model = get_model()
-        pipeline = model.regressor_
-        reg = pipeline.named_steps['regressor']
-        
-        if HAS_SHAP:
-            _CACHED_EXPLAINER = shap.TreeExplainer(reg)
-        else:
-            _CACHED_EXPLAINER = "FALLBACK"
-            
-        # Extract feature names
-        sample_df = pd.read_csv(DATA_PATH, nrows=50)
-        _CACHED_FEAT_NAMES = get_feature_names(
-            build_preprocessor('full', random_state=42), 
-            sample_df[FEATURES], 
-            np.log1p(sample_df['Total_Cost_Incl_Imputed'])
-        )
+    with _EXPLAINER_LOCK:
+        if _CACHED_EXPLAINER is None:
+            model = get_model()
+            pipeline = model.regressor_
+            reg = pipeline.named_steps['regressor']
+
+            if HAS_SHAP:
+                explainer = shap.TreeExplainer(reg)
+            else:
+                explainer = "FALLBACK"
+
+            # Extract feature names
+            sample_df = pd.read_csv(DATA_PATH, nrows=50)
+            feature_names = get_feature_names(
+                build_preprocessor('full', random_state=42),
+                sample_df[FEATURES],
+                np.log1p(sample_df['Total_Cost_Incl_Imputed'])
+            )
+            _CACHED_EXPLAINER, _CACHED_FEAT_NAMES = explainer, feature_names
     return _CACHED_EXPLAINER, _CACHED_FEAT_NAMES
 
 

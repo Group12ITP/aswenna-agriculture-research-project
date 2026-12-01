@@ -1,217 +1,136 @@
-# Agricultural Cultivation Cost Prediction REST API
+# Cultivation Cost and Integrated Application API
 
-Production-ready FastAPI prediction service for **IT4010 SO1: Intelligent Decision Support System for Agricultural Production Cost Prediction**.
+Current contracts reviewed 2026-10-27. The workspace has two similarly named
+`prediction_api.py` files. Choose the entrypoint deliberately.
 
-This API wraps the trained gradient boosting pipeline (`best_model_pipeline.pkl`), providing point cost estimates, calibrated multiplicative prediction intervals in log-space, and local SHAP feature attributions.
+## Integrated application
 
----
+From the workspace root:
 
-## 1. Installation
-
-Install required dependencies:
-
-```bash
-pip install fastapi uvicorn pydantic requests
+```powershell
+python -m uvicorn prediction_api:app --host 127.0.0.1 --port 8000
 ```
 
-*(Note: `shap`, `scikit-learn`, `pandas`, and `numpy` should already be present from model training).*
+The root alias imports `profit_engine.api:app`. Its API is used by
+`profit_engine/frontend`; Vite proxies `/api` and `/health` to port 8000.
+Swagger is available at `http://127.0.0.1:8000/docs`.
 
----
+| Method | Path | Contract |
+| --- | --- | --- |
+| GET | `/health` | Inspect `cost_model_loaded` and `price_forecaster_loaded`; a responding API does not establish every model is available |
+| GET | `/api/metadata` | Survey-derived catalogs/profiles and logistics metadata |
+| POST | `/api/cost/predict` | Base cost plus yield/acreage scenario adjustments |
+| POST | `/api/optimizer/benchmark` | Optimizer comparison of reported full economic cost, LKR/acre |
+| GET | `/api/price/vegetables` | Retail commodity catalog |
+| GET | `/api/price/forecast` | Retail forecast plus history; query `vegetable`, `horizon`, `model` |
+| POST | `/api/advisory-predict` | Illustrative production, price, logistics, and selling-channel scenario |
 
-## 2. Server Startup
+### Cost request example
 
-Launch the development server with hot-reload enabled:
-
-```bash
-uvicorn prediction_api:app --reload --port 8000
-```
-
-The service will start on `http://localhost:8000`. 
-Interactive Swagger API documentation is automatically accessible at:
-- **Swagger UI**: `http://localhost:8000/docs`
-- **ReDoc**: `http://localhost:8000/redoc`
-
----
-
-## 3. API Endpoints & cURL Examples
-
-### A. Health Check: `GET /health`
-Returns service status, model version, pipeline load verification, and server uptime.
-
-```bash
-curl -X GET "http://localhost:8000/health"
-```
-
-**Response (200 OK):**
 ```json
 {
-    "status": "ok",
-    "model_version": "gb_tuned_v1",
-    "pipeline_loaded": true,
-    "uptime_seconds": 128
+  "crop": "Tomato",
+  "district": "Badulla",
+  "season": "Maha",
+  "irrigation_type": "Irrigated",
+  "year_start": 2026,
+  "usd_lkr_rate": 310.0,
+  "acreage": 2.0,
+  "custom_yield_kg": null
 }
 ```
 
----
+Send this body to `/api/cost/predict`. `custom_yield_kg`, when present, is
+**kg/acre**, not the farm's total harvest. The exchange rate is a supplied
+scenario input; this example does not establish a current market rate.
 
-### B. Metadata Discovery: `GET /metadata`
-Returns supported categories (23 crops, 25 districts, water regimes, seasons) dynamically extracted from `coc_model_ready.csv` along with training hyperparameters.
+Important response fields:
 
-```bash
-curl -X GET "http://localhost:8000/metadata"
-```
+- `base_planning_cost_per_acre`: unadjusted model estimate, LKR/acre.
+- `predicted_cost_incl_imputed_per_acre`: scenario-adjusted economic cost per acre.
+- `total_cost_incl_imputed`: full-farm economic cost.
+- `total_cost_excl_cash`: approximate cash cost using the crop survey ratio.
+- `interval_80`: base model interval in LKR/acre, before yield and acreage adjustments.
+- `cost_breakdown`: historical component allocations rather than separately predicted amounts.
 
-**Response (200 OK):**
+The base interval method is a regime-stratified multiplicative log-residual
+interval, not the optimizer's conformal method. See [MODEL_STATUS.md](../MODEL_STATUS.md).
+
+### Benchmark request example
+
 ```json
 {
-    "model_version": "gb_tuned_v1",
-    "crops_supported": [
-        "Big Onion", "Bitter Gourd", "Black Gram", "Brinjal", "Cabbage", "Capsicum",
-        "Carrot", "Cowpea", "Gingelly", "Green Chilli", "Green Gram", "Groundnut",
-        "Kurakkan", "Maize", "Manioc", "Paddy", "Pole Bean", "Potato", "Pumpkin",
-        "Red Onion", "Soybean", "Sweet Potato", "Tomato"
-    ],
-    "districts_supported": [
-        "Ampara", "Ampara (East)", "Ampara (West)", "Anuradhapura", "Badulla",
-        "Batticaloa", "Gampaha", "Hambantota", "Jaffna", "Kalutara", "Kandy",
-        "Kurunegala", "Mahaweli System B", "Mahaweli System C", "Mahaweli System H",
-        "Mannar", "Matale", "Monaragala", "Nuwara Eliya", "Polonnaruwa", "Puttalam",
-        "Trincomalee", "Udawalawa", "Vavuniya", "Whole Island"
-    ],
-    "seasons_supported": ["Maha", "Yala"],
-    "irrigation_types_supported": ["Irrigated", "Rainfed", "Unspecified"],
-    "training_year_range": [2014, 2025],
-    "training_usd_lkr_mean": 217.03,
-    "low_confidence_threshold_pct": 30
+  "crop": "Tomato",
+  "district": "Badulla",
+  "season": "Maha",
+  "irrigation_type": "Irrigated",
+  "reported_cost": 600000,
+  "area_acres": 2,
+  "reference_year": 2026,
+  "usd_lkr_rate": 310.0
 }
 ```
 
----
+Send to `/api/optimizer/benchmark`. `reported_cost` is **economic LKR/acre**,
+including imputed resources; do not submit a cash-only total as the same measure.
+`classification` is `below`, `inside`, or `above` the benchmark interval. It does
+not identify the cause of a difference or prescribe input reductions.
 
-### C. Cost Prediction & Intervals: `POST /predict`
-Generates full economic cost prediction (`predicted_cost`), multiplicative 80% prediction interval (`interval_low`, `interval_high`), macroeconomic risk assessment (`low_confidence`), and the top 3 SHAP drivers.
+`interval_low/high` are LKR/acre; `interval_total_low_lkr/high_lkr` are full-farm
+amounts. `typical_cost_per_acre_lkr` is per acre, while the retained
+`typical_cost_estimate_lkr` field is a farm total. Coverage and bias notes should
+be shown with the result. Custom-yield/scale adjustments are separate from this
+base-model benchmark.
 
-```bash
-curl -X POST "http://localhost:8000/predict" \
-     -H "Content-Type: application/json" \
-     -d '{
-       "district": "Nuwara Eliya",
-       "crop": "Potato",
-       "season": "Maha",
-       "irrigation_type": "Irrigated",
-       "year_start": 2024,
-       "usd_lkr_rate": 301.68,
-       "prev_season_cost": 810000.0
-     }'
-```
+### Price and advisory semantics
 
-**Response (200 OK):**
+Price requests use the commodity catalog name, e.g.
+`/api/price/forecast?vegetable=Tomato%20No1.&horizon=4&model=selected`.
+Supported horizons are 1, 4, 8, 12; model options are `selected`, `naive`, and
+`seasonal_mean_4yr`. Forecasts are retail references, not current wholesale quotes.
+The price response's 95% interval is null because it is not calibrated.
+
+Advisory requests accept the cost context plus logistics and optional
+`custom_market_price` (quoted LKR/kg) and `custom_buyer_price` (farm gate offer).
+Without a market quote, revenue uses an explicitly labelled retail proxy.
+Without a buyer offer, the collector reference is a historical crop-level median.
+Responses include `evidence`, price basis, origin/target dates, and stale-date
+flags. Profit is illustrative and `channel_decision.preferred_channel` is null;
+no validated selling recommendation is returned.
+
+### Coverage errors and unavailable models
+
+All three unified cost-related endpoints validate the exact
+crop/district/season/irrigation combination against the loaded survey rows.
+An unobserved combination returns HTTP 422 with:
+
 ```json
 {
-    "request_id": "f676e0c1-ba71-4f65-a41e-c93e35ff8fce",
-    "timestamp": "2026-09-24T15:12:07.859745+00:00",
-    "predicted_cost": 872879.3,
-    "interval_low": 628576.4,
-    "interval_high": 1212132.9,
-    "low_confidence": true,
-    "top_drivers": [
-        {
-            "feature": "Prev_Season_Total_Cost_Incl_Imputed",
-            "contribution_pct": 65.4,
-            "direction": "+"
-        },
-        {
-            "feature": "Crop",
-            "contribution_pct": 16.0,
-            "direction": "+"
-        },
-        {
-            "feature": "Year_Start",
-            "contribution_pct": 7.8,
-            "direction": "+"
-        }
-    ],
-    "model_version": "gb_tuned_v1"
+  "detail": {
+    "code": "NOT_OBSERVED",
+    "message": "This crop, district, season, and irrigation combination is not observed in the cost survey records. Your location has not been changed. This does not establish agricultural suitability.",
+    "supported_options": []
+  }
 }
 ```
 
----
+`supported_options` contains observed district/season/irrigation records for
+that crop when available. No district substitution is performed. General input
+validation also returns HTTP 422; unavailable inference returns HTTP 503.
+Failed cost/price inference is not replaced with fabricated uncertainty ranges.
 
-## 4. Full POST /predict Schema Reference
+## Standalone cost research API
 
-### Request Body Schema
+`COC folder/prediction_api.py` retains the historical `/predict`, `/metadata`, and
+`/health` interface. Start it separately from the root on a different port:
 
-| Field | Type | Required | Constraints | Description |
-|:---|:---:|:---:|:---|:---|
-| `district` | `string` | **Yes** | Must be in `districts_supported` (25 regions) | Cultivation location (e.g. `"Nuwara Eliya"`, `"Kandy"`, `"Ampara (East)"`) |
-| `crop` | `string` | **Yes** | Must be in `crops_supported` (23 crops) | Target commercial crop (e.g. `"Potato"`, `"Paddy"`, `"Maize"`) |
-| `season` | `string` | **Yes** | `"Maha"` or `"Yala"` | Agrarian season (`Maha` = wet, `Yala` = dry) |
-| `irrigation_type` | `string` | **Yes** | `"Irrigated"`, `"Rainfed"`, or `"Unspecified"` | Water regime |
-| `year_start` | `integer`| **Yes** | $2014 \le \text{year} \le 2025$ | Calendar year cultivation commenced |
-| `usd_lkr_rate` | `float`  | **Yes** | $100.0 \le \text{rate} \le 400.0$ | Annual average LKR/USD foreign exchange rate |
-| `prev_season_cost`| `float` / `null` | No | $\ge 0.0$ or `null` | Prior season cultivation cost in LKR (pass `null` for new crops) |
-
-### Response Body Schema
-
-| Field | Type | Description |
-|:---|:---:|:---|
-| `request_id` | `string` (UUID4) | Unique identifier generated for the transaction |
-| `timestamp` | `string` (ISO-8601 UTC) | Request processing timestamp |
-| `predicted_cost` | `float` (LKR/acre) | Point estimate of total cultivation cost including imputed costs |
-| `interval_low` | `float` (LKR/acre) | Lower bound of the 80% prediction interval (strictly $> 0$) |
-| `interval_high` | `float` (LKR/acre) | Upper bound of the 80% prediction interval |
-| `low_confidence` | `boolean` | `true` if `usd_lkr_rate` deviates $>30\%$ from training mean (217.03), triggering 1.5× interval widening |
-| `top_drivers` | `array[object]` | Top 3 features ranked by relative SHAP contribution percentage |
-| `top_drivers[].feature` | `string` | Name of the driving feature |
-| `top_drivers[].contribution_pct` | `float` | Relative percentage impact ($\frac{|\phi_j|}{\sum |\phi_k|} \times 100\%$) |
-| `top_drivers[].direction` | `string` | `"+"` (cost-increasing) or `"-"` (cost-decreasing) |
-| `model_version` | `string` | Deployment identifier (`"gb_tuned_v1"`) |
-
----
-
-## 5. HTTP Error Code Reference
-
-| Status Code | Reason | Cause & Resolution |
-|:---|:---|:---|
-| **`200 OK`** | Success | Request was valid; predictions, intervals, and SHAP drivers computed successfully. |
-| **`422 Unprocessable Entity`** | Validation Error | Input violated schema constraints (e.g., unsupported crop, year outside 2014–2025, negative cost). The response contains detailed field-level error messages. |
-| **`500 Internal Server Error`** | Server Error | Unhandled pipeline exception during preprocessing or inference. Check server console logs. |
-
-### Example 422 Validation Error Response
-```json
-{
-    "detail": [
-        {
-            "type": "value_error",
-            "loc": ["body", "crop"],
-            "msg": "Value error, Crop 'Avocado' is not supported. Supported crops (23): ['Big Onion', ...]",
-            "input": "Avocado"
-        }
-    ]
-}
+```powershell
+python -m uvicorn prediction_api:app --app-dir "COC folder" --host 127.0.0.1 --port 8001
 ```
 
----
-
-## 6. Audit Logging (`predictions.log`)
-
-Every inference request is automatically appended as a JSON line to `predictions.log` in the root workspace directory for full regulatory and traceability compliance:
-
-```json
-{"request_id": "f676e0c1-ba71-4f65-a41e-c93e35ff8fce", "timestamp": "2026-09-24T15:12:07.859745+00:00", "input": {"district": "Nuwara Eliya", "crop": "Potato", "season": "Maha", "irrigation_type": "Irrigated", "year_start": 2024, "usd_lkr_rate": 301.68, "prev_season_cost": 810000.0}, "output": {"request_id": "f676e0c1-ba71-4f65-a41e-c93e35ff8fce", "timestamp": "2026-09-24T15:12:07.859745+00:00", "predicted_cost": 872879.3, "interval_low": 628576.4, "interval_high": 1212132.9, "low_confidence": true, "top_drivers": [{"feature": "Prev_Season_Total_Cost_Incl_Imputed", "contribution_pct": 65.4, "direction": "+"}, {"feature": "Crop", "contribution_pct": 16.0, "direction": "+"}, {"feature": "Year_Start", "contribution_pct": 7.8, "direction": "+"}], "model_version": "gb_tuned_v1"}}
-```
-
----
-
-## 7. Troubleshooting & FAQ
-
-1. **Slow First Request (SHAP / Numba JIT Warm-up)**:
-   - *Symptom*: The initial inference request takes ~1–2 seconds, while subsequent requests complete in < 25 ms.
-   - *Resolution*: The service lifespan hook automatically executes a warm-up inference during startup. If reload triggers a cold restart, the first query compiles the tree explainer; subsequent calls are fast.
-2. **Missing Crop / District (HTTP 422)**:
-   - *Cause*: A user requested a commodity like `Avocado` or `Beetroot` (which only had 1 record in the dataset and was excluded during 'High'/'Medium' tier filtering).
-   - *Resolution*: Query `GET /metadata` to retrieve the current catalog of supported agricultural commodities.
-3. **CORS Rejection from Frontend**:
-   - *Resolution*: CORS is pre-configured to allow `http://localhost:3000` (Next.js/React) and `http://localhost:5173` (Vite). If your client runs on a different port, update the `allow_origins` array in `prediction_api.py`.
-4. **Model Version Mismatch**:
-   - Verify `GET /health` returns `"model_version": "gb_tuned_v1"` and `"pipeline_loaded": true`. If `pipeline_loaded` is `false`, ensure `best_model_pipeline.pkl` exists in the application root directory.
+Its request uses fields such as `prev_season_cost`, unlike the integrated
+scenario contract. The unified API's coverage guards and response fields should
+not be assumed for this legacy service. Consult its Swagger at
+`http://127.0.0.1:8001/docs` and the source before using it independently.
+Both services import the current cost inference module; older documentation
+showing `gb_tuned_v1` does not identify the current deployed artifact.

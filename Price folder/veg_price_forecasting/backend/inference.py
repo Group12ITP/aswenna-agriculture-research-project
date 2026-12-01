@@ -225,6 +225,11 @@ class ForecasterService:
         v_df = self.df_long[self.df_long["product_name"] == veg_clean].sort_values("week_index")
         if weeks > 0:
             v_df = v_df.tail(weeks)
+        # Missing bulletin observations are data gaps, not serializable NaN
+        # prices or zero-price observations. Keep the requested date window.
+        observed = np.isfinite(pd.to_numeric(v_df['price_lkr'], errors='coerce'))
+        missing_observations = int((~observed).sum())
+        v_df = v_df[observed]
             
         history_list = [
             {
@@ -240,6 +245,7 @@ class ForecasterService:
             "category": match["category"],
             "unit": match["unit"],
             "total_weeks": len(history_list),
+            "missing_observations": missing_observations,
             "history": history_list
         }
 

@@ -1,5 +1,14 @@
 # Sri Lankan Market Vegetable Price Forecasting Pipeline
 
+> Deployment clarification (2026-10-27): the integrated application forecasts
+> retail prices, not economic centre wholesale quotations. Its selected artifacts
+> are Lasso (h=1), AutoARIMA (h=4), CatBoost (h=8), and Transformer (h=12).
+> The reviewed origin is 2026-08-25 and runtime can serve a precomputed cache.
+> Nominal 80% intervals use category multipliers; 95% intervals are unavailable.
+> Model file hashes were verified, but accuracy and cache provenance were not
+> re-evaluated in this review. See [current model status](../../MODEL_STATUS.md).
+
+
 A research-grade, reproducible, multi-horizon time-series forecasting framework designed to predict weekly market prices of vegetables in Sri Lanka (2017–2026), quantify forecast uncertainty via conformal prediction, and estimate farmer profit margins against crop production costs for thesis research.
 
 ---
