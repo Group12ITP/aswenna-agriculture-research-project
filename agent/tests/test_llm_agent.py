@@ -54,14 +54,15 @@ def test_estimate_cost_derived_fields():
         area_acres=1.0,
     )
     assert res["status"] == "success"
-    # Derived from output_schema.json
-    assert "typical_cost_estimate_lkr" in res
-    assert "cost_reading_note" in res
-    assert "interval_low" in res
-    assert "interval_high" in res
-    assert "break_even_price_adjusted_lkr_kg" in res
-    assert "margin_status" in res
-    assert res["margin_status"] == "cost_only"  # Paddy is Tier B
+    assert res["engine"] == "cost_estimator"
+    assert res["interval_coverage_percent"] == 80
+    interval = res["engine_response"]["total_cost_interval_80"]
+    assert res["interval_low"] == interval["low"]
+    assert res["interval_high"] == interval["high"]
+    assert res["interval_low"] > 0
+    assert res["interval_high"] >= res["interval_low"]
+    assert "break_even_price_adjusted_lkr_kg" not in res
+    assert "margin_status" not in res
     assert res['predicted_cost']['economic_cost_lkr'] > 0
     assert res['predicted_cost']['cash_cost_lkr'] > 0
     assert res['predicted_cost']['economic_cost_lkr'] == pytest.approx(
