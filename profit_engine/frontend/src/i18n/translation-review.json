@@ -1,0 +1,3230 @@
+{
+  "si": [
+    {
+      "key": "-LKR",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "(Rs {0})",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "(Rs/ac)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "[Aswenna Dev Check FAIL] Missing 3D crop configs in registry: {0}",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "[Aswenna Dev Check PASS] All {0} crops verified with unique 3D visual architectures.",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "[Aswenna Dev Check WARNING] Crops '{0}' and '{1}' share identical 3D config signatures! Each crop must be visually distinct.",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "{0} ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0} kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0} kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0}: {1}% (LKR {2})",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0}px",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0}px {1}px",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "% CV)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Cost of cultivation draft</title><style>body{font:13px Georgia;color:#173b2a;max-width:1000px;margin:32px auto;padding:20px}h1{font-size:32px}h2{font-size:20px}h3{font-size:14px}article{border-top:2px solid #173b2a;padding-top:16px;margin-top:40px}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:11px}td,th{padding:6px;border-bottom:1px solid #d9e0da;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}p{line-height:1.6}button{padding:10px 16px}@media print{button{display:none}article{break-before:page;border:0;margin:0}body{margin:0;padding:0}table{font-size:9px}td,th{padding:4px}}</style><h1>Cost of cultivation</h1><p>",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 12px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 14px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 14px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 16px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 20px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 6px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 6px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 8px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 1px 4px rgba(37,99,235,0.4)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 2px 10px rgba(0,0,0,0.3)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 2px 6px rgba(0,0,0,0.04)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 2px 8px rgba(0,0,0,0.15)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 4px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 8px 20px -4px {0}30",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 8px 32px rgba(16, 185, 129, 0.5), 0 0 50px rgba(245, 158, 11, 0.25)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "0.25 ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1. Cultivation Season",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1. Eco-Friendly Biological & Cultural Control",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1.0 ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1.5px solid #059669",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "10.5–12.5 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "10.5–12.5 km/L (Diesel)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1000 kg/ac (2500 kg/ha)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1000 kg/ac (2500 kg/ha). Seed tuber size: 28-55 mm. Having more than 5-6 active suckers of 2-3 cm in height.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "10cm x 10cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "10px 0 0 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "10px 12px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "10px 14px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "10px 16px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "10px 24px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "12 kg/ac (30 kg/ha)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "12px 14px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "12px 16px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "12px 28px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "14-16 kg/ac (35-40 kg/ha)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "14px 18px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "14px 28px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "14px 32px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "15cm x 15cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "16–18 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "16–18 km/L (Diesel)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "16.5–18.5 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "16.5–18.5 km/L (Petrol)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "16px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "18px 42px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px 5px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px 6px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid {0}30",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid {0}40",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #10b981",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #86efac",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #a7f3d0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #cbd5e1",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #e2e8f0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #fde047",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #fde68a",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(16, 185, 129, 0.25)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(16, 185, 129, 0.3)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255, 255, 255, 0.06)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255, 255, 255, 0.08)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255, 255, 255, 0.1)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255, 255, 255, 0.12)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255, 255, 255, 0.15)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255,255,255,0.06)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255,255,255,0.08)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255,255,255,0.1)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255,255,255,0.15)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255,255,255,0.6)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid transparent",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid var(--home-border)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "2 kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "2.0 ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "20–24 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "20px 32px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "22 kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "22.5 cm x 15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "22.5 cm x 22.5 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "24px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "24px 22px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "26–29 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "26–29 km/L (Diesel)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "26–29 km/L (Petrol)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "2px 0 0 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "2px 7px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "2px 8px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "2px solid #059669",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "2px solid #ffffff",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "3 kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "3.0 ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "30 cm x 15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "30 kg/ha",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "30 x 10 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "30 X 10-15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "30 x 15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "300 cm x 75 cm x 15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "32px 16px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "3px 0 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "3px 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "3px 8px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4.0 ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "4.5–5.5 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "4.5–5.5 km/L (Diesel)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "40 x 5 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "400 g/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "45 x 15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "464 Weekly Bulletins (2017–2026)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "4px 0 0 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px 0 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px 0 12px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px 0 2px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px 8px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px solid #059669",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "5.0 ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "50-60 kg/ha",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "575 kg/ha (232.7 kg/ac) at Rs. 120/kg for commercial bulb production (10cm x 10cm spacing).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "5px 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "5px 12px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "5px 8px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "6,850 kg / acre",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "60 x 10 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "6px 0 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "6px 0 24px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "6px 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "6px 12px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "6px 14px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "70–75 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "70–75 km/L (Petrol)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "71.43% DA",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "8.5–10 km/L (Diesel)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "8px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "8px 16px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "8px 18px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "8px 24px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "9px 20px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "Apply recommended insecticide if > 2 bugs per square meter (වර්ග මීටරයකට මකුණන් දෙකකට වැඩි නම් නිර්දේශිත කෘමිනාශක යෙදීම)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "ASW / 01",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Aswenna_{0}_Season_Roadmap.ics",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at307",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at308",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at362",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at366",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at367",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at369",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Basal application for cultivation kg/acre",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Basal fertilizer application: Urea 20 kg/ac, TSP 48 kg/ac, MOP 24 kg/ac: Yala Mar W1-W3; Maha Oct W2-W4",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bed_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bee pollination of white umbel flowers. Printed note: 'From 10 am to 11 pm is the best time to pollinate' (typographical error for 11 am): Maha Mar W4-Apr W1; Yala Aug W3-W4",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Best time to Pollinate - From 10.00am to 2.00 pm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 250",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 251 GSR",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 300",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 304",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 310",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 352",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 357",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 358",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 359",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 360",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 379-2",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 455",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg250",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg300",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg304",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg310",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg352",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg357",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg358",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg359",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg360",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg455",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bm-badge {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bm-delta-tag {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "btn-{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "btn-select-channel {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bw361",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bw367",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bw372",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "CBSL / HARTI 32 Vegetable Bulletins (464 weeks, 2017–2026)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Choose a report input JSON file with schema version 1 and 1–300 tables.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "clamp(16px, 1.8vw, 20px)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "clamp(36px, 5.5vw, 64px)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "clod_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Contains 2 scenarios: main (Irrigated: 56 Urea / 14 TSP / 20 MOP) and alternative (Rainfed: 40 Urea / 22 TSP / 44 MOP).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Cultivate on rows 3-5 kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/maize_dry/09a_districts_col1.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/maize_inter/09a_districts_col1.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Department recommended selection. Average printed yield: 400 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "DOA Cost of Cultivation (641 records, 23 crops, 2004–2024)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Drain water and dry field if > 5 hoppers per hill (වර්ධන අවධියේ පඳුරක කීඩෑවන් 5 කට වැඩි නම් මුලින් ජලය කපා හැර කුඹුර වියළීම)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "drop-shadow(0 10px 20px rgba(0,0,0,0.5))",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "DTEND;VALUE=DATE:{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "DTSTAMP:{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "DTSTART;VALUE=DATE:{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Economics table arithmetic audit: Printed Income is 74800.00; arithmetic product (1120 kg x 70.00) is 78400.00 (transposition of 84 to 48). Gross profit calculations strictly subtract expenditures from the printed 74800.00 figure.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "ElasticNet Regressor (L1+L2)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Enter a season label of 1–100 characters.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Enter yield in kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fastest germinating leafy green; ready for harvest in just 18–22 days.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "fb-{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "fert_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer application rows: Basal (40 TSP, 20 MOP) and 5 top dressings of 50 kg/ac Urea each (plus 20 MOP at 8 WAP).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer application table printed in both kg/ha and kg/ac with separate top dressing for Rain-fed and Irrigated regimes.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer application table printed in kg/ha (Basal: 30 Urea, 100 TSP, 75 MOP kg/ha; Top: 35 Urea kg/ha). Converted values in kg/ac stored in schedule and derived block.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer recommendations are printed in kg/ha without printed totals: Basal (Urea 65 or Ammonium sulphate 100, TSP 100, MOP 50), Top 1 (Urea 65 or Ammonium sulfate 100), Top 2 (Urea 65, MOP 35).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer recommendations printed in kg/ac (with heading typo 'Fertilizer - kg/ae'): Basal (Urea 20, TSP 48, MOP 24), Top (4 WAP Urea 24). Total computed sums: Urea 44, TSP 48, MOP 24 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer recommendations printed in kg/ha without printed totals: Basal (Urea 50, TSP 100, MOP 75), Top (Urea 50). Verbatim footnote: 'No urea is required if the seeds are innoculated'.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer recommendations printed in kg/ha without printed totals: Basal (Urea 50, TSP 100, MOP 75), Top (Urea 50). Verbatim footnote: 'No urea is required if the seeds are inoculated'.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Gross cost of production table (ha) - 2013 audited: Net profit labels are inverted in the printed poster (152,500 labeled With family labour corresponds to 306,000 - 153,500 without family expenditure; 176,500 labeled Without family labour corresponds to 306,000 - 129,500 with family expenditure).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Gross profit without family labour printed as 7600.00; arithmetic calculation (70000 - 32400) is 37600.00 (missing leading digit '3' on poster). Gross profit with family labour (70000 - 14800 = 55200.00) matches arithmetic calculation exactly.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "GRU (Gated Recurrent Unit)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "h=1 Week",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "h=1 Week Flash Sales:",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Hirsutella Fungus",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Historical average for the matching week across 2020–2024",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Holt-Winters ETS",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Horizon Matrix (h=1,4,8,12)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Horizon-Specific Champions (Lasso [h=1], AutoARIMA [h=4], CatBoost [h=8], Transformer [h=12])",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "hotspot-tab-btn view-toggle-btn {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Hybrid varieties (Pacific/Pasific, Sampath, etc.). Printed as 'Pasific or any other' on Intermediate poster. Seed rate: 5-7 kg/ac (12.5-17 kg/ha). Seed price: Pasific Rs. 1000/kg, Sampath Rs. 275/kg. Standard yield from economics table: Rain-fed 2000 kg/ac, Irrigated 3000 kg/ac (Grain), or 30000 green cobs/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Hyperparameters & Architecture Config:",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Jaffna district recommendation: Urea 55 kg/ha (22.3 kg/ac), TSP 270 kg/ha (109.3 kg/ac), MOP 125 kg/ha (50.6 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Kalpitiya area recommendation: Urea 65 kg/ha (26.3 kg/ac), MOP 50 kg/ha (20.2 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Kalpitiya area recommendation: Urea 90 kg/ha (36.4 kg/ac), MOP 70 kg/ha (28.3 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "kg/ac), your unit production cost sits at",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "kg/acre (",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "kg/ha and kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "kpi-trend-pill {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Lasso (1W) • AutoARIMA (4W) • CatBoost (8W) • Transformer (12W)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Ld 365",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "ld365",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Leave-One-Season-Out validation across 2004–2024 records",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(135deg, #2563eb, #1d4ed8)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(135deg, #d97706, #b45309)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(180deg, #071912 0%, rgba(7,25,18,0.85) 50%, #05140e 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(180deg, rgba(7,25,18,0.2) 0%, rgba(7,25,18,0.7) 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(180deg, rgba(7,25,18,0.7) 0%, rgba(7,25,18,0.5) 50%, #030b07 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(90deg, #10b981, #059669)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(90deg, #10b981, #a3e635)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(90deg, #fbbf24, #d97706)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.1) 45%, rgba(15, 23, 42, 0.4) 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "LKR {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR {0} / kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR {0}/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 115/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 140/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 165/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 185/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 210/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 245/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 260/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 290/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 380/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 420/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 65/bdl",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 75/bdl",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LOSO MAE (Rs/Acre)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LOSO RMSE (Rs)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Machine Learning Cost Inference for all 23 Department of Agriculture (DOA) crops calibrated with the ExtraTrees Champion Regressor and 80% base-model prediction intervals.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Magnaporthe oryzae (Pyricularia oryzae)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI - 1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI -35",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI -5",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI 1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI 3",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI-6",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MICP",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "misb1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MISB1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Monaragala DL - 1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MOP",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "nav-item-btn {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Oligonychus oryzae",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "op_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "opt_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "PB -1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "PM -13",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "prep_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed duration: 65-70 days. Estimated average yield: 465 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed duration: 90 days. Estimated average yield: 465 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed in poster as Urea 55 kg/ha (22 kg/ac), TSP 270 kg/ha (108 kg/ac), MOP 125 kg/ha (48 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed in poster as Urea 55 kg/ha (22 kg/ac), TSP 270 kg/ha (108 kg/ac), MOP 125 kg/ha (50 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed Income is 74800.00; arithmetic product (1120 x 70) is 78400.00 (transposition of 84 to 48). Gross profit calculations strictly subtract expenditures from the printed 74800.00 figure.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster as Basic: Urea 35, TSP 100, MOP 75 kg/ha. Converted to kg/ac (divided by 2.471).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster as Fertilizing kg/ha (Basal Dressing: Urea 65, TSP 55, MOP 82.5 kg/ha). Converted to kg/ac (divided by 2.471).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster as Top: Urea 30 kg/ha. Converted to kg/ac (divided by 2.471).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster: Urea 65 kg/ha (or Ammonium sulphate 100 kg/ha), TSP 100 kg/ha, MOP 50 kg/ha. Converted to kg/ac (/ 2.471): Urea 26.3, TSP 40.5, MOP 20.2 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster: Urea 65 kg/ha (or Ammonium sulphate), MOP 35 kg/ha. Converted to kg/ac: Urea 26.3, MOP 14.2 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster: Urea 65 kg/ha or Ammonium sulfate 100 kg/ha. Converted to kg/ac: Urea 26.3 kg/ac (or Ammonium sulfate 40.5 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster: Urea 75 kg/ha (37 kg/ac), TSP 100 kg/ha (50 kg/ac), MOP 50 kg/ha (25 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed requirement 35 Urea kg/ha applied with weed control (converted to kg/ac by dividing by 2.471)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed with lowercase 's' on intermediate zone poster. Average printed yield: 3400 kg/ha (1376 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Quick-maturing root vegetable (45–50 days) widely planted for fast cash turnaround.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "radial-gradient(circle at center, rgba(5,20,14,0.7) 0%, #05140e 95%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "radial-gradient(circle, #fefce8 0%, #f0fdf4 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "repeat(auto-fit, minmax(260px, 1fr))",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "repeat(auto-fit, minmax(320px, 1fr))",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "repeat(auto-fit, minmax(350px, 1fr))",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba({0}, {1})",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba({0}, 0)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(11, 42, 31, 0.45)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(11, 42, 31, 0.6)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(15, 23, 42, 0.75)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(15, 23, 42, 0.82)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(16, 185, 129, 0.15)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(16, 185, 129, 0.3)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(245, 158, 11, 0.12)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(245, 158, 11, 0.4)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.04)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.07)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.08)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.18)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.2)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.95)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(7, 25, 18, 0.9)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rotate(-90 50 50)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "rotate(-90 65 65)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Second top dressing. Kalpitiya: Apply 150 kg of Ammonium Sulphate insted of Urea",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Seed rate: Seeding 8 kg/ac, cultivate on rows 3-5 kg/ac. Spacing 30 X 10-15 cm. Standard yield from cost table: 530 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Seed rate: With shells 100 kg/ha (40.5 kg/ac), Without shells 130 kg/ha (52.6 kg/ac). Spacing 45 x 15 cm. Yield from cost table: 700 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Selection of medium, well-matured mother bulbs with sealed neck. 500 bulbs required per acre.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Short-cycle (30–45 day) indigenous green leaf cultivation generates early supplemental cash-flow before your primary crop harvest.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Standard agronomic rate: 1000 kg/ac (2500 kg/ha). Seed tuber size: 28-55 mm. Having more than 5-6 active suckers of 2-3 cm in height.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Standard local variety. Average printed yield: 3400 kg/ha (1376 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Standard variety for Dry Zone cultivation. Standard yield from economics table: 16,000 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Telenomus sp.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Tip: Dedicated Economic Centres (Dambulla, Meegoda, Keppetipola) typically trade at a 15–25% spread above farm-gate collector rates.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(-11, -8)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(-14, -50) rotate(-22)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(-8, -78)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate({0}, {1})",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate({0}, {1}) scale({2})",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(0, -2)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(0, -6)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(0, 13)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(12, -44)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(270, 165) scale({0})",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(35, 35)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(390, 65)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(420, 85)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(45, 45)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(50, 45)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(6, -78)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(70, 45)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(85, 55)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate3d({0}px, {1}px, 0)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "TSP",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Use resistance paddy varieties (Bw 267-3, Bw 361, Bw 363, Bw 364, Bw 367, Bw 372)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "var(--font-heading, \"Outfit\")",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "W Horizon)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "wizard-btn-next {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Xanthomonas oryzae pv. oryzae",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "ExtraTreesRegressor (Champion, LOSO MAE Rs 22,822 | R2 0.9329)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0}, week {1}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "For your {0} acres · {1}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0} · target {1} · based on data at {2}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "80% forecast range: {0}–{1}/{2}.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "80% model range for your area/scenario: {0}–{1}.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "80% expected cost range: {0}–{1}.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0} acres · {1} {2} budget for the whole farm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "• {0}: {1} kg × LKR {2}/kg = LKR {3}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0}: stored retail forecast LKR {1}/{2}. Origin: {3}; target: {4}; horizon: {5} weeks. Model: {6}.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Model-supplied 80% interval: LKR {0}–{1}/{2}.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "\\b(optimi[sz]e?|optimization|optimisation|diversif\\w*|maximum (?:profit|return)|maximi[sz]e\\w*|same (?:cash )?(?:budget|cost)|more profit|higher profit|split (?:my |the )?(?:land|farm)|separate (?:crop )?plots|alternative crops|other crops|all (?:supported |available )?crops|(?:two|three|2|3|multiple|several) (?:or more )?crops)\\b",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "සිංහල",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "- ASWANNA -",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Farmer's Budget (LKR):",
+      "reason": "unit_or_code"
+    },
+    {
+      "key": "{label} Cost (LKR):",
+      "reason": "unit_or_code"
+    },
+    {
+      "key": "Please enter a valid positive budget amount in LKR.",
+      "reason": "unit_or_code"
+    },
+    {
+      "key": "Models estimate required seed quantity, fertilizers (urea, TSP, MOP), labour-days, and daily wage rates based on historical Cost of Cultivation surveys.",
+      "reason": "unit_or_code"
+    },
+    {
+      "key": "Customize any quantity via sliders. Clear labels indicate whether a value is an ML default or Your override, with 1-click resets.",
+      "reason": "numeric_fidelity"
+    },
+    {
+      "key": "DL (MLP)",
+      "reason": "original_or_literal"
+    }
+  ],
+  "ta": [
+    {
+      "key": "-LKR",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": ".milestone-btn[data-stage=\"{0}\"]",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "(Rs {0})",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "(Rs/ac)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "(Wk",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "[Aswenna Dev Check FAIL] Missing 3D crop configs in registry: {0}",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "[Aswenna Dev Check PASS] All {0} crops verified with unique 3D visual architectures.",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "[Aswenna Dev Check WARNING] Crops '{0}' and '{1}' share identical 3D config signatures! Each crop must be visually distinct.",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "{0} kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0} kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0}–{1} t/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0}: {1}% (LKR {2})",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0}px",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0}px {1}px",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Cost of cultivation draft</title><style>body{font:13px Georgia;color:#173b2a;max-width:1000px;margin:32px auto;padding:20px}h1{font-size:32px}h2{font-size:20px}h3{font-size:14px}article{border-top:2px solid #173b2a;padding-top:16px;margin-top:40px}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:11px}td,th{padding:6px;border-bottom:1px solid #d9e0da;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}p{line-height:1.6}button{padding:10px 16px}@media print{button{display:none}article{break-before:page;border:0;margin:0}body{margin:0;padding:0}table{font-size:9px}td,th{padding:4px}}</style><h1>Cost of cultivation</h1><p>",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 12px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 14px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 14px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 16px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 20px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 6px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 6px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 0 8px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 1px 4px rgba(37,99,235,0.4)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 2px 10px rgba(0,0,0,0.3)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 2px 6px rgba(0,0,0,0.04)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 2px 8px rgba(0,0,0,0.15)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 4px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 8px 20px -4px {0}30",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 8px 32px rgba(16, 185, 129, 0.5), 0 0 50px rgba(245, 158, 11, 0.25)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "0 kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1.2fr 1fr",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1.5px solid #059669",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "10.5–12.5 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "10.5–12.5 km/L (Diesel)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1000 kg/ac (2500 kg/ha)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1000 kg/ac (2500 kg/ha). Seed tuber size: 28-55 mm. Having more than 5-6 active suckers of 2-3 cm in height.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "10cm x 10cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "10px 0 0 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "10px 12px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "10px 14px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "10px 16px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "10px 24px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "12 kg/ac (30 kg/ha)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "12px 14px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "12px 16px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "12px 28px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "14-16 kg/ac (35-40 kg/ha)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "14px 18px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "14px 28px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "14px 32px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "15cm x 15cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "16–18 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "16–18 km/L (Diesel)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "16.5–18.5 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "16.5–18.5 km/L (Petrol)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "16px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "18px 42px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1fr 1fr",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "1px 5px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px 6px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid {0}30",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid {0}40",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #10b981",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #86efac",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #a7f3d0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #cbd5e1",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #e2e8f0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #fde047",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid #fde68a",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(16, 185, 129, 0.25)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(16, 185, 129, 0.3)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255, 255, 255, 0.06)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255, 255, 255, 0.08)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255, 255, 255, 0.1)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255, 255, 255, 0.12)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255, 255, 255, 0.15)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255,255,255,0.06)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255,255,255,0.08)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255,255,255,0.1)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255,255,255,0.15)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid rgba(255,255,255,0.6)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid transparent",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "1px solid var(--home-border)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "2 kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "20–24 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "20px 32px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "22 kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "22.5 cm x 15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "22.5 cm x 22.5 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "24px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "24px 22px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "26–29 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "26–29 km/L (Diesel)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "26–29 km/L (Petrol)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "2px 0 0 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "2px 7px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "2px 8px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "2px solid #059669",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "2px solid #ffffff",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "3 kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "30 cm x 15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "30 kg/ha",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "30 x 10 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "30 X 10-15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "30 x 15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "300 cm x 75 cm x 15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "32px 16px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "3px 0 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "3px 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "3px 8px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4.5–5.5 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "4.5–5.5 km/L (Diesel)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "40 x 5 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "400 g /ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "400 g/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "45 x 15 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "464 Weekly Bulletins (2017–2026)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "4px 0 0 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px 0 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px 0 12px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px 0 2px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px 8px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "4px solid #059669",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "50-60 kg/ha",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "50-60 kg/ha printed seed rate (22 kg/ac in economics table at Rs. 145/kg), spacing 40 x 5 cm.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "575 kg/ha (232.7 kg/ac) at Rs. 120/kg for commercial bulb production (10cm x 10cm spacing).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "5px 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "5px 12px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "5px 8px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "60 x 10 cm",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "6px 0 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "6px 0 24px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "6px 10px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "6px 12px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "6px 14px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "70–75 km/L",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "70–75 km/L (Petrol)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "71.43% DA",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "8.5–10 km/L (Diesel)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "8px 0",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "8px 16px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "8px 18px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "8px 24px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "9px 20px",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "A5 / A16 Highland Winding Pass",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Ampara DL - 2a",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Ampara DL-2",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Ampara DL-2a, DL-2b",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Ampara DL-2b",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "ASW / 01",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "ASWENNA ADVENTURE DSS",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "aswenna_{0}_{1}_{2}@aswenna.lk",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Aswenna_{0}_Season_Roadmap.ics",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at307",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at308",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at362",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at366",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at367",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "at369",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bandicota bengalensis / Rattus spp.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Batticaloa DL - 2a",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bed_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 250",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 251 GSR",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 300",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 304",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 310",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 352",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 357",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 358",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 359",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 360",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 379-2",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bg 455",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg250",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg300",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg304",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg310",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg352",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg357",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg358",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg359",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg360",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bg455",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bm-badge {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bm-delta-tag {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bph",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "btn-{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "btn-select-channel {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Burlap Gunny & Red Mesh Bagging",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bw 272-6b",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bw 361",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bw 367",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Bw 372",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bw361",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bw367",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "bw372",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "card-elev-{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "cat-chip-btn {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "CBSL / HARTI 32 Vegetable Bulletins (464 weeks, 2017–2026)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "CBSL LIVE WHOLESALE",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Choose a report input JSON file with schema version 1 and 1–300 tables.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Chronos-Bolt (Amazon Foundation TS)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "clamp(16px, 1.8vw, 20px)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "clamp(36px, 5.5vw, 64px)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "clod_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Cnaphalocrocis medinalis",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Contains 2 scenarios: main (Irrigated: 56 Urea / 14 TSP / 20 MOP) and alternative (Rainfed: 40 Urea / 22 TSP / 44 MOP).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Cost of cultivation budget specifies 720 kg/ac at Rs. 190/kg (Rs. 136,800.00).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Cost of production table lists labour days as 11 lab days (8800.00) under 'Including Family Labour' and 30 lab days (24000.00) under 'Excluding Family Labour'. The printed numbers are preserved verbatim.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Cultivate on rows 3-5 kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Dambulla DEC",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/rgb/Chilli/inter-chilli-english.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/rgb/Paddy/paddy-DRYINTER_Irrigated_English-scaled.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/rgb/Paddy/paddy-DRYINTER_Rainfed_English-scaled.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/rgb/Paddy/paddy-WET_English_New-scaled.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/big_onion/05_pest_control_measures.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/chilli_inter/05_pest_control_measures.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/cowpea_inter/03_weather.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/cowpea_inter/05_pest_control_measures.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/ground_nut/05_pest_control_measures.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/maize_dry/03b_alternative_cropping.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/maize_dry/09b_districts_col2.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/maize_inter/03b_alternative_cropping.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/maize_inter/04_pests_row.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "data-source/tiles/soya_bean_inter/01_header_districts.png",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Desiree",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "DIMO Batta HT2",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "DOA Cost of Cultivation (641 records, 23 crops, 2004–2024)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "drop-shadow(0 10px 20px rgba(0,0,0,0.5))",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "DTSTAMP:{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "ElasticNet Regressor (L1+L2)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Enter a season label of 1–100 characters.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Enter yield in kg/ac",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "ETS (Error-Trend-Seasonality)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "ExtraTrees Regressor",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fastest germinating leafy green; ready for harvest in just 18–22 days.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "fb-{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "fert_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer application table printed in both kg/ha and kg/ac with separate top dressing for Rain-fed and Irrigated regimes.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer application table printed in kg/ha (Basal: 30 Urea, 100 TSP, 75 MOP kg/ha; Top: 35 Urea kg/ha). Converted values in kg/ac stored in schedule and derived block.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer recommendations are printed in kg/ha without printed totals: Basal (Urea 65 or Ammonium sulphate 100, TSP 100, MOP 50), Top 1 (Urea 65 or Ammonium sulfate 100), Top 2 (Urea 65, MOP 35).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer recommendations printed in kg/ha without printed totals: Basal (Urea 50, TSP 100, MOP 75), Top (Urea 50). Verbatim footnote: 'No urea is required if the seeds are innoculated'.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Fertilizer recommendations printed in kg/ha without printed totals: Basal (Urea 50, TSP 100, MOP 75), Top (Urea 50). Verbatim footnote: 'No urea is required if the seeds are inoculated'.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Gotukola",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "GRU (Gated Recurrent Unit)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Hirsutella Fungus",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Hirsutella spp.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "HistGradientBoosting Regressor",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "hoop_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Horizon-Specific Champions (Lasso [h=1], AutoARIMA [h=4], CatBoost [h=8], Transformer [h=12])",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "hotspot-tab-btn {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "hotspot-tab-btn view-toggle-btn {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Hybrid varieties (Pacific, Sampath, etc.). Seed rate: 5-7 kg/ac (12.5-17 kg/ha). Seed price: Pacific Rs. 1000/kg, Sampath Rs. 275/kg. Standard yield from economics table: Rain-fed 2000 kg/ac, Irrigated 3000 kg/ac (Grain), or 30000 green cobs/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Hybrid varieties (Pacific/Pasific, Sampath, etc.). Printed as 'Pasific or any other' on Intermediate poster. Seed rate: 5-7 kg/ac (12.5-17 kg/ha). Seed price: Pasific Rs. 1000/kg, Sampath Rs. 275/kg. Standard yield from economics table: Rain-fed 2000 kg/ac, Irrigated 3000 kg/ac (Grain), or 30000 green cobs/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Hyperparameters & Architecture Config:",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "I veraniya 01",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Jaffna district recommendation: Urea 55 kg/ha (22.3 kg/ac), TSP 270 kg/ha (109.3 kg/ac), MOP 125 kg/ha (50.6 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Kernel Baseline",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Kernel Regressor",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "kg TSP •",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "kg/acre (",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "kpi-trend-pill {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Lasso (1W) • AutoARIMA (4W) • CatBoost (8W) • Transformer (12W)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Ld 365",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "ld365",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Leave-One-Season-Out (LOSO)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Liming - 2 tons/ha (to maintain 5-5.3 pH): Apr W2-W4",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Liming - 2 tons/ha (to maintain 5-5.3 pH): Maha Aug W1-W3, Yala Jan W1-W3",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(135deg, #2563eb, #1d4ed8)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(135deg, #d97706, #b45309)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(180deg, #071912 0%, rgba(7,25,18,0.85) 50%, #05140e 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(180deg, rgba(7,25,18,0.2) 0%, rgba(7,25,18,0.7) 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(180deg, rgba(7,25,18,0.7) 0%, rgba(7,25,18,0.5) 50%, #030b07 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(90deg, #10b981, #059669)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(90deg, #10b981, #a3e635)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(90deg, #fbbf24, #d97706)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.1) 45%, rgba(15, 23, 42, 0.4) 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "LKR {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR {0} / kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR {0}/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 115/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 140/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 165/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 185/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 210/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 245/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 260/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 290/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 380/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 420/kg",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 65/bdl",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LKR 75/bdl",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LOSO MAE (Rs/Acre)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "LOSO RMSE (Rs)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "lr-{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Magnaporthe oryzae (Pyricularia oryzae)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI - 1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI -35",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI -5",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI 1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI 3",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MI-6",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MICP",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Microvelia douglasi atrolineata",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "misb1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MISB1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Monaragala DL - 1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Monaragala IM-1, IM-2, IL-2",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Monaragala IM-2, IL-1, IL-2",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Monaragala IM-2, IL-2, DL-1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "MOP",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "nav-item-btn {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "op_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "opt_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "PB -1",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "prep_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "preset_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "price-cat-tab-btn {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed in poster as Urea 165 kg/ha (66 kg/ac), MOP 125 kg/ha (50 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed in poster as Urea 55 kg/ha (22 kg/ac), TSP 270 kg/ha (108 kg/ac), MOP 125 kg/ha (48 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed in poster as Urea 55 kg/ha (22 kg/ac), TSP 270 kg/ha (108 kg/ac), MOP 125 kg/ha (50 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster as Basic: Urea 35, TSP 100, MOP 75 kg/ha. Converted to kg/ac (divided by 2.471).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster as Fertilizing kg/ha (Basal Dressing: Urea 65, TSP 55, MOP 82.5 kg/ha). Converted to kg/ac (divided by 2.471).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster as Top: Urea 30 kg/ha. Converted to kg/ac (divided by 2.471).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster: Urea 65 kg/ha (or Ammonium sulphate 100 kg/ha), TSP 100 kg/ha, MOP 50 kg/ha. Converted to kg/ac (/ 2.471): Urea 26.3, TSP 40.5, MOP 20.2 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster: Urea 65 kg/ha or Ammonium sulfate 100 kg/ha. Converted to kg/ac: Urea 26.3 kg/ac (or Ammonium sulfate 40.5 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed on poster: Urea 75 kg/ha (37 kg/ac), TSP 100 kg/ha (50 kg/ac), MOP 50 kg/ha (25 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed requirement 30 Urea, 100 TSP, 75 MOP kg/ha (converted to kg/ac by dividing by 2.471)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed requirement 35 Urea kg/ha applied with weed control (converted to kg/ac by dividing by 2.471)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Printed with lowercase 's' on intermediate zone poster. Average printed yield: 3400 kg/ha (1376 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Quick-maturing root vegetable (45–50 days) widely planted for fast cash turnaround.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "radial-gradient(circle at center, rgba(5,20,14,0.7) 0%, #05140e 95%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "radial-gradient(circle, #fefce8 0%, #f0fdf4 100%)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "repeat(auto-fit, minmax(260px, 1fr))",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "repeat(auto-fit, minmax(320px, 1fr))",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "repeat(auto-fit, minmax(350px, 1fr))",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "Resistant to Bud rot. Seed rate: 70 kg/ha (28.3 kg/ac), Pods 100 kg/ha (40.5 kg/ac). Spacing 45 x 15 cm. Yield from cost table: 700 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "rgba({0}, {1})",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba({0}, 0)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(11, 42, 31, 0.45)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(11, 42, 31, 0.6)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(15, 23, 42, 0.75)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(15, 23, 42, 0.82)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(16, 185, 129, 0.15)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(16, 185, 129, 0.3)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(245, 158, 11, 0.12)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(245, 158, 11, 0.4)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.04)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.07)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.08)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.18)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.2)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(255, 255, 255, 0.95)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "rgba(7, 25, 18, 0.9)",
+      "reason": "technical_literal"
+    },
+    {
+      "key": "Scelionid Egg Parasitoid Wasp",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "season-tab-btn {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Seed rate: With shells 100 kg/ha (40.5 kg/ac), Without shells 130 kg/ha (52.6 kg/ac). Spacing 45 x 15 cm. Yield from cost table: 700 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Short-cycle (30–45 day) indigenous green leaf cultivation generates early supplemental cash-flow before your primary crop harvest.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Spacing: Two plants per hole 60 cm x 45 cm. Standard yield 4000 kg/ha (~1600 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Spacing: Two plants per hole 60 cm x 60 cm. Standard yield 4000 kg/ha (~1600 kg/ac).",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Sprinkling Prills...",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Standard agronomic rate: 1000 kg/ac (2500 kg/ha). Seed tuber size: 28-55 mm. Having more than 5-6 active suckers of 2-3 cm in height.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Standard variety for Intermediate Zone (Badulla). Standard yield from economics table: 6,000 kg/ac.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Staphylinidae (Paederus fuscipes)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Steneotarsonemus spinki & Rhizoctonia solani",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Stenobracon sp.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "TATA ACE MODEL",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Telenomus sp.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "tick_{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Tip: Dedicated Economic Centres (Dambulla, Meegoda, Keppetipola) typically trade at a 15–25% spread above farm-gate collector rates.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Top dressing 35 Urea kg/ha",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate({0}, {1})",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate({0}, {1}) scale({2})",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(0, 13)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(270, 165) scale({0})",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(35, 35)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(390, 65)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(420, 85)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(45, 45)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(50, 45)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(70, 45)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate(85, 55)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "translate3d({0}px, {1}px, 0)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Trincomalee DL - 2",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Trincomalee DL-1c",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Trincomalee DL-1c, DL-2",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Trincomalee DL-2, DL-1c",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "TSP",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Use resistance paddy varieties (Bw 267-3, Bw 361, Bw 363, Bw 364, Bw 367, Bw 372)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "val-tag volatility-{0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "W Horizon)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "wizard-btn-next {0}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Xanthomonas oryzae pv. oryzae",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "XGBoost Regressor",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Zoom In",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "This scenario uses {0} round trips over {1} km each way, costing Rs {2} in fuel, wear, and gate fees.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "80% forecast range: {0}–{1}/{2}.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "80% model range for your area/scenario: {0}–{1}.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "80% expected cost range: {0}–{1}.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "• {0}: {1} kg × LKR {2}/kg = LKR {3}",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{0}: stored retail forecast LKR {1}/{2}. Origin: {3}; target: {4}; horizon: {5} weeks. Model: {6}.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Model-supplied 80% interval: LKR {0}–{1}/{2}.",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "\\b(optimi[sz]e?|optimization|optimisation|diversif\\w*|maximum (?:profit|return)|maximi[sz]e\\w*|same (?:cash )?(?:budget|cost)|more profit|higher profit|split (?:my |the )?(?:land|farm)|separate (?:crop )?plots|alternative crops|other crops|all (?:supported |available )?crops|(?:two|three|2|3|multiple|several) (?:or more )?crops)\\b",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "Photo appears blurry (sharpness score {score}, minimum is {min}). Please hold the camera steady and focus cleanly on the leaf.",
+      "reason": "placeholders"
+    },
+    {
+      "key": "DL (MLP)",
+      "reason": "original_or_literal"
+    },
+    {
+      "key": "{sign}{diff} ({sign}{diffPct}%) vs model starting plan",
+      "reason": "placeholders"
+    },
+    {
+      "key": "Observed annual survey mean wage (2015–2025)",
+      "reason": "numeric_fidelity"
+    },
+    {
+      "key": "Historical survey daily wage records (2015–2025) and model prediction",
+      "reason": "numeric_fidelity"
+    },
+    {
+      "key": "typical survey range (5th–95th percentile)",
+      "reason": "numeric_fidelity"
+    },
+    {
+      "key": "Comparing current inputs with typical survey range (5th–95th percentile) and predicted values",
+      "reason": "numeric_fidelity"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "audit:calendars": "node scripts/audit_calendars.js",
+    "test": "vitest run",
+    "i18n:check": "node scripts/check_translations.mjs",
+    "validate:calendars": "node ../../scripts/validate_calendars.js"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.1",
+    "@turf/area": "7.2.0",
+    "canvas-confetti": "^1.9.4",
+    "d3-geo": "^3.1.1",
+    "framer-motion": "^14.0.0",
+    "gsap": "^3.15.0",
+    "leaflet": "1.9.4",
+    "lenis": "^1.3.26",
+    "lucide-react": "^1.52.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "three": "^0.186.1",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@babel/parser": "^8.0.8",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "ajv": "^8.20.0",
+    "jsdom": "26.1.0",
+    "oxlint": "^1.81.0",
+    "vite": "^8.3.0",
+    "vitest": "^5.0.4"
+  }
+}

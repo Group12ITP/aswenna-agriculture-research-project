@@ -1,0 +1,847 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AswennaOptimizerOutputSchema",
+  "description": "Comprehensive output schema for Aswenna Cost-Optimization Agent (/agent/optimizer/) consumed by conversational assistants and frontends.",
+  "type": "object",
+  "definitions": {
+    "ScenarioRecord": {
+      "type": "object",
+      "required": [
+        "scenario_id",
+        "crop",
+        "district",
+        "season",
+        "irrigation_type",
+        "area_acres",
+        "tier",
+        "low_evidence",
+        "latest_price_year_stale",
+        "cost_reference_year_stale",
+        "typical_cost_underestimate_pct",
+        "typical_cost_underestimate_n",
+        "realized_cost_higher_than_predicted_pct",
+        "realized_cost_higher_than_predicted_n",
+        "realized_cost_note",
+        "interval_coverage_note",
+        "interval_low",
+        "interval_high",
+        "typical_cost_estimate_lkr",
+        "cost_reading_note",
+        "break_even_gap_adjusted_explanation",
+        "cost_draw_method",
+        "break_even_gap_explanation",
+        "reference_margin_n",
+        "reference_margin_stale",
+        "reference_margin_low_sample",
+        "flags",
+        "predicted_cost",
+        "yield",
+        "gross_margin",
+        "ranking_basis"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "description": "Unique scenario identifier (Crop_District_Season_Irrigation)"
+        },
+        "crop": {
+          "type": "string",
+          "description": "Target crop name"
+        },
+        "district": {
+          "type": "string",
+          "description": "Target district name"
+        },
+        "season": {
+          "type": "string",
+          "enum": [
+            "Maha",
+            "Yala"
+          ],
+          "description": "Target cultivation season"
+        },
+        "irrigation_type": {
+          "type": "string",
+          "description": "Irrigation regime: Irrigated, Rainfed, or Unspecified"
+        },
+        "area_acres": {
+          "type": "number",
+          "description": "Cultivation land area in acres"
+        },
+        "tier": {
+          "type": "string",
+          "description": "Crop tier classification: Tier A (Commercial Vegetable) or Tier B (Field Crop/Grain/Tuber)"
+        },
+        "backtest_caveat": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Part A error decomposition caveat dictionary for Tier A crops (null for Tier B)",
+          "properties": {
+            "crop": {
+              "type": "string"
+            },
+            "n_held_out_observations": {
+              "type": "integer"
+            },
+            "low_evidence": {
+              "type": "boolean"
+            },
+            "total_price_ratio": {
+              "type": "number"
+            },
+            "retail_level_error": {
+              "type": "number"
+            },
+            "farm_share_error": {
+              "type": "number"
+            },
+            "sampled_farm_share_median_pct": {
+              "type": "number"
+            },
+            "realized_farm_share_mean_pct": {
+              "type": "number"
+            },
+            "direction": {
+              "type": "string"
+            },
+            "bias_trend_2023_to_2025": {
+              "type": "string"
+            },
+            "caveat": {
+              "type": "string"
+            }
+          }
+        },
+        "low_evidence": {
+          "type": "boolean",
+          "description": "True if crop has fewer than 3 held-out survey rows or recent observations"
+        },
+        "latest_price_year_stale": {
+          "type": "boolean",
+          "description": "True if latest observed survey price year is older than 2023"
+        },
+        "cost_reference_year_stale": {
+          "type": "boolean",
+          "description": "True if latest observed survey cost year is older than 2022"
+        },
+        "cost_reference_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Year of the latest matching survey record for cost comparison"
+        },
+        "cost_reference_cost_lkr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Survey economic cost from the reference year in LKR/ac"
+        },
+        "cost_ratio_to_reference": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Ratio of predicted economic cost to reference survey cost (null if stale)"
+        },
+        "cost_ratio_explanation": {
+          "type": "string",
+          "description": "Precomputed textual explanation of the cost ratio comparison"
+        },
+        "typical_cost_underestimate_pct": {
+          "type": "number",
+          "description": "Out-of-sample cost underestimation percentage"
+        },
+        "typical_cost_underestimate_n": {
+          "type": "integer",
+          "description": "Observation count for 2024-2025 cost underestimation calculation"
+        },
+        "realized_cost_higher_than_predicted_pct": {
+          "type": "number",
+          "description": "Percentage by which actual survey costs exceeded predictions"
+        },
+        "realized_cost_higher_than_predicted_n": {
+          "type": "integer",
+          "description": "Observation count for realized cost overrun calculation"
+        },
+        "realized_cost_note": {
+          "type": "string",
+          "description": "Deterministic farmer-facing text on historical actual cost overruns"
+        },
+        "interval_coverage_note": {
+          "type": "string",
+          "description": "Deterministic text explaining 80% conformal interval width and historical coverage"
+        },
+        "interval_low": {
+          "type": "number",
+          "description": "Lower bound of 80% conformal prediction interval in LKR total"
+        },
+        "interval_high": {
+          "type": "number",
+          "description": "Upper bound of 80% conformal prediction interval in LKR total"
+        },
+        "typical_cost_estimate_lkr": {
+          "type": "number",
+          "description": "Display-only typical cost estimate adjusted by recent median spending factor"
+        },
+        "cost_reading_note": {
+          "type": "string",
+          "description": "Advisory note explaining that model prediction represents the lower end of actual farm spending"
+        },
+        "cost_draw_centre_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Note stating the empirical residual centre used by Monte Carlo draws (Tier A only)"
+        },
+        "break_even_price_adjusted_lkr_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Adjusted break-even price in LKR/kg"
+        },
+        "break_even_gap_adjusted_lkr_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Adjusted break-even minus latest observed farm-gate price (null if stale)"
+        },
+        "break_even_gap_adjusted_explanation": {
+          "type": "string",
+          "description": "Precomputed explanation of adjusted break-even price relative to latest market price"
+        },
+        "cost_draw_method": {
+          "type": "string",
+          "enum": [
+            "empirical_residual",
+            "lognormal"
+          ],
+          "description": "Active cost draw sampling method"
+        },
+        "break_even_gap_lkr_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Break-even price minus latest observed farm-gate price (null if stale)"
+        },
+        "break_even_gap_explanation": {
+          "type": "string",
+          "description": "Precomputed explanation of break-even price relative to latest market price"
+        },
+        "farm_share_recent_median": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Median farm-share of retail from survey records >= 2024"
+        },
+        "farm_share_recent_n": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Sample count of survey rows >= 2024 for farm-share stress test"
+        },
+        "stress_margin_p50": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Simulated P50 margin under recent farm-share median in LKR (withheld in reference_only mode)"
+        },
+        "reference_margin_latest_lkr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Median realized margin (yield x Price_of_Produce - Total_Cost_Incl_Imputed) of survey rows of the same crop/district/season/irrigation in the latest survey year available (null if stale before 2023 or unobserved)"
+        },
+        "reference_margin_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Latest survey year for reference margin observation"
+        },
+        "reference_margin_n": {
+          "type": "integer",
+          "description": "Number of survey rows in the latest survey year used for reference margin"
+        },
+        "reference_margin_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Deterministic note describing what surveyed farms earned in the reference year after counting family labour and own land at estimated value (economic cost), or stale reason ('In <year>, N surveyed farms in this group earned a median of Rs X per acre after counting family labour and own land at estimated value (economic cost). This is what happened, not a forecast.')"
+        },
+        "reference_margin_explanation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Detailed explanation of reference margin calculation"
+        },
+        "reference_margin_stale": {
+          "type": "boolean",
+          "description": "True if latest survey year is older than 2023"
+        },
+        "reference_margin_low_sample": {
+          "type": "boolean",
+          "description": "True when reference_margin_n < 3 (REFERENCE_MARGIN_MIN_SAMPLE_SIZE), disqualifying scenario from ranking"
+        },
+        "not_rankable_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Precomputed reason why scenario cannot be ranked ('no reference margin', 'low reference sample', or 'reference years differ')"
+        },
+        "validation_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Mandatory validation warning when Tier A simulation is run in scenario mode ('Backtest (2023-2025, N=39): predicted loss probability 47.7% vs realized 5.1%; margin error worse than simple baselines; use for illustration only.')"
+        },
+        "harvest_window": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Official DOA crop calendar harvest window (Green Chilli only)"
+        },
+        "harvest_window_status": {
+          "type": "string",
+          "description": "Status string for harvest calendar window"
+        },
+        "maturity_data": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Agronomic maturity intervals and recommended varieties"
+        },
+        "irrigation_lever": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "counterpart_available": {
+              "type": "boolean"
+            },
+            "comparison": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        },
+        "flags": {
+          "type": "object",
+          "description": "Audit and governance flags"
+        },
+        "predicted_cost": {
+          "type": "object",
+          "description": "Detailed cost model predictions including economic and cash costs"
+        },
+        "break_even_price_lkr_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Break-even produce price in LKR/kg"
+        },
+        "latest_observed_farm_gate_price": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Latest observed farm-gate survey price in LKR/kg"
+        },
+        "latest_observed_price_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Survey year of latest observed farm-gate price"
+        },
+        "yield": {
+          "type": "object",
+          "description": "Empirical yield distribution details from DOA survey records"
+        },
+        "price": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Price forecast or seasonal average details"
+        },
+        "farm_gate_ratio": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Farm-to-retail transmission ratio statistics (Tier A)"
+        },
+        "revenue": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Expected gross revenue calculation details"
+        },
+        "gross_margin": {
+          "type": "object",
+          "required": [
+            "margin_status"
+          ],
+          "properties": {
+            "margin_status": {
+              "type": "string",
+              "enum": [
+                "computable",
+                "cost_only",
+                "reference_only",
+                "not_computable"
+              ],
+              "description": "Status of margin calculation: computable (full simulation in scenario mode), cost_only (Tier B default), reference_only (Tier A default), not_computable (missing data or stale price)"
+            },
+            "point_gross_margin_lkr": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "expected_gross_margin_lkr": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "p10_margin_lkr": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "p50_margin_lkr": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "p90_margin_lkr": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "prob_negative_margin": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "std_margin_lkr": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "simulation_runs": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "seed": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "cost_draw_method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source_field": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "validation_note": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Mandatory validation note for Tier A simulation in scenario mode"
+            }
+          }
+        },
+        "not_supported_messages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ranking_basis": {
+          "type": "string",
+          "enum": [
+            "latest_survey_margin_comparable_farms",
+            "not_ranked",
+            "expected_gross_margin",
+            "cost_only_break_even",
+            "uncomputable_economic_cost"
+          ],
+          "description": "Basis used for ranking scenarios: latest_survey_margin_comparable_farms (default ranking by reference_margin_latest_lkr), not_ranked, cost_only_break_even, or uncomputable_economic_cost"
+        },
+        "rank": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "1-based rank position within query result (null for unranked scenarios)"
+        }
+      }
+    },
+    "BenchmarkCostResult": {
+      "type": "object",
+      "required": [
+        "status",
+        "crop",
+        "district",
+        "season",
+        "irrigation_type",
+        "area_acres",
+        "reported_cost_per_acre_lkr",
+        "predicted_cost_per_acre_lkr",
+        "lower_bound_lkr",
+        "upper_bound_lkr",
+        "interval_low",
+        "interval_high",
+        "typical_cost_estimate_lkr",
+        "cost_reading_note",
+        "typical_cost_underestimate_pct",
+        "typical_cost_underestimate_n",
+        "realized_cost_higher_than_predicted_pct",
+        "realized_cost_higher_than_predicted_n",
+        "realized_cost_note",
+        "interval_coverage_note",
+        "classification",
+        "advice"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "success",
+            "error"
+          ]
+        },
+        "crop": {
+          "type": "string"
+        },
+        "district": {
+          "type": "string"
+        },
+        "season": {
+          "type": "string"
+        },
+        "irrigation_type": {
+          "type": "string"
+        },
+        "area_acres": {
+          "type": "number"
+        },
+        "reported_cost_per_acre_lkr": {
+          "type": "number"
+        },
+        "predicted_cost_per_acre_lkr": {
+          "type": "number"
+        },
+        "lower_bound_lkr": {
+          "type": "number"
+        },
+        "upper_bound_lkr": {
+          "type": "number"
+        },
+        "interval_low": {
+          "type": "number"
+        },
+        "interval_high": {
+          "type": "number"
+        },
+        "typical_cost_estimate_lkr": {
+          "type": "number"
+        },
+        "cost_reading_note": {
+          "type": "string"
+        },
+        "typical_cost_underestimate_pct": {
+          "type": "number"
+        },
+        "typical_cost_underestimate_n": {
+          "type": "integer"
+        },
+        "realized_cost_higher_than_predicted_pct": {
+          "type": "number"
+        },
+        "realized_cost_higher_than_predicted_n": {
+          "type": "integer"
+        },
+        "realized_cost_note": {
+          "type": "string"
+        },
+        "interval_coverage_note": {
+          "type": "string"
+        },
+        "bias_corrected": {
+          "type": "boolean"
+        },
+        "calibration_window": {
+          "type": "string"
+        },
+        "confidence_level": {
+          "type": "number"
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "inside",
+            "below",
+            "above"
+          ]
+        },
+        "delta_from_predicted_pct": {
+          "type": "number"
+        },
+        "cost_breakdown_ratios": {
+          "type": "object"
+        },
+        "advice": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "TierADisplayModes": {
+      "type": "object",
+      "description": "Config-driven display modes for Tier A commercial vegetables controlled by PROFIT_DISPLAY_TIER_A: 'reference_only' (default) vs 'scenario'",
+      "properties": {
+        "reference_only": {
+          "type": "object",
+          "description": "Default mode: Withholds simulation percentiles (P10/P50/P90), prob_negative_margin, and stress_margin_p50. Returns reference_margin_* fields, typical cost estimate, cost range, adjusted break-even, and latest observed survey price.",
+          "properties": {
+            "margin_status": {
+              "type": "string",
+              "enum": [
+                "reference_only"
+              ]
+            },
+            "p10_margin_lkr": {
+              "type": "null"
+            },
+            "p50_margin_lkr": {
+              "type": "null"
+            },
+            "p90_margin_lkr": {
+              "type": "null"
+            },
+            "prob_negative_margin": {
+              "type": "null"
+            },
+            "stress_margin_p50": {
+              "type": "null"
+            }
+          }
+        },
+        "scenario": {
+          "type": "object",
+          "description": "Scenario mode: Returns full Monte Carlo simulation output plus mandatory validation_note ('Backtest (2023-2025, N=39): predicted loss probability 47.7% vs realized 5.1%; margin error worse than simple baselines; use for illustration only.').",
+          "properties": {
+            "margin_status": {
+              "type": "string",
+              "enum": [
+                "computable"
+              ]
+            },
+            "p10_margin_lkr": {
+              "type": "number"
+            },
+            "p50_margin_lkr": {
+              "type": "number"
+            },
+            "p90_margin_lkr": {
+              "type": "number"
+            },
+            "prob_negative_margin": {
+              "type": "number"
+            },
+            "stress_margin_p50": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "validation_note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "error"
+      ]
+    },
+    "ranking_validated": {
+      "type": "boolean",
+      "description": "Top-level flag indicating whether model ranking was statistically validated over historical intuition"
+    },
+    "ranking_validated_reason": {
+      "type": "string",
+      "description": "Mandatory textual reason for ranking_validated status"
+    },
+    "reference_years_used": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "description": "List of reference survey years used for ranking scenarios in the active window (e.g. [2024, 2025])"
+    },
+    "summary": {
+      "type": "object",
+      "description": "High-level summary of evaluated, ranked, and skipped scenarios",
+      "properties": {
+        "total_evaluated_scenarios": {
+          "type": "integer"
+        },
+        "ranked_count": {
+          "type": "integer"
+        },
+        "not_rankable_count": {
+          "type": "integer"
+        },
+        "reference_years_used": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "reference_margin_scenarios_count": {
+          "type": "integer"
+        },
+        "computable_scenarios_count": {
+          "type": "integer"
+        },
+        "cost_only_scenarios_count": {
+          "type": "integer"
+        },
+        "reference_only_scenarios_count": {
+          "type": "integer"
+        },
+        "not_computable_scenarios_count": {
+          "type": "integer"
+        },
+        "skipped_scenarios_count": {
+          "type": "integer"
+        },
+        "ranking_validated": {
+          "type": "boolean"
+        },
+        "ranking_validated_reason": {
+          "type": "string"
+        }
+      }
+    },
+    "query_parameters": {
+      "type": "object",
+      "description": "Parameters passed into the optimization call"
+    },
+    "candidate_set": {
+      "type": "object",
+      "description": "Observed agronomic candidate crop set and suitability disclaimer"
+    },
+    "ranked": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ScenarioRecord"
+      },
+      "description": "Scenarios ranked descending by reference_margin_latest_lkr"
+    },
+    "not_rankable": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ScenarioRecord"
+      },
+      "description": "Scenarios ineligible for ranking due to missing margin, low sample size, or differing reference years"
+    },
+    "ranked_scenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ScenarioRecord"
+      }
+    },
+    "not_rankable_scenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ScenarioRecord"
+      }
+    },
+    "skipped_scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "not_supported_levers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "policy_rules": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "status",
+    "ranking_validated",
+    "ranking_validated_reason",
+    "reference_years_used",
+    "summary",
+    "query_parameters",
+    "candidate_set",
+    "ranked",
+    "not_rankable",
+    "ranked_scenarios",
+    "skipped_scenarios",
+    "not_supported_levers",
+    "policy_rules"
+  ]
+}

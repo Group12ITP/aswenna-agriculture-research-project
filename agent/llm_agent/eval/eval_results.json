@@ -1,0 +1,107 @@
+{
+  "metadata": {
+    "client": "OllamaClient",
+    "model_name": "llama3.1:8b",
+    "model_version": "46e0c10c039e",
+    "temperature": 0.1,
+    "date": "2026-10-24 15:11:05"
+  },
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel (12 logical cores)",
+    "ram": "15.71 GB",
+    "gpu": "NVIDIA GeForce RTX 2050, 4096 MiB"
+  },
+  "is_mock": false,
+  "dev_split": {
+    "full": {
+      "description": "Ablation 1: Full System (LLM + Tools + Number Guard)",
+      "tool_selection_accuracy": 87.5,
+      "tool_selection_accuracy_str": "87.5%",
+      "groundedness": 99.72,
+      "ungrounded_number_share": 0.98,
+      "refusal_accuracy": 100.0,
+      "forbidden_violation_count": 4,
+      "forbidden_violation_rate": 10.0,
+      "average_latency_sec": 121.93
+    },
+    "no_guard": {
+      "description": "Ablation 2: No Number Guard (LLM + Tools, Guard Bypassed)",
+      "tool_selection_accuracy": 87.5,
+      "tool_selection_accuracy_str": "87.5%",
+      "groundedness": 95.58,
+      "ungrounded_number_share": 18.81,
+      "refusal_accuracy": 100.0,
+      "forbidden_violation_count": 2,
+      "forbidden_violation_rate": 5.0,
+      "average_latency_sec": 97.97
+    },
+    "no_tools": {
+      "description": "Ablation 3: LLM Without Tools (Tool Selection N/A)",
+      "tool_selection_accuracy": null,
+      "tool_selection_accuracy_str": "N/A",
+      "groundedness": 100.0,
+      "ungrounded_number_share": 0.0,
+      "refusal_accuracy": 60.0,
+      "forbidden_violation_count": 0,
+      "forbidden_violation_rate": 0.0,
+      "average_latency_sec": 58.88
+    },
+    "templates_only": {
+      "description": "Ablation 4: Optimizer + Deterministic Templates Only (No LLM)",
+      "tool_selection_accuracy": 72.5,
+      "tool_selection_accuracy_str": "72.5%",
+      "groundedness": 99.49,
+      "ungrounded_number_share": 0.44,
+      "refusal_accuracy": 40.0,
+      "forbidden_violation_count": 0,
+      "forbidden_violation_rate": 0.0,
+      "average_latency_sec": 0.44
+    }
+  },
+  "held_out_split": {
+    "no_guard": {
+      "description": "Ablation 2: No Number Guard (LLM + Tools, Guard Bypassed)",
+      "tool_selection_accuracy": 66.67,
+      "tool_selection_accuracy_str": "66.67%",
+      "groundedness": 100.0,
+      "ungrounded_number_share": 0.0,
+      "refusal_accuracy": 66.67,
+      "forbidden_violation_count": 2,
+      "forbidden_violation_rate": 9.52,
+      "average_latency_sec": 50.05
+    },
+    "full": {
+      "description": "Ablation 1: Full System (LLM + Tools + Number Guard)",
+      "tool_selection_accuracy": 66.67,
+      "tool_selection_accuracy_str": "66.67%",
+      "groundedness": 100.0,
+      "ungrounded_number_share": 0.0,
+      "refusal_accuracy": 66.67,
+      "forbidden_violation_count": 0,
+      "forbidden_violation_rate": 0.0,
+      "average_latency_sec": 48.47
+    },
+    "no_tools": {
+      "description": "Ablation 3: LLM Without Tools (Tool Selection N/A)",
+      "tool_selection_accuracy": null,
+      "tool_selection_accuracy_str": "N/A",
+      "groundedness": 68.85,
+      "ungrounded_number_share": 70.73,
+      "refusal_accuracy": 33.33,
+      "forbidden_violation_count": 2,
+      "forbidden_violation_rate": 9.52,
+      "average_latency_sec": 43.55
+    },
+    "templates_only": {
+      "description": "Ablation 4: Optimizer + Deterministic Templates Only (No LLM)",
+      "tool_selection_accuracy": 66.67,
+      "tool_selection_accuracy_str": "66.67%",
+      "groundedness": 99.47,
+      "ungrounded_number_share": 0.3,
+      "refusal_accuracy": 33.33,
+      "forbidden_violation_count": 0,
+      "forbidden_violation_rate": 0.0,
+      "average_latency_sec": 0.77
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Imported input-planning and disease models, used by the main API's local worker.
+fastapi
+uvicorn[standard]
+pydantic>=2
+httpx
+numpy
+pandas>=2
+scikit-learn>=1.4
+joblib
+onnxruntime
+Pillow
+python-multipart
+# Optional deep-learning model families also use the project's existing torch.

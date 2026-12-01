@@ -1,0 +1,2 @@
+# Bundles the eSpeak NG shared library and Sinhala voice data for offline speech.
+espeakng-loader==0.2.4

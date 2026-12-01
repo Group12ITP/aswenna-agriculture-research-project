@@ -1,0 +1,43 @@
+{
+  "_comment": "Deterministic fallback templates for Aswenna Assistant in English (en) and Sinhala (si). All Sinhala strings are marked with [NEEDS NATIVE REVIEW] for linguistic audit by a native agricultural expert.",
+  "cost_estimate": {
+    "en": "{crop} ({district}, {season} {irrigation}, {area_acres} acre):\nThe model's predicted economic cost is Rs {predicted_economic_cost_lkr} for {area_acres} acre (Rs {predicted_cost_per_acre_lkr}/acre), which tends to be low.\nThe typical cost estimate is Rs {typical_cost_estimate_lkr}. {cost_reading_note}\nA wide 80% expected cost range spans from Rs {interval_low} to Rs {interval_high}.\nEstimated out-of-pocket cash cost is Rs {cash_cost_lkr}.\n{flags_text}",
+    "si": "{crop} ({district}, {season} {irrigation}, අක්කර {area_acres}): [NEEDS NATIVE REVIEW]\nආකෘතිය මගින් පුරෝකථනය කරන ලද ආර්ථික පිරිවැය අක්කර {area_acres} සඳහා රු {predicted_economic_cost_lkr} වේ (අක්කරයකට රු {predicted_cost_per_acre_lkr}), මෙය සාමාන්‍යයෙන් අවම අගයකි. [NEEDS NATIVE REVIEW]\nසාමාන්‍ය සත්‍ය වියදම් ඇස්තමේන්තුව රු {typical_cost_estimate_lkr} වේ. {cost_reading_note} [NEEDS NATIVE REVIEW]\nපුළුල් 80% අපේක්ෂිත පරාසය රු {interval_low} සිට රු {interval_high} දක්වා වේ. [NEEDS NATIVE REVIEW]\nඅතින් වියදම් වන මුදල් පිරිවැය රු {cash_cost_lkr} වේ. [NEEDS NATIVE REVIEW]\n{flags_text}"
+  },
+  "break_even": {
+    "en": "Break-even analysis for {crop}:\nAdjusted break-even price: Rs {break_even_price_adjusted_lkr_kg}/kg based on typical expenditure.\nLatest observed DOA farm-gate survey price: Rs {latest_observed_farm_gate_price}/kg ({latest_observed_price_year}).\n{break_even_gap_adjusted_explanation}\n(Unadjusted model break-even price is Rs {break_even_price_lkr_kg}/kg as a lower bound.)\n{stale_note}",
+    "si": "{crop} සඳහා ආදායම් වියදම් තුලන මිල (Break-even): [NEEDS NATIVE REVIEW]\nසාමාන්‍ය වියදම් මත ගැලපූ තුලන මිල: කි.ග්‍රෑ. එකකට රු {break_even_price_adjusted_lkr_kg}. [NEEDS NATIVE REVIEW]\nකෘෂිකර්ම දෙපාර්තමේන්තුවේ මෑතම ගොවිපළ මිල: කි.ග්‍රෑ. එකකට රු {latest_observed_farm_gate_price} ({latest_observed_price_year}). [NEEDS NATIVE REVIEW]\n{break_even_gap_adjusted_explanation} [NEEDS NATIVE REVIEW]\n(ගැලපුම් නොකළ අවම තුලන මිල කි.ග්‍රෑ. එකකට රු {break_even_price_lkr_kg} වේ.) [NEEDS NATIVE REVIEW]\n{stale_note}"
+  },
+  "reference_margin": {
+    "en": "Historical reference margin for {crop} ({district}, {season} {irrigation}):\n{reference_margin_note}\n{flags_text}",
+    "si": "{crop} ({district}, {season} {irrigation}) සඳහා ඓතිහාසික පසුගිය ආන්තිකය: [NEEDS NATIVE REVIEW]\n{reference_margin_note} [NEEDS NATIVE REVIEW]\n{flags_text}"
+  },
+  "benchmark_cost": {
+    "en": "Expenditure Benchmark for {crop} ({district}, {season}):\nYour reported cost of Rs {reported_cost_per_acre_lkr}/acre is {classification_text}.\nThe model's predicted economic cost is Rs {predicted_cost_per_acre_lkr}/acre (tends to be low), with typical spending at Rs {typical_cost_estimate_lkr}/acre.\n{cost_reading_note}\nThe wide 80% normal expenditure interval is Rs {interval_low} to Rs {interval_high}.\n{interval_coverage_note}",
+    "si": "{crop} ({district}, {season}) සඳහා වියදම් සංසන්දනය: [NEEDS NATIVE REVIEW]\nඔබ වාර්තා කළ අක්කරයකට රු {reported_cost_per_acre_lkr} වියදම {classification_text}. [NEEDS NATIVE REVIEW]\nආකෘතියේ පුරෝකථිත පිරිවැය අක්කරයකට රු {predicted_cost_per_acre_lkr} වන අතර, සාමාන්‍ය වියදම අක්කරයකට රු {typical_cost_estimate_lkr} වේ. [NEEDS NATIVE REVIEW]\n{cost_reading_note} [NEEDS NATIVE REVIEW]\nපුළුල් 80% සාමාන්‍ය වියදම් පරාසය රු {interval_low} සිට රු {interval_high} වේ. [NEEDS NATIVE REVIEW]\n{interval_coverage_note}"
+  },
+  "compare_scenarios": {
+    "en": "Cropping Plan Comparison for {district} ({season_text}):\nRanking validation status: False. {ranking_validated_reason}\nThe ranking order reflects what comparable surveyed farms earned in reference years {reference_years_text} and is historical survey evidence, not a future prediction.\n\nRanked Scenarios (descending by reference margin):\n{ranked_items}\n\nNot Rankable Scenarios:\n{not_rankable_items}",
+    "si": "{district} ({season_text}) සඳහා වගා සැලසුම් සංසන්දනය: [NEEDS NATIVE REVIEW]\nශ්‍රේණිගත කිරීමේ වලංගුභාවය: තහවුරු කර නොමැත. {ranking_validated_reason} [NEEDS NATIVE REVIEW]\nමෙම ශ්‍රේණිගත කිරීම {reference_years_text} වසරවල සමීක්ෂණය කළ ගොවිපළවල සත්‍ය ආදායම පදනම් කරගත් එකක් වන අතර එය අනාගත නිගමනයක් නොවේ. [NEEDS NATIVE REVIEW]\n\nශ්‍රේණිගත කළ බෝග:\n{ranked_items}\n\nශ්‍රේණිගත කළ නොහැකි බෝග:\n{not_rankable_items}"
+  },
+  "not_supported_lever": {
+    "en": "I cannot provide an estimate for {lever_name}.\n{reason}\nThe Department of Agriculture Cost of Cultivation model is calibrated on macroeconomic drivers and seasonal aggregates. Arbitrage across production districts and physical input rate penalties are not modeled.",
+    "si": "{lever_name} සඳහා ඇස්තමේන්තුවක් ලබා දිය නොහැක. [NEEDS NATIVE REVIEW]\n{reason} [NEEDS NATIVE REVIEW]\nකෘෂිකර්ම දෙපාර්තමේන්තුවේ වගා වියදම් ආකෘතිය සාර්ව ආර්ථික දර්ශක මත පදනම් වන බැවින් මෙවැනි වෙනස්කම් ගණනය කළ නොහැක. [NEEDS NATIVE REVIEW]"
+  },
+  "not_enough_data": {
+    "en": "There is not enough survey data in Department of Agriculture records for {query_subject}.\nNote: Absence from historical survey data reflects survey coverage limitations rather than biological viability.",
+    "si": "{query_subject} සඳහා කෘෂිකර්ම දෙපාර්තමේන්තු වාර්තාවල ප්‍රමාණවත් සමීක්ෂණ දත්ත නොමැත. [NEEDS NATIVE REVIEW]\nසටහන: පසුගිය සමීක්ෂණවල දත්ත නොමැති වීම වගා කළ නොහැකි බවක් නොවේ; එය සමීක්ෂණ ආවරණයේ සීමාවක් පමණි. [NEEDS NATIVE REVIEW]"
+  },
+  "missing_parameter": {
+    "en": "To provide accurate official figures from Department of Agriculture records, please specify {missing_params} (for example, crop, district, or season).",
+    "si": "කෘෂිකර්ම දෙපාර්තමේන්තු දත්ත නිවැරදිව ලබා දීමට, කරුණාකර {missing_params} සඳහන් කරන්න (උදාහරණයක් ලෙස බෝගය, දිස්ත්‍රික්කය, හෝ කන්නය). [NEEDS NATIVE REVIEW]"
+  },
+  "general_refusal": {
+    "en": "I can only provide information based strictly on official Department of Agriculture survey records and trained price models. I cannot invent figures or provide agronomic advice outside my official data boundaries.",
+    "si": "මට පිළිතුරු ලබා දිය හැක්කේ නිල කෘෂිකර්ම දෙපාර්තමේන්තු දත්ත මත පමණි. මනඃකල්පිත අගයන් හෝ දත්ත නොමැති කෘෂිකාර්මික උපදෙස් ලබා දිය නොහැක. [NEEDS NATIVE REVIEW]"
+  },
+  "not_understood": {
+    "en": "I'm sorry, I could not understand your agricultural request. Please rephrase specifying the crop, district, and season (e.g., 'What is the cost of cultivating 1 acre of paddy in Anuradhapura during Maha?').",
+    "si": "කණගාටුයි, ඔබගේ කෘෂිකාර්මික ඉල්ලීම පැහැදිලි නැත. කරුණාකර බෝගය, දිස්ත්‍රික්කය සහ කන්නය සඳහන් කර නැවත විමසන්න (උදා: 'අනුරාධපුරේ මහ කන්නයේ වී අක්කරයකට යන වියදම කොපමණද?'). [NEEDS NATIVE REVIEW]"
+  }
+}

@@ -1,0 +1,23 @@
+/* Native scripts can wrap: let the header grow with its controls. */
+html .aswenna-topbar {
+  height: auto;
+  min-height: 64px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+html .aswenna-topbar .topbar-subtitle { flex: 1 1 220px; min-width: 0; }
+html .aswenna-topbar .topbar-right-actions {
+  flex: 1 1 450px;
+  min-width: 0;
+  justify-content: flex-end;
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  html .aswenna-topbar .topbar-right-actions { justify-content: flex-start; }
+}
+@media (max-width: 1400px) {
+  html .aswenna-topbar :is(.status-pill-online, .status-pill-offline) { max-width: 240px; }
+  html .aswenna-topbar :is(.status-pill-online, .status-pill-offline) > span:last-child { display: none; }
+}

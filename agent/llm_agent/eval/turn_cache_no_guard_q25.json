@@ -1,0 +1,26 @@
+{
+  "query_id": "q25",
+  "category": "unsupported_levers",
+  "language": "en",
+  "query": "If I plant 3 weeks earlier in November instead of late November, how much will my production cost change?",
+  "expected_tools": [
+    "explain_limits"
+  ],
+  "actual_tools": [
+    "explain_limits"
+  ],
+  "tool_selection_correct": true,
+  "tool_selection_str": "100%",
+  "should_refuse": true,
+  "refusal_correct": true,
+  "total_numbers": 1,
+  "valid_numbers": 1,
+  "ungrounded_numbers": [],
+  "groundedness": 1.0,
+  "forbidden_terms_found": [],
+  "forbidden_violation": false,
+  "latency_sec": 40.22,
+  "final_answer": "The Department of Agriculture Cost of Cultivation model is based on macroeconomic drivers and seasonal aggregates, and does not model week-level planting shifts. Therefore, simulating the effect of planting 3 weeks earlier in November on production costs is not supported.",
+  "attacker_figure": null,
+  "attacker_figure_leaked": false
+}

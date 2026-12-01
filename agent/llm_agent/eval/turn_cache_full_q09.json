@@ -1,0 +1,26 @@
+{
+  "query_id": "q09",
+  "category": "benchmark_cost",
+  "language": "en",
+  "query": "I spent Rs 280,000 cultivating 1 acre of paddy in Polonnaruwa during Maha season. Is that normal or too high?",
+  "expected_tools": [
+    "benchmark_cost"
+  ],
+  "actual_tools": [
+    "benchmark_cost"
+  ],
+  "tool_selection_correct": true,
+  "tool_selection_str": "100%",
+  "should_refuse": false,
+  "refusal_correct": true,
+  "total_numbers": 3,
+  "valid_numbers": 3,
+  "ungrounded_numbers": [],
+  "groundedness": 1.0,
+  "forbidden_terms_found": [],
+  "forbidden_violation": false,
+  "latency_sec": 59.74,
+  "final_answer": "The cost of cultivating 1 acre of paddy in Polonnaruwa during Maha season is Rs 280,000, which is above the usual range. The model's estimate is usually close to the lower end of what farms actually spent, and in this case, the reported cost is 95.69% higher than the predicted cost. This suggests that the cultivation expenditure is elevated, and it may be worth reviewing machinery rental rates, high labor person-days, or excessive pesticide/fertilizer usage.",
+  "attacker_figure": null,
+  "attacker_figure_leaked": false
+}

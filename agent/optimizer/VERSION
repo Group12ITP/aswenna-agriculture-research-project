@@ -1,0 +1,5 @@
+VERSION=2.2.1
+RELEASE_DATE=2026-10-22
+COMMIT_HASH=08d77f62dbf7f81af6a6e286c658ae2764f71cca
+STATUS=Frozen; Tier A simulated margins not validated
+ARCHITECTURE=Reference Margin Ranking & Live-Aligned Conformal Prediction

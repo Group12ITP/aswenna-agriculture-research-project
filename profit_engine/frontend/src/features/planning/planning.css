@@ -1,0 +1,84 @@
+.planning-page{width:100%;min-width:0;padding:clamp(14px,2vw,30px);color:#19372b}
+.planning-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#113e31;color:#f7fff8;padding:clamp(22px,4vw,42px);border-radius:20px;margin-bottom:20px}
+.planning-hero h1{color:inherit;font-size:clamp(28px,4vw,44px);margin:0 0 8px;line-height:1.1}
+.planning-hero p{margin:0;max-width:54ch;color:#e1f2e6}
+.planning-grid,.planning-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:16px 0}
+.planning-card{background:#fff;border:1px solid #dce8df;border-radius:16px;padding:20px;min-width:0}
+.planning-card h2,.planning-card h3{margin:0 0 10px}
+.planning-card p,.planning-note{margin:8px 0;color:#496157;line-height:1.5}
+.planning-map{height:clamp(260px,38vw,450px);background:#ecf2e9;border-radius:12px;overflow:hidden;z-index:0}
+.planning-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:14px 0}
+.planning-page label{display:grid;gap:5px;font-size:.88rem;font-weight:600}
+.planning-page input,.planning-page select{min-width:0;width:100%;color:#172e25;padding:9px;border:1px solid #9fbaaa;border-radius:8px;background:#fff}
+.planning-page button{border:1px solid #36775b;background:#fff;color:#18432f;border-radius:8px;padding:9px 14px;font-weight:650;cursor:pointer}
+.planning-page button[data-primary],.planning-page button[aria-pressed=true]{background:#237454;color:#fff}
+.planning-page button:disabled{opacity:.55;cursor:default}
+.planning-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.planning-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}
+.planning-summary div{background:#f0f7ef;padding:12px;border-radius:8px}
+.planning-summary dt{font-size:.8rem;color:#39574a}
+.planning-summary dd{margin:4px 0 0;font-weight:750;font-size:1.1rem}
+.planning-alert{background:#fff2da;padding:11px 14px;border-radius:8px;color:#663b00}
+.planning-plot-list{list-style:none;padding:0}
+.planning-plot-list li{padding:8px 0;border-bottom:1px solid #e0ebe2}
+.planning-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+.planning-table{width:100%;border-collapse:collapse;text-align:left}
+.planning-table td,.planning-table th{border-bottom:1px solid #dce8df;padding:8px;overflow-wrap:anywhere}
+.planning-scroll{overflow:auto}
+.planning-page fieldset{margin:12px 0;border:1px solid #dce8df;border-radius:10px;padding:12px}
+.planning-page .planning-consent{display:flex;align-items:flex-start;margin:12px 0}
+.planning-consent input{width:auto;margin-top:3px}
+.planning-page{--planning-ink:#173b30;--planning-tint:#e9f3e8}
+.planning-hero{position:relative;isolation:isolate;overflow:hidden;min-height:166px;padding:clamp(20px,2.3vw,32px);background:linear-gradient(120deg,#10392d 22%,#1c6248);box-shadow:0 15px 36px #143e2a24}
+.planning-hero::after{position:absolute;inset:0 0 0 45%;content:"";z-index:-1;background:repeating-linear-gradient(143deg,transparent 0 19px,#c6e9a726 20px 22px);mask-image:linear-gradient(90deg,transparent,black)}
+.planning-truck-hero{background:linear-gradient(120deg,#163834 20%,#266661)}
+.planning-truck-hero::after{background:repeating-radial-gradient(ellipse at 100% 110%,transparent 0 24px,#b6e4bd38 25px 27px)}
+.planning-hero-icon{width:46px;height:46px;border-radius:13px;background:#e7f8e31f;color:#e2ffc0;display:grid;place-items:center;margin-bottom:14px}
+.planning-page button{display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .18s,border-color .18s,box-shadow .18s}
+.planning-page button:focus-visible,.planning-page input:focus-visible,.planning-page select:focus-visible{outline:3px solid #d88d24;outline-offset:3px}
+.planning-page button:not(:disabled):hover{box-shadow:0 3px 12px #163b292a}
+.planning-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0;scroll-margin-top:115px}
+.planning-steps button{justify-content:flex-start;text-align:left;padding:12px;color:#3b5d4e;border-color:#d5e3d9;min-width:0}
+.planning-steps button[aria-current=step]{background:var(--planning-tint);border-color:#4e8066;color:var(--planning-ink);box-shadow:inset 0 -3px #3b7b55}
+.planning-step-number{flex:none;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#edf4ed;font-size:.83rem}
+.planning-steps button[aria-current=step] .planning-step-number{color:#fff;background:#286149}
+.planning-stage{animation:planning-enter .32s ease-out}
+@keyframes planning-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.planning-card{box-shadow:0 12px 28px #183e280d}
+.planning-card-heading{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.planning-card-heading h2{margin:0}
+.planning-stage-footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:18px}
+.planning-stage-footer [data-primary]{margin-inline-start:auto}
+.planning-view-switch{margin:14px 0}
+.field-model{background:radial-gradient(ellipse at 50% 28%,#f2f7dc,#e2eedf 75%);padding:12px;border:1px solid #cfe1d2;border-radius:14px}
+.field-model svg[role=img]{display:block;width:100%;max-height:420px}
+.planning-page .planning-diorama{height:clamp(390px,58vh,700px);border-radius:12px}
+.field-render-controls{margin-bottom:10px}
+.planning-field-source{align-items:end;margin-inline-start:auto}
+.planning-location-link{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.planning-location-link label{flex:1 1 240px}
+.planning-location-link button{min-height:40px}
+.field-model-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.field-model-controls label{flex:1;min-width:160px}
+.planning-page input[type=range]{accent-color:#28704c;padding:0}
+.field-size-legend{display:flex;gap:15px;flex-wrap:wrap;margin:14px 0}
+.field-size-legend b{display:inline-grid;place-items:center;background:#174b35;color:#fff;border-radius:50%;width:23px;height:23px}
+.field-size-legend span:nth-child(2) b{background:#f8e3a3;color:#4a371a}
+.planning-loading{display:flex;gap:10px;align-items:center;color:#245340;margin-top:16px;font-weight:650}
+.planning-loading span{width:18px;height:18px;border:2px solid #b6d9be;border-top-color:#226343;border-radius:50%;animation:planning-spin .7s linear infinite}
+@keyframes planning-spin{to{transform:rotate(360deg)}}
+.planning-location-grid{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2.5fr);gap:14px;margin:15px 0}
+.planning-pin-list{display:grid;align-content:start;gap:8px}
+.planning-pin-row{display:flex;gap:4px}
+.planning-pin-row button:first-child{flex:1;justify-content:flex-start;min-width:0;flex-wrap:wrap}
+.planning-pin-row button span{margin-inline-start:auto;font-size:.75rem;opacity:.9}
+.planning-pin-map{position:relative;margin-bottom:8px}
+.planning-map.is-picking{cursor:crosshair}
+.planning-crosshair{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);color:#212820;pointer-events:none;filter:drop-shadow(0 0 2px white)}
+.planning-route-stops{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:5px}
+.planning-route-stops li{display:flex;gap:9px;align-items:center;padding:6px;background:#eaf4ec;border-radius:8px;animation:planning-enter .28s both;animation-delay:var(--stop-delay)}
+.planning-route-stops li span{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:#285f48;color:#fff}
+.planning-route-line{stroke-dasharray:12 5;animation:planning-flow 1.1s linear 3}
+@keyframes planning-flow{to{stroke-dashoffset:-17}}
+@media(max-width:650px){.planning-location-grid{grid-template-columns:minmax(0,1fr)}.planning-steps button{font-size:.78rem;padding:8px;align-items:flex-start;flex-direction:column}.planning-hero{min-height:auto}}
+@media(prefers-reduced-motion:reduce){.planning-page *,.planning-page *::before,.planning-page *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

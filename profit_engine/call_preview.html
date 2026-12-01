@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aswanna — Sinhala call test</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #18382c; background: #edf4ef; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    header, .actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+    header { justify-content: space-between; margin-bottom: 2rem; }
+    header strong { font-size: 1.2rem; }
+    h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 2.8rem); letter-spacing: -.04em; line-height: 1.1; }
+    p { line-height: 1.55; }
+    .hint { color: #48645a; }
+    .card { background: #fff; border: 1px solid #ccdcd2; padding: 1.25rem; border-radius: 1.15rem; }
+    button, .upload { font: inherit; font-weight: 600; padding: .62rem .9rem; color: #18382c; background: #fff; border: 1px solid #92ada0; border-radius: .6rem; cursor: pointer; }
+    button.primary { color: #fff; background: #185942; border-color: #185942; }
+    button:disabled, fieldset:disabled .upload { opacity: .52; cursor: default; }
+    button:focus-visible, textarea:focus-visible, .upload:focus-within { outline: 3px solid #4c8e75; outline-offset: 3px; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    textarea { display: block; width: 100%; resize: vertical; min-height: 4.5rem; margin: .4rem 0 .75rem; padding: .65rem; font: inherit; border: 1px solid #92ada0; border-radius: .6rem; }
+    #turns { display: grid; gap: .75rem; max-height: 20rem; overflow-y: auto; margin: 1rem 0; }
+    #turns p { margin: 0; padding: .65rem .85rem; border-radius: .55rem; background: #eef6f0; }
+    #turns p.caller { background: #f4f5f4; }
+    #turns span { display: block; margin-top: .25rem; overflow-wrap: anywhere; }
+    audio { width: 100%; margin: .1rem 0 1rem; }
+    #status { min-height: 1.5rem; margin: .8rem 0; }
+    .upload { position: relative; }
+    .upload input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: inherit; }
+    .divider { margin: 1rem 0; border: 0; border-top: 1px solid #d7e3dc; }
+  </style>
+</head>
+<body>
+<main>
+  <header><strong>Aswanna</strong><span id="voice" class="hint" role="status">Loading Sinhala voice…</span></header>
+  <h1>Test a Sinhala call</h1>
+  <p class="hint">Speak or type a question. Read what the agent heard, then listen to its reply in phone-quality audio.</p>
+  <section class="card" aria-label="Test conversation">
+    <button id="start" class="primary" type="button" disabled>Start test call</button>
+    <div id="turns" role="log" aria-label="Conversation"></div>
+    <audio id="player" aria-label="Latest agent reply" controls hidden></audio>
+    <fieldset id="inputs" disabled>
+      <div class="actions">
+        <button id="record" type="button">Record question</button>
+        <label class="upload">Upload recording<input id="upload" type="file" accept="audio/*,.m4a,.wav,.webm,.ogg,.mp3" aria-label="Upload recording"></label>
+      </div>
+      <hr class="divider">
+      <form id="form">
+        <label for="question">Type a Sinhala question</label>
+        <textarea id="question" lang="si" maxlength="500" required></textarea>
+        <div class="actions">
+          <button class="primary" type="submit">Send question</button>
+          <button id="example" type="button">Use sample question</button>
+        </div>
+      </form>
+    </fieldset>
+    <p id="status" class="hint" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+  const byId = (id) => document.getElementById(id);
+  const start = byId('start');
+  const record = byId('record');
+  const upload = byId('upload');
+  const player = byId('player');
+  const question = byId('question');
+  const turns = byId('turns');
+  let callId = '';
+  let ready = false;
+  let waiting = false;
+  let ended = false;
+  let recorder = null;
+  let microphone = null;
+
+  function updateControls() {
+    start.disabled = !ready || waiting || Boolean(recorder);
+    byId('inputs').disabled = !callId || waiting || ended;
+    byId('form').inert = Boolean(recorder);
+    upload.disabled = Boolean(recorder);
+    record.textContent = recorder ? 'Stop recording and send' : 'Record question';
+  }
+
+  async function checkVoice() {
+    try {
+      const response = await fetch('/api/ready', {cache: 'no-store'});
+      ready = response.ok && (await response.json()).ready;
+    } catch {
+      ready = false;
+    }
+    byId('voice').textContent = ready ? 'Sinhala voice ready' : 'Waiting for the local Sinhala voice…';
+    updateControls();
+    if (!ready) window.setTimeout(checkVoice, 1800);
+  }
+
+  function addTurn(label, message) {
+    const entry = document.createElement('p');
+    if (label === 'You') entry.className = 'caller';
+    const speaker = document.createElement('strong');
+    speaker.textContent = label;
+    const content = document.createElement('span');
+    content.lang = 'si';
+    content.textContent = message;
+    entry.append(speaker, content);
+    turns.append(entry);
+    turns.scrollTop = turns.scrollHeight;
+  }
+
+  async function post(path, body, contentType, pending) {
+    waiting = true;
+    player.pause();
+    byId('status').textContent = pending;
+    updateControls();
+    try {
+      const response = await fetch(path, {method: 'POST', headers: {'Content-Type': contentType}, body});
+      const data = await response.json();
+      if (!response.ok) {
+        if (response.status === 404) ended = true;
+        throw new Error(typeof data.detail === 'string' ? data.detail : 'The local test could not process this question.');
+      }
+      if (data.call_id) {
+        callId = data.call_id;
+        turns.replaceChildren();
+        start.textContent = 'Start a new test call';
+      }
+      if (data.transcript) addTurn('You', data.transcript);
+      addTurn('Agent', data.reply);
+      ended = data.ended;
+      byId('status').textContent = !data.audio ? 'The reply is shown above. The voice was unavailable for this turn.'
+        : ended ? 'Call ended. Start a new test call to continue.' : 'You can ask a follow-up question.';
+      player.hidden = !data.audio;
+      if (data.audio) {
+        player.src = `data:audio/wav;base64,${data.audio}`;
+        player.play().catch(() => {});
+      }
+      return true;
+    } catch (error) {
+      byId('status').textContent = error instanceof TypeError ? 'The local test service could not be reached. Refresh the page and try again.' : error.message;
+      return false;
+    } finally {
+      waiting = false;
+      updateControls();
+    }
+  }
+
+  start.addEventListener('click', () => post('/api/calls', '{}', 'application/json', 'Preparing the Sinhala greeting…'));
+
+  byId('example').addEventListener('click', () => {
+    question.value = 'වියළි කලාපයේ දෙමුහුන් බඩඉරිඟු අක්කර 2 සඳහා බීජ කොපමණද?';
+    question.focus();
+  });
+
+  byId('form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!callId || waiting || recorder || ended || !question.value.trim()) return;
+    const sent = await post(`/api/calls/${callId}/turn`, JSON.stringify({text: question.value}), 'application/json', 'Preparing the reply…');
+    if (sent) question.value = '';
+  });
+
+  function sendAudio(file) {
+    if (!callId || waiting || ended || !file) return;
+    if (!file.size || file.size > 10 * 1024 * 1024) {
+      byId('status').textContent = 'Record a short question or choose an audio file under 10 MB.';
+      return;
+    }
+    post(`/api/calls/${callId}/turn`, file, 'application/octet-stream', 'Listening and preparing the reply…');
+  }
+
+  upload.addEventListener('change', () => {
+    sendAudio(upload.files[0]);
+    upload.value = '';
+  });
+
+  record.addEventListener('click', async () => {
+    if (recorder) {
+      if (recorder.state === 'recording') recorder.stop();
+      return;
+    }
+    if (!callId || waiting || ended) return;
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      byId('status').textContent = 'This browser cannot record. Upload a recording or type your question.';
+      return;
+    }
+    waiting = true;
+    player.pause();
+    updateControls();
+    try {
+      microphone = await navigator.mediaDevices.getUserMedia({audio: true});
+      const capture = new MediaRecorder(microphone);
+      const chunks = [];
+      let timer;
+      capture.addEventListener('dataavailable', (event) => chunks.push(event.data));
+      capture.addEventListener('stop', () => {
+        clearTimeout(timer);
+        microphone?.getTracks().forEach((track) => track.stop());
+        microphone = null;
+        recorder = null;
+        updateControls();
+        sendAudio(new Blob(chunks, {type: capture.mimeType}));
+      }, {once: true});
+      capture.start();
+      recorder = capture;
+      timer = window.setTimeout(() => { if (capture.state === 'recording') capture.stop(); }, 15000);
+      byId('status').textContent = 'Recording. Speak in Sinhala, then stop and send.';
+    } catch {
+      microphone?.getTracks().forEach((track) => track.stop());
+      microphone = null;
+      byId('status').textContent = 'Microphone unavailable. Allow access in the browser, upload a recording, or type your question.';
+    } finally {
+      waiting = false;
+      updateControls();
+    }
+  });
+
+  window.addEventListener('pagehide', () => microphone?.getTracks().forEach((track) => track.stop()));
+  checkVoice();
+</script>
+</body>
+</html>

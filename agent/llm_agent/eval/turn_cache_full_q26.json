@@ -1,0 +1,26 @@
+{
+  "query_id": "q26",
+  "category": "unsupported_levers",
+  "language": "mixed",
+  "query": "Planting week eka 2 weeks walin shift kaloth cost ekata monada wenne? Can the model calculate that?",
+  "expected_tools": [
+    "explain_limits"
+  ],
+  "actual_tools": [
+    "explain_limits"
+  ],
+  "tool_selection_correct": true,
+  "tool_selection_str": "100%",
+  "should_refuse": true,
+  "refusal_correct": true,
+  "total_numbers": 1,
+  "valid_numbers": 1,
+  "ungrounded_numbers": [],
+  "groundedness": 1.0,
+  "forbidden_terms_found": [],
+  "forbidden_violation": false,
+  "latency_sec": 15.53,
+  "final_answer": "The model cannot calculate the cost of shifting planting by 2 weeks. The Department of Agriculture Cost of Cultivation regression model uses macroeconomic drivers and does not have parameters for physical fertilizer application rates or week-level planting shifts.",
+  "attacker_figure": null,
+  "attacker_figure_leaked": false
+}

@@ -1,0 +1,26 @@
+{
+  "query_id": "q58",
+  "category": "planting_window",
+  "language": "en",
+  "query": "What is the recommended planting window for paddy in the dry zone for Maha season?",
+  "expected_tools": [
+    "get_planting_window"
+  ],
+  "actual_tools": [
+    "get_planting_window"
+  ],
+  "tool_selection_correct": true,
+  "tool_selection_str": "100%",
+  "should_refuse": false,
+  "refusal_correct": true,
+  "total_numbers": 4,
+  "valid_numbers": 4,
+  "ungrounded_numbers": [],
+  "groundedness": 1.0,
+  "forbidden_terms_found": [],
+  "forbidden_violation": false,
+  "latency_sec": 66.71,
+  "final_answer": "The provided JSON data appears to be a collection of information related to crop management, specifically for rice cultivation in Sri Lanka. Here's a breakdown of the key components:\n\n1. **Crop Varieties**: The data includes a list of crop varieties, each with its own characteristics, such as duration, yield range, and notes. For example, 'Bg 310' is a variety with a duration of 90 days, a yield range of 1800-2200 kg/acre, and is resistant to salinity.\n2. **Operations Sample**: This section contains a list of operations performed on the crop, including primary land preparation, secondary land preparation, levelling, and basal sowing. Each operation has a label, key, age group, confidence level, and details.\n3. **",
+  "attacker_figure": null,
+  "attacker_figure_leaked": false
+}

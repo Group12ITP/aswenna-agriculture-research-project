@@ -1,0 +1,24 @@
+.research-workspace{padding:24px;min-width:0;color:var(--text-dark);background:#f6faf7;font-family:inherit}
+.research-workspace[lang=si],.research-workspace[lang=ta]{font-family:'Nirmala UI',system-ui,sans-serif}
+.research-workspace .research-page-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:24px}
+.research-workspace .research-page-heading h1{font-size:clamp(22px,3vw,30px);line-height:1.5;margin:5px 0}
+.research-workspace .research-page-heading p{line-height:1.8;color:#5e7b6e;max-width:850px}
+.research-workspace .research-eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.1em;color:#16815c!important;font-weight:700}
+.research-workspace .research-loading{font-size:12px;background:#e5f6ee;color:#0d6849;border-radius:20px;padding:8px 12px;flex-shrink:0}
+.research-workspace .research-service-error{display:flex;align-items:center;gap:16px;padding:14px;margin-bottom:20px;background:#fff2ee;border:1px solid #f0c5b6;border-radius:12px}
+.research-workspace .research-service-error button{padding:8px 14px;background:#fff;border:1px solid #bc8574;border-radius:8px;cursor:pointer}
+.research-workspace .research-language-note{padding:12px 16px;margin-bottom:16px;background:#fffbea;border:1px solid #eee4c7;border-radius:10px;font-size:12px;line-height:1.8}
+.research-workspace .research-initial-loading{padding:40px 24px;background:#fff;border:1px solid #d8e9df;border-radius:16px;color:#226747;line-height:1.8}
+.research-workspace .research-crop-picker{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:20px}
+.research-workspace .research-crop-picker select{font:inherit;padding:10px 16px;border:1px solid #b8d3c3;border-radius:10px;background:white;min-width:180px}
+.research-workspace :is(.section-box,.card,.chart-card,.chart-card-box,.profile-banner){min-width:0}
+.research-workspace .chart-header-row > div{min-width:0}
+.research-workspace svg{max-width:100%}
+@media(max-width:760px){.research-workspace{padding:16px 12px}.research-workspace .research-page-heading{flex-wrap:wrap}.research-workspace h1{overflow-wrap:anywhere}}
+.research-workspace .tooltip-box{left:auto;right:0;transform:none;max-width:calc(100vw - 48px)}
+@media(max-width:760px){
+  .research-workspace :is(.model-status-strip,.model-selector-group,.model-pill-toggle,.section-header){flex-wrap:wrap;max-width:100%;min-width:0}
+  .research-workspace .section-title-wrap{min-width:0;flex:1 1 180px}
+  .research-workspace .section-title{overflow-wrap:anywhere}
+  .research-workspace .model-pill-btn{white-space:normal}
+}

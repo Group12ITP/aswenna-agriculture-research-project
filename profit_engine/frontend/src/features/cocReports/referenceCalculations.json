@@ -1,0 +1,1419 @@
+[
+  {
+    "id": "1.1",
+    "source_sheet": "Sheet3",
+    "calculated": {
+      "components": {
+        "labour": 53735.0,
+        "machinery": 38035.0,
+        "material": 61040.0
+      },
+      "incl_total": 152810.0,
+      "cash_total": 127228.0,
+      "returns": {
+        "yield": 2623.0,
+        "price": 105.0,
+        "gross": 275415.0,
+        "profit_incl": 122605.0,
+        "profit_excl": 148187.0,
+        "unit_incl": 58.257720167746854,
+        "unit_excl": 48.50476553564621
+      },
+      "hectare": {
+        "yield": 6481.433,
+        "gross": 680550.465,
+        "profit_incl": 302956.955,
+        "profit_excl": 366170.077
+      }
+    },
+    "issues": [
+      {
+        "field": "Sheet3-r10.total",
+        "source": 8180.0,
+        "calculated": 8108.0,
+        "difference": -72.0,
+        "message": "Operation components versus printed row total"
+      }
+    ]
+  },
+  {
+    "id": "1.2",
+    "source_sheet": "Sheet4",
+    "calculated": {
+      "components": {
+        "labour": 51944.0,
+        "machinery": 44647.0,
+        "material": 43641.0
+      },
+      "incl_total": 140232.0,
+      "cash_total": 100778.0,
+      "returns": {
+        "yield": 2102.0,
+        "price": 113.0,
+        "gross": 237526.0,
+        "profit_incl": 97294.0,
+        "profit_excl": 136748.0,
+        "unit_incl": 66.71360608943863,
+        "unit_excl": 47.94386298763083
+      },
+      "hectare": {
+        "yield": 5194.042,
+        "gross": 586926.746,
+        "profit_incl": 240413.47400000002,
+        "profit_excl": 337904.308
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.3",
+    "source_sheet": "Sheet5",
+    "calculated": {
+      "components": {
+        "labour": 47142.0,
+        "machinery": 32750.0,
+        "material": 55928.0
+      },
+      "incl_total": 135820.0,
+      "cash_total": 105104.0,
+      "returns": {
+        "yield": 1858.0,
+        "price": 107.0,
+        "gross": 198806.0,
+        "profit_incl": 62986.0,
+        "profit_excl": 93702.0,
+        "unit_incl": 73.10010764262648,
+        "unit_excl": 56.568353067814854
+      },
+      "hectare": {
+        "yield": 4591.118,
+        "gross": 491249.626,
+        "profit_incl": 155638.40600000002,
+        "profit_excl": 231537.64200000002
+      }
+    },
+    "issues": [
+      {
+        "field": "yield_ha",
+        "source": 3989.0,
+        "calculated": 4591.118,
+        "difference": 602.1180000000004,
+        "message": "Published acre-to-hectare conversion"
+      },
+      {
+        "field": "gross_ha",
+        "source": 426856.0,
+        "calculated": 491249.626,
+        "difference": 64393.62599999999,
+        "message": "Published acre-to-hectare conversion"
+      },
+      {
+        "field": "profit_incl_ha",
+        "source": 135237.0,
+        "calculated": 155638.40600000002,
+        "difference": 20401.406000000017,
+        "message": "Published acre-to-hectare conversion"
+      },
+      {
+        "field": "profit_excl_ha",
+        "source": 201188.0,
+        "calculated": 231537.64200000002,
+        "difference": 30349.64200000002,
+        "message": "Published acre-to-hectare conversion"
+      }
+    ]
+  },
+  {
+    "id": "1.4",
+    "source_sheet": "Sheet6",
+    "calculated": {
+      "components": {
+        "labour": 49468.0,
+        "machinery": 44207.0,
+        "material": 56325.0
+      },
+      "incl_total": 150000.0,
+      "cash_total": 116232.0,
+      "returns": {
+        "yield": 2649.0,
+        "price": 108.0,
+        "gross": 286092.0,
+        "profit_incl": 136092.0,
+        "profit_excl": 169860.0,
+        "unit_incl": 56.625141562853905,
+        "unit_excl": 43.87768969422424
+      },
+      "hectare": {
+        "yield": 6545.679,
+        "gross": 706933.332,
+        "profit_incl": 336283.332,
+        "profit_excl": 419724.06
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.5",
+    "source_sheet": "Sheet7",
+    "calculated": {
+      "components": {
+        "labour": 49746.0,
+        "machinery": 41111.0,
+        "material": 48290.0
+      },
+      "incl_total": 139147.0,
+      "cash_total": 85939.0,
+      "returns": {
+        "yield": 1736.0,
+        "price": 122.0,
+        "gross": 211792.0,
+        "profit_incl": 72645.0,
+        "profit_excl": 125853.0,
+        "unit_incl": 80.15380184331798,
+        "unit_excl": 49.50403225806452
+      },
+      "hectare": {
+        "yield": 4289.656,
+        "gross": 523338.032,
+        "profit_incl": 179505.795,
+        "profit_excl": 310982.76300000004
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.6",
+    "source_sheet": "Sheet8",
+    "calculated": {
+      "components": {
+        "labour": 75618.0,
+        "machinery": 35480.0,
+        "material": 46770.0
+      },
+      "incl_total": 157868.0,
+      "cash_total": 97862.0,
+      "returns": {
+        "yield": 2037.0,
+        "price": 123.0,
+        "gross": 250551.0,
+        "profit_incl": 92683.0,
+        "profit_excl": 152689.0,
+        "unit_incl": 77.50024545900834,
+        "unit_excl": 48.042218949435444
+      },
+      "hectare": {
+        "yield": 5033.427000000001,
+        "gross": 619111.5210000001,
+        "profit_incl": 229019.693,
+        "profit_excl": 377294.51900000003
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.7",
+    "source_sheet": "Sheet9",
+    "calculated": {
+      "components": {
+        "labour": 47969.0,
+        "machinery": 36329.0,
+        "material": 43937.0
+      },
+      "incl_total": 128235.0,
+      "cash_total": 95947.0,
+      "returns": {
+        "yield": 1812.0,
+        "price": 132.0,
+        "gross": 239184.0,
+        "profit_incl": 110949.0,
+        "profit_excl": 143237.0,
+        "unit_incl": 70.76986754966887,
+        "unit_excl": 52.950883002207505
+      },
+      "hectare": {
+        "yield": 4477.452,
+        "gross": 591023.664,
+        "profit_incl": 274154.979,
+        "profit_excl": 353938.62700000004
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.8",
+    "source_sheet": "Sheet10",
+    "calculated": {
+      "components": {
+        "labour": 59893.0,
+        "machinery": 50047.0,
+        "material": 48348.0
+      },
+      "incl_total": 158288.0,
+      "cash_total": 120399.0,
+      "returns": {
+        "yield": 1936.0,
+        "price": 116.0,
+        "gross": 224576.0,
+        "profit_incl": 66288.0,
+        "profit_excl": 104177.0,
+        "unit_incl": 81.7603305785124,
+        "unit_excl": 62.189566115702476
+      },
+      "hectare": {
+        "yield": 4783.856,
+        "gross": 554927.296,
+        "profit_incl": 163797.64800000002,
+        "profit_excl": 257421.367
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.9",
+    "source_sheet": "Sheet11",
+    "calculated": {
+      "components": {
+        "labour": 51052.0,
+        "machinery": 37646.0,
+        "material": 48733.0
+      },
+      "incl_total": 137431.0,
+      "cash_total": 89583.0,
+      "returns": {
+        "yield": 2154.0,
+        "price": 113.0,
+        "gross": 243402.0,
+        "profit_incl": 105971.0,
+        "profit_excl": 153819.0,
+        "unit_incl": 63.802692664809655,
+        "unit_excl": 41.589136490250695
+      },
+      "hectare": {
+        "yield": 5322.534000000001,
+        "gross": 601446.3420000001,
+        "profit_incl": 261854.34100000001,
+        "profit_excl": 380086.749
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.10",
+    "source_sheet": "Sheet12",
+    "calculated": {
+      "components": {
+        "labour": 40909.0,
+        "machinery": 40930.0,
+        "material": 48204.0
+      },
+      "incl_total": 130043.0,
+      "cash_total": 104122.0,
+      "returns": {
+        "yield": 2132.0,
+        "price": 106.0,
+        "gross": 225992.0,
+        "profit_incl": 95949.0,
+        "profit_excl": 121870.0,
+        "unit_incl": 60.99577861163227,
+        "unit_excl": 48.83771106941839
+      },
+      "hectare": {
+        "yield": 5268.1720000000005,
+        "gross": 558426.2320000001,
+        "profit_incl": 237089.97900000002,
+        "profit_excl": 301140.77
+      }
+    },
+    "issues": [
+      {
+        "field": "Sheet12-r10.total",
+        "source": 77222.0,
+        "calculated": 7722.0,
+        "difference": -69500.0,
+        "message": "Operation components versus printed row total"
+      },
+      {
+        "field": "profit_excl_ha",
+        "source": 315967.0,
+        "calculated": 301140.77,
+        "difference": -14826.229999999981,
+        "message": "Published acre-to-hectare conversion"
+      },
+      {
+        "field": "unit_excl",
+        "source": 48.86,
+        "calculated": 48.83771106941839,
+        "difference": -0.022288930581609634,
+        "message": "Recalculated indicator versus published value"
+      }
+    ]
+  },
+  {
+    "id": "1.11",
+    "source_sheet": "Sheet13",
+    "calculated": {
+      "components": {
+        "labour": 60087.0,
+        "machinery": 51644.0,
+        "material": 47815.0
+      },
+      "incl_total": 159546.0,
+      "cash_total": 115566.0,
+      "returns": {
+        "yield": 2455.0,
+        "price": 109.0,
+        "gross": 267595.0,
+        "profit_incl": 108049.0,
+        "profit_excl": 152029.0,
+        "unit_incl": 64.98818737270875,
+        "unit_excl": 47.07372708757637
+      },
+      "hectare": {
+        "yield": 6066.305,
+        "gross": 661227.245,
+        "profit_incl": 266989.079,
+        "profit_excl": 375663.659
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.12",
+    "source_sheet": "Sheet14",
+    "calculated": {
+      "components": {
+        "labour": 51987.0,
+        "machinery": 43671.0,
+        "material": 36727.0
+      },
+      "incl_total": 132385.0,
+      "cash_total": 94732.0,
+      "returns": {
+        "yield": 1214.0,
+        "price": 123.0,
+        "gross": 149322.0,
+        "profit_incl": 16937.0,
+        "profit_excl": 54590.0,
+        "unit_incl": 109.04859967051071,
+        "unit_excl": 78.0329489291598
+      },
+      "hectare": {
+        "yield": 2999.7940000000003,
+        "gross": 368974.662,
+        "profit_incl": 41851.327000000005,
+        "profit_excl": 134891.89
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.13",
+    "source_sheet": "Sheet15",
+    "calculated": {
+      "components": {
+        "labour": 120257.0,
+        "machinery": 30467.0,
+        "material": 37735.0
+      },
+      "incl_total": 188459.0,
+      "cash_total": 105439.0,
+      "returns": {
+        "yield": 954.0,
+        "price": 120.0,
+        "gross": 114480.0,
+        "profit_incl": -73979.0,
+        "profit_excl": 9041.0,
+        "unit_incl": 197.54612159329142,
+        "unit_excl": 110.52306079664571
+      },
+      "hectare": {
+        "yield": 2357.3340000000003,
+        "gross": 282880.08,
+        "profit_incl": -182802.109,
+        "profit_excl": 22340.311
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.14",
+    "source_sheet": "Sheet16",
+    "calculated": {
+      "components": {
+        "labour": 43152.0,
+        "machinery": 41451.0,
+        "material": 41718.0
+      },
+      "incl_total": 126321.0,
+      "cash_total": 95127.0,
+      "returns": {
+        "yield": 1407.0,
+        "price": 111.0,
+        "gross": 156177.0,
+        "profit_incl": 29856.0,
+        "profit_excl": 61050.0,
+        "unit_incl": 89.78038379530916,
+        "unit_excl": 67.60980810234541
+      },
+      "hectare": {
+        "yield": 3476.697,
+        "gross": 385913.367,
+        "profit_incl": 73774.176,
+        "profit_excl": 150854.55000000002
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.15",
+    "source_sheet": "Sheet17",
+    "calculated": {
+      "components": {
+        "labour": 56990.0,
+        "machinery": 50003.0,
+        "material": 42702.0
+      },
+      "incl_total": 149695.0,
+      "cash_total": 106103.0,
+      "returns": {
+        "yield": 1361.0,
+        "price": 113.0,
+        "gross": 153793.0,
+        "profit_incl": 4098.0,
+        "profit_excl": 47690.0,
+        "unit_incl": 109.98897869213813,
+        "unit_excl": 77.95958853783982
+      },
+      "hectare": {
+        "yield": 3363.031,
+        "gross": 380022.503,
+        "profit_incl": 10126.158,
+        "profit_excl": 117841.99
+      }
+    },
+    "issues": [
+      {
+        "field": "Sheet17-r4.total",
+        "source": 25556.0,
+        "calculated": 25604.0,
+        "difference": 48.0,
+        "message": "Operation components versus printed row total"
+      }
+    ]
+  },
+  {
+    "id": "1.16",
+    "source_sheet": "Sheet18",
+    "calculated": {
+      "components": {
+        "labour": 53246.0,
+        "machinery": 37800.0,
+        "material": 49039.0
+      },
+      "incl_total": 140085.0,
+      "cash_total": 101269.0,
+      "returns": {
+        "yield": 2149.0,
+        "price": 113.0,
+        "gross": 242837.0,
+        "profit_incl": 102752.0,
+        "profit_excl": 141568.0,
+        "unit_incl": 65.18613308515589,
+        "unit_excl": 47.123778501628664
+      },
+      "hectare": {
+        "yield": 5310.179,
+        "gross": 600050.2270000001,
+        "profit_incl": 253900.192,
+        "profit_excl": 349814.528
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "1.17",
+    "source_sheet": "Sheet19",
+    "calculated": {
+      "components": {
+        "labour": 49310.0,
+        "machinery": 44674.0,
+        "material": 39795.0
+      },
+      "incl_total": 133779.0,
+      "cash_total": 103076.0,
+      "returns": {
+        "yield": 1195.0,
+        "price": 127.0,
+        "gross": 151765.0,
+        "profit_incl": 17986.0,
+        "profit_excl": 48689.0,
+        "unit_incl": 111.9489539748954,
+        "unit_excl": 86.25606694560669
+      },
+      "hectare": {
+        "yield": 2952.8450000000003,
+        "gross": 375011.315,
+        "profit_incl": 44443.406,
+        "profit_excl": 120310.519
+      }
+    },
+    "issues": [
+      {
+        "field": "gross",
+        "source": 152173.0,
+        "calculated": 151765.0,
+        "difference": -408.0,
+        "message": "Recalculated indicator versus published value"
+      },
+      {
+        "field": "profit_incl",
+        "source": 18394.0,
+        "calculated": 17986.0,
+        "difference": -408.0,
+        "message": "Recalculated indicator versus published value"
+      },
+      {
+        "field": "profit_excl",
+        "source": 49096.0,
+        "calculated": 48689.0,
+        "difference": -407.0,
+        "message": "Recalculated indicator versus published value"
+      }
+    ]
+  },
+  {
+    "id": "2.1",
+    "source_sheet": "Sheet21",
+    "calculated": {
+      "components": {
+        "labour": 92455.0,
+        "machinery": 11518.0,
+        "material": 94833.0
+      },
+      "incl_total": 198806.0,
+      "cash_total": 135473.0,
+      "returns": {
+        "yield": 2134.0,
+        "price": 137.0,
+        "gross": 292358.0,
+        "profit_incl": 93552.0,
+        "profit_excl": 156885.0,
+        "unit_incl": 93.16119962511715,
+        "unit_excl": 63.48313027179007
+      },
+      "hectare": {
+        "yield": 5273.1140000000005,
+        "gross": 722416.618,
+        "profit_incl": 231166.992,
+        "profit_excl": 387662.835
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.2",
+    "source_sheet": "Sheet22",
+    "calculated": {
+      "components": {
+        "labour": 123574.0,
+        "machinery": 23924.0,
+        "material": 72753.0
+      },
+      "incl_total": 220251.0,
+      "cash_total": 165638.0,
+      "returns": {
+        "yield": 2134.0,
+        "price": 123.0,
+        "gross": 262482.0,
+        "profit_incl": 42231.0,
+        "profit_excl": 96844.0,
+        "unit_incl": 103.2104029990628,
+        "unit_excl": 77.61855670103093
+      },
+      "hectare": {
+        "yield": 5273.1140000000005,
+        "gross": 648593.022,
+        "profit_incl": 104352.801,
+        "profit_excl": 239301.524
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.3",
+    "source_sheet": "Sheet23",
+    "calculated": {
+      "components": {
+        "labour": 109888.0,
+        "machinery": 30126.0,
+        "material": 24252.0
+      },
+      "incl_total": 164266.0,
+      "cash_total": 111882.0,
+      "returns": {
+        "yield": 451.0,
+        "price": 597.0,
+        "gross": 269247.0,
+        "profit_incl": 104981.0,
+        "profit_excl": 157365.0,
+        "unit_incl": 364.22616407982264,
+        "unit_excl": 248.07538802660753
+      },
+      "hectare": {
+        "yield": 1114.421,
+        "gross": 665309.337,
+        "profit_incl": 259408.051,
+        "profit_excl": 388848.91500000004
+      }
+    },
+    "issues": [
+      {
+        "field": "gross_ha",
+        "source": 665611.0,
+        "calculated": 665309.337,
+        "difference": -301.66299999994226,
+        "message": "Published acre-to-hectare conversion"
+      },
+      {
+        "field": "profit_incl_ha",
+        "source": 259705.0,
+        "calculated": 259408.051,
+        "difference": -296.94899999999325,
+        "message": "Published acre-to-hectare conversion"
+      },
+      {
+        "field": "profit_excl_ha",
+        "source": 389150.0,
+        "calculated": 388848.91500000004,
+        "difference": -301.08499999996275,
+        "message": "Published acre-to-hectare conversion"
+      }
+    ]
+  },
+  {
+    "id": "2.4",
+    "source_sheet": "Sheet24",
+    "calculated": {
+      "components": {
+        "labour": 68754.0,
+        "machinery": 12353.0,
+        "material": 13959.0
+      },
+      "incl_total": 95066.0,
+      "cash_total": 50511.0,
+      "returns": {
+        "yield": 195.0,
+        "price": 564.0,
+        "gross": 109980.0,
+        "profit_incl": 14914.0,
+        "profit_excl": 59469.0,
+        "unit_incl": 487.51794871794874,
+        "unit_excl": 259.03076923076924
+      },
+      "hectare": {
+        "yield": 481.845,
+        "gross": 271760.58,
+        "profit_incl": 36852.494,
+        "profit_excl": 146947.899
+      }
+    },
+    "issues": [
+      {
+        "field": "profit_incl_ha",
+        "source": 368512.0,
+        "calculated": 36852.494,
+        "difference": -331659.506,
+        "message": "Published acre-to-hectare conversion"
+      }
+    ]
+  },
+  {
+    "id": "2.5",
+    "source_sheet": "Sheet25",
+    "calculated": {
+      "components": {
+        "labour": 351023.0,
+        "machinery": 55321.0,
+        "material": 178399.0
+      },
+      "incl_total": 584743.0,
+      "cash_total": 460824.0,
+      "returns": {
+        "yield": 9209.0,
+        "price": 110.0,
+        "gross": 1012990.0,
+        "profit_incl": 428247.0,
+        "profit_excl": 552166.0,
+        "unit_incl": 63.49690520143338,
+        "unit_excl": 50.04061244434792
+      },
+      "hectare": {
+        "yield": 22755.439000000002,
+        "gross": 2503098.29,
+        "profit_incl": 1058198.337,
+        "profit_excl": 1364402.186
+      }
+    },
+    "issues": [
+      {
+        "field": "Sheet25-r12.total",
+        "source": 137004.0,
+        "calculated": 136914.0,
+        "difference": -90.0,
+        "message": "Operation components versus printed row total"
+      },
+      {
+        "field": "gross",
+        "source": 1012543.0,
+        "calculated": 1012990.0,
+        "difference": 447.0,
+        "message": "Recalculated indicator versus published value"
+      }
+    ]
+  },
+  {
+    "id": "2.6",
+    "source_sheet": "Sheet26",
+    "calculated": {
+      "components": {
+        "labour": 325470.0,
+        "machinery": 60391.0,
+        "material": 141157.0
+      },
+      "incl_total": 527018.0,
+      "cash_total": 356359.0,
+      "returns": {
+        "yield": 5264.0,
+        "price": 181.0,
+        "gross": 952784.0,
+        "profit_incl": 425766.0,
+        "profit_excl": 596425.0,
+        "unit_incl": 100.11740121580547,
+        "unit_excl": 67.69737841945289
+      },
+      "hectare": {
+        "yield": 13007.344000000001,
+        "gross": 2354329.264,
+        "profit_incl": 1052067.786,
+        "profit_excl": 1473766.175
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.7",
+    "source_sheet": "Sheet27",
+    "calculated": {
+      "components": {
+        "labour": 257357.0,
+        "machinery": 47756.0,
+        "material": 433564.0
+      },
+      "incl_total": 738677.0,
+      "cash_total": 677642.0,
+      "returns": {
+        "yield": 4802.0,
+        "price": 212.0,
+        "gross": 1018024.0,
+        "profit_incl": 279347.0,
+        "profit_excl": 340382.0,
+        "unit_incl": 153.82694710537277,
+        "unit_excl": 141.11661807580174
+      },
+      "hectare": {
+        "yield": 11865.742,
+        "gross": 2515537.304,
+        "profit_incl": 690266.437,
+        "profit_excl": 841083.922
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.8",
+    "source_sheet": "Sheet28",
+    "calculated": {
+      "components": {
+        "labour": 322068.0,
+        "machinery": 36265.0,
+        "material": 493998.0
+      },
+      "incl_total": 852331.0,
+      "cash_total": 740084.0,
+      "returns": {
+        "yield": 5247.0,
+        "price": 195.0,
+        "gross": 1023165.0,
+        "profit_incl": 170834.0,
+        "profit_excl": 283081.0,
+        "unit_incl": 162.44158566800076,
+        "unit_excl": 141.0489803697351
+      },
+      "hectare": {
+        "yield": 12965.337000000001,
+        "gross": 2528240.7150000003,
+        "profit_incl": 422130.814,
+        "profit_excl": 699493.1510000001
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.9",
+    "source_sheet": "Sheet29",
+    "calculated": {
+      "components": {
+        "labour": 25997.0,
+        "machinery": 12399.0,
+        "material": 5950.0
+      },
+      "incl_total": 44346.0,
+      "cash_total": 29822.0,
+      "returns": {
+        "yield": 212.0,
+        "price": 356.0,
+        "gross": 75472.0,
+        "profit_incl": 31126.0,
+        "profit_excl": 45650.0,
+        "unit_incl": 209.17924528301887,
+        "unit_excl": 140.66981132075472
+      },
+      "hectare": {
+        "yield": 523.852,
+        "gross": 186491.312,
+        "profit_incl": 76912.346,
+        "profit_excl": 112801.15000000001
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.10",
+    "source_sheet": "Sheet30",
+    "calculated": {
+      "components": {
+        "labour": 117272.0,
+        "machinery": 32044.0,
+        "material": 47944.0
+      },
+      "incl_total": 197260.0,
+      "cash_total": 152087.0,
+      "returns": {
+        "yield": 877.0,
+        "price": 324.0,
+        "gross": 284148.0,
+        "profit_incl": 86888.0,
+        "profit_excl": 132061.0,
+        "unit_incl": 224.92588369441276,
+        "unit_excl": 173.41733181299887
+      },
+      "hectare": {
+        "yield": 2167.067,
+        "gross": 702129.708,
+        "profit_incl": 214700.24800000002,
+        "profit_excl": 326322.731
+      }
+    },
+    "issues": [
+      {
+        "field": "Sheet30-r17.total",
+        "source": 1275.0,
+        "calculated": 4956.0,
+        "difference": 3681.0,
+        "message": "Operation components versus printed row total"
+      },
+      {
+        "field": "incl_material",
+        "source": 44263.0,
+        "calculated": 47944.0,
+        "difference": 3681.0,
+        "message": "Selected operation sum versus published component subtotal"
+      },
+      {
+        "field": "incl_total",
+        "source": 193579.0,
+        "calculated": 197260.0,
+        "difference": 3681.0,
+        "message": "Selected operation costs versus published cultivation total"
+      },
+      {
+        "field": "profit_incl",
+        "source": 90569.0,
+        "calculated": 86888.0,
+        "difference": -3681.0,
+        "message": "Recalculated indicator versus published value"
+      },
+      {
+        "field": "unit_incl",
+        "source": 220.73,
+        "calculated": 224.92588369441276,
+        "difference": 4.195883694412771,
+        "message": "Recalculated indicator versus published value"
+      }
+    ]
+  },
+  {
+    "id": "2.11",
+    "source_sheet": "Sheet31",
+    "calculated": {
+      "components": {
+        "labour": 52997.0,
+        "machinery": 19485.0,
+        "material": 61596.0
+      },
+      "incl_total": null,
+      "cash_total": 120886.0,
+      "returns": {
+        "yield": 4038.0,
+        "price": 94.0,
+        "gross": 379572.0,
+        "profit_incl": null,
+        "profit_excl": 258686.0,
+        "unit_incl": null,
+        "unit_excl": 29.93709757305597
+      },
+      "hectare": {
+        "yield": 9977.898000000001,
+        "gross": 937922.412,
+        "profit_incl": null,
+        "profit_excl": 639213.106
+      }
+    },
+    "issues": [
+      {
+        "field": "Sheet31-r3.total",
+        "source": 11365.0,
+        "calculated": 13300.0,
+        "difference": 1935.0,
+        "message": "Operation components versus printed row total"
+      },
+      {
+        "field": "Sheet31-r8.total",
+        "source": 2692.0,
+        "calculated": 3600.0,
+        "difference": 908.0,
+        "message": "Operation components versus printed row total"
+      },
+      {
+        "field": "Sheet31-r10.total",
+        "source": 58583.0,
+        "calculated": 59424.0,
+        "difference": 841.0,
+        "message": "Operation components versus printed row total"
+      },
+      {
+        "field": "Sheet31-r12.total",
+        "source": 16591.0,
+        "calculated": 19968.0,
+        "difference": 3377.0,
+        "message": "Operation components versus printed row total"
+      },
+      {
+        "field": "Sheet31-r13",
+        "source": null,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Operation has no numeric components"
+      },
+      {
+        "field": "incl_total",
+        "source": 127017.0,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Selected operation costs versus published cultivation total"
+      },
+      {
+        "field": "profit_incl",
+        "source": 252555.0,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Recalculated indicator versus published value"
+      },
+      {
+        "field": "unit_incl",
+        "source": 31.46,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Recalculated indicator versus published value"
+      }
+    ]
+  },
+  {
+    "id": "2.12",
+    "source_sheet": "Sheet32",
+    "calculated": {
+      "components": {
+        "labour": 283520.0,
+        "machinery": 29097.0,
+        "material": 511952.0
+      },
+      "incl_total": 824569.0,
+      "cash_total": 677977.0,
+      "returns": {
+        "yield": 5548.0,
+        "price": 197.0,
+        "gross": 1092956.0,
+        "profit_incl": 268387.0,
+        "profit_excl": 414979.0,
+        "unit_incl": 148.62454938716655,
+        "unit_excl": 122.20205479452055
+      },
+      "hectare": {
+        "yield": 13709.108,
+        "gross": 2700694.276,
+        "profit_incl": 663184.277,
+        "profit_excl": 1025413.109
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.13",
+    "source_sheet": "Sheet33",
+    "calculated": {
+      "components": {
+        "labour": 357119.0,
+        "machinery": 36166.0,
+        "material": 472538.0
+      },
+      "incl_total": 865823.0,
+      "cash_total": 736325.0,
+      "returns": {
+        "yield": 4795.0,
+        "price": 187.0,
+        "gross": 896665.0,
+        "profit_incl": 30842.0,
+        "profit_excl": 160340.0,
+        "unit_incl": 180.56788321167883,
+        "unit_excl": 153.56100104275288
+      },
+      "hectare": {
+        "yield": 11848.445,
+        "gross": 2215659.215,
+        "profit_incl": 76210.58200000001,
+        "profit_excl": 396200.14
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.14",
+    "source_sheet": "Sheet34",
+    "calculated": {
+      "components": {
+        "labour": 222896.0,
+        "machinery": 41512.0,
+        "material": 61182.0
+      },
+      "incl_total": 325590.0,
+      "cash_total": 269458.0,
+      "returns": {
+        "yield": 8818.0,
+        "price": 95.0,
+        "gross": 837710.0,
+        "profit_incl": 512120.0,
+        "profit_excl": 568252.0,
+        "unit_incl": 36.92333862553867,
+        "unit_excl": 30.55772283964618
+      },
+      "hectare": {
+        "yield": 21789.278000000002,
+        "gross": 2069981.4100000001,
+        "profit_incl": 1265448.52,
+        "profit_excl": 1404150.692
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.15",
+    "source_sheet": "Sheet35",
+    "calculated": {
+      "components": {
+        "labour": 268176.0,
+        "machinery": 50408.0,
+        "material": 211524.0
+      },
+      "incl_total": 530108.0,
+      "cash_total": 340732.0,
+      "returns": {
+        "yield": 5064.0,
+        "price": 183.0,
+        "gross": 926712.0,
+        "profit_incl": 396604.0,
+        "profit_excl": 585980.0,
+        "unit_incl": 104.68167456556083,
+        "unit_excl": 67.28515007898895
+      },
+      "hectare": {
+        "yield": 12513.144,
+        "gross": 2289905.352,
+        "profit_incl": 980008.484,
+        "profit_excl": 1447956.58
+      }
+    },
+    "issues": [
+      {
+        "field": "cash_total",
+        "source": 342732.0,
+        "calculated": 340732.0,
+        "difference": -2000.0,
+        "message": "Recorded cash components versus published cash total"
+      },
+      {
+        "field": "profit_excl",
+        "source": 583980.0,
+        "calculated": 585980.0,
+        "difference": 2000.0,
+        "message": "Recalculated indicator versus published value"
+      },
+      {
+        "field": "unit_excl",
+        "source": 67.68,
+        "calculated": 67.28515007898895,
+        "difference": -0.3948499210110583,
+        "message": "Recalculated indicator versus published value"
+      }
+    ]
+  },
+  {
+    "id": "2.16",
+    "source_sheet": "Sheet36",
+    "calculated": {
+      "components": {
+        "labour": 285276.0,
+        "machinery": 32386.0,
+        "material": 276481.0
+      },
+      "incl_total": null,
+      "cash_total": 483551.0,
+      "returns": {
+        "yield": 10175.0,
+        "price": 87.0,
+        "gross": 885225.0,
+        "profit_incl": null,
+        "profit_excl": 401674.0,
+        "unit_incl": null,
+        "unit_excl": 47.52343980343981
+      },
+      "hectare": {
+        "yield": 25142.425,
+        "gross": 2187390.975,
+        "profit_incl": null,
+        "profit_excl": 992536.454
+      }
+    },
+    "issues": [
+      {
+        "field": "Sheet36-r14",
+        "source": null,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Operation has no numeric components"
+      },
+      {
+        "field": "incl_total",
+        "source": 594143.0,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Selected operation costs versus published cultivation total"
+      },
+      {
+        "field": "profit_incl",
+        "source": 291082.0,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Recalculated indicator versus published value"
+      },
+      {
+        "field": "unit_incl",
+        "source": 58.39,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Recalculated indicator versus published value"
+      }
+    ]
+  },
+  {
+    "id": "2.17",
+    "source_sheet": "Sheet37",
+    "calculated": {
+      "components": {
+        "labour": 330760.0,
+        "machinery": 40638.0,
+        "material": 274233.0
+      },
+      "incl_total": null,
+      "cash_total": 471063.0,
+      "returns": {
+        "yield": 6955.0,
+        "price": 169.0,
+        "gross": 1175395.0,
+        "profit_incl": null,
+        "profit_excl": 704332.0,
+        "unit_incl": null,
+        "unit_excl": 67.73012221423437
+      },
+      "hectare": {
+        "yield": 17185.805,
+        "gross": 2904401.045,
+        "profit_incl": null,
+        "profit_excl": 1740404.372
+      }
+    },
+    "issues": [
+      {
+        "field": "Sheet37-r12",
+        "source": null,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Operation has no numeric components"
+      },
+      {
+        "field": "incl_total",
+        "source": 645631.0,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Selected operation costs versus published cultivation total"
+      },
+      {
+        "field": "profit_incl",
+        "source": 529764.0,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Recalculated indicator versus published value"
+      },
+      {
+        "field": "unit_incl",
+        "source": 92.82,
+        "calculated": null,
+        "difference": null,
+        "message": "Missing value: Recalculated indicator versus published value"
+      }
+    ]
+  },
+  {
+    "id": "2.18",
+    "source_sheet": "Sheet38",
+    "calculated": {
+      "components": {
+        "labour": 344465.0,
+        "machinery": 33808.0,
+        "material": 259192.0
+      },
+      "incl_total": 637465.0,
+      "cash_total": 363297.0,
+      "returns": {
+        "yield": 4603.0,
+        "price": 294.0,
+        "gross": 1353282.0,
+        "profit_incl": 715817.0,
+        "profit_excl": 989985.0,
+        "unit_incl": 138.48902889419944,
+        "unit_excl": 78.92613512926353
+      },
+      "hectare": {
+        "yield": 11374.013,
+        "gross": 3343959.822,
+        "profit_incl": 1768783.807,
+        "profit_excl": 2446252.935
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.19",
+    "source_sheet": "Sheet39",
+    "calculated": {
+      "components": {
+        "labour": 386956.0,
+        "machinery": 63681.0,
+        "material": 306213.0
+      },
+      "incl_total": 756850.0,
+      "cash_total": 466148.0,
+      "returns": {
+        "yield": 7388.0,
+        "price": 128.0,
+        "gross": 945664.0,
+        "profit_incl": 188814.0,
+        "profit_excl": 479516.0,
+        "unit_incl": 102.44315105576611,
+        "unit_excl": 63.09528965890633
+      },
+      "hectare": {
+        "yield": 18255.748,
+        "gross": 2336735.744,
+        "profit_incl": 466559.39400000003,
+        "profit_excl": 1184884.036
+      }
+    },
+    "issues": []
+  },
+  {
+    "id": "2.20",
+    "source_sheet": "Sheet40",
+    "calculated": {
+      "components": {
+        "labour": 355684.0,
+        "machinery": 15053.0,
+        "material": 219611.0
+      },
+      "incl_total": 590348.0,
+      "cash_total": 441015.0,
+      "returns": {
+        "yield": 7966.0,
+        "price": 62.0,
+        "gross": 493892.0,
+        "profit_incl": -96456.0,
+        "profit_excl": 52877.0,
+        "unit_incl": 74.10846095907607,
+        "unit_excl": 55.362164197840826
+      },
+      "hectare": {
+        "yield": 19683.986,
+        "gross": 1220407.132,
+        "profit_incl": -238342.776,
+        "profit_excl": 130659.06700000001
+      }
+    },
+    "issues": [
+      {
+        "field": "Sheet40-r12.total",
+        "source": 56417.0,
+        "calculated": 56250.0,
+        "difference": -167.0,
+        "message": "Operation components versus printed row total"
+      }
+    ]
+  },
+  {
+    "id": "2.21",
+    "source_sheet": "Sheet41",
+    "calculated": {
+      "components": {
+        "labour": 346536.0,
+        "machinery": 48707.0,
+        "material": 234142.0
+      },
+      "incl_total": 629385.0,
+      "cash_total": 504161.0,
+      "returns": {
+        "yield": 5057.0,
+        "price": 187.0,
+        "gross": 945659.0,
+        "profit_incl": 316274.0,
+        "profit_excl": 441498.0,
+        "unit_incl": 124.45817678465494,
+        "unit_excl": 99.69566936919122
+      },
+      "hectare": {
+        "yield": 12495.847,
+        "gross": 2336723.389,
+        "profit_incl": 781513.054,
+        "profit_excl": 1090941.558
+      }
+    },
+    "issues": []
+  }
+]
