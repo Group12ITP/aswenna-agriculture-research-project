@@ -197,3 +197,16 @@ catboost_info/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local application runtimes and generated reports
+/.runtime/
+/.venv-voice/
+/tmp/
+/output/
+/agent/llm_agent/logs/
+/COC folder/report_generator/output/
+/Aswanna/logs/
+/Aswanna/Profit Folder/
+/Aswanna/real-asr.captured*.json
+.env.*
+!.env.example
