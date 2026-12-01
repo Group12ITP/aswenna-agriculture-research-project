@@ -1,0 +1,45 @@
+Row_Index,District,Season,Irrigation_Type,Year_Start,Rule,Column_Changed,Old_Value,New_Value,Seed_Quantity,Seed_Unit_Price,Year_Median_Price
+228,Ampara (East),Maha,Irrigated,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,70.0,170.0,185.0
+238,Ampara (West),Maha,Irrigated,2021,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,53.0,117.0,115.0
+244,Ampara (West),Maha,Irrigated,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,60.0,165.0,185.0
+263,Anuradhapura,Maha,Irrigated,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,51.0,228.0,185.0
+274,Batticaloa,Maha,Rainfed,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,74.0,170.0,185.0
+276,Gampaha,Maha,Irrigated,2018,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,37.0,95.0,80.0
+277,Gampaha,Yala,Rainfed,2015,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,41.460674157303366,69.34080717488789,67.57
+278,Gampaha,Maha,Rainfed,2015,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,41.01,76.06,67.57
+280,Gampaha,Maha,Rainfed,2017,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,35.98,87.26,69.29
+289,Gampaha,Maha,Rainfed,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,37.0,258.0,185.0
+290,Gampaha,Yala,Rainfed,2025,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,33.0,280.0,227.0
+309,Hambantota,Maha,Irrigated,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,73.0,186.0,185.0
+327,Kalutara,Maha,Rainfed,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,37.0,248.0,185.0
+329,Kandy,Maha,Irrigated,2021,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,32.0,105.0,115.0
+345,Kandy,Maha,Rainfed,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,35.0,214.0,185.0
+348,Kurunegala,Maha,Irrigated,2015,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,40.24,68.87,67.57
+350,Kurunegala,Maha,Irrigated,2016,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,39.05,82.06,68.65
+351,Kurunegala,Yala,Irrigated,2017,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,41.34,66.85,69.29
+352,Kurunegala,Yala,Irrigated,2018,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,41.41,76.81,80.0
+353,Kurunegala,Maha,Irrigated,2018,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,42.0,79.0,80.0
+354,Kurunegala,Yala,Irrigated,2019,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,37.0,82.0,86.25
+362,Kurunegala,Maha,Irrigated,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,40.0,226.0,185.0
+364,Kurunegala,Yala,Rainfed,2015,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,43.40318524727578,68.76623376623377,67.57
+365,Kurunegala,Maha,Rainfed,2015,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,40.7,67.71,67.57
+367,Kurunegala,Maha,Rainfed,2016,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,40.14531043593131,87.30796089385476,68.65
+368,Kurunegala,Yala,Rainfed,2017,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,39.36,75.0,69.29
+369,Kurunegala,Maha,Rainfed,2017,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,39.24,80.96,69.29
+370,Kurunegala,Yala,Rainfed,2018,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,41.0,80.64,80.0
+376,Kurunegala,Maha,Rainfed,2022,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,37.0,194.0,162.0
+398,Mahaweli System B,Maha,Irrigated,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,41.0,219.0,185.0
+414,Mahaweli System C,Maha,Irrigated,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,40.0,235.0,185.0
+427,Mahaweli System H,Maha,Irrigated,2022,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,47.0,176.0,162.0
+431,Mahaweli System H,Maha,Irrigated,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,45.01,207.0,185.0
+455,Polonnaruwa,Maha,Irrigated,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,42.82,221.0,185.0
+468,Trincomalee,Maha,Irrigated,2022,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,58.0,165.0,162.0
+472,Trincomalee,Maha,Irrigated,2024,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,56.0,183.0,185.0
+495,Whole Island,Maha,Rainfed,2018,Rule (i): Blank Seed_Unit treated as kg,Seed_Unit,,kg,66.0,63.0,80.0
+288,Gampaha,Yala,Rainfed,2024,Rule (ii): Seed_kg_ac set to NaN (price < 0.5x median or negative),Seed_Unit,kg,,93.0,37.0,185.0
+361,Kurunegala,Yala,Irrigated,2024,Rule (ii): Seed_kg_ac set to NaN (price < 0.5x median or negative),Seed_Unit,kg,,97.0,41.0,185.0
+379,Kurunegala,Yala,Rainfed,2024,Rule (ii): Seed_kg_ac set to NaN (price < 0.5x median or negative),Seed_Unit,kg,,7.0,25.0,185.0
+504,Whole Island,Yala,Unspecified,2024,Rule (ii): Seed_kg_ac set to NaN (price < 0.5x median or negative),Seed_Unit,kg,,92.0,38.0,185.0
+320,Kalutara,Yala,Rainfed,2020,"Rule (iii): Urea, TSP, MOP quantities set to NaN (all equal or >= 90)","Fertilizer_Urea_Qty, Fertilizer_TSP_Qty, Fertilizer_MOP_Qty","Urea=97.0, TSP=97.0, MOP=97.0","Urea=NaN, TSP=NaN, MOP=NaN",,,89.0
+466,Trincomalee,Yala,Irrigated,2020,"Rule (iii): Urea, TSP, MOP quantities set to NaN (all equal or >= 90)","Fertilizer_Urea_Qty, Fertilizer_TSP_Qty, Fertilizer_MOP_Qty","Urea=100.0, TSP=100.0, MOP=100.0","Urea=NaN, TSP=NaN, MOP=NaN",49.0,91.0,89.0
+497,Whole Island,Yala,Rainfed,2020,"Rule (iii): Urea, TSP, MOP quantities set to NaN (all equal or >= 90)","Fertilizer_Urea_Qty, Fertilizer_TSP_Qty, Fertilizer_MOP_Qty","Urea=97.0, TSP=96.0, MOP=97.0","Urea=NaN, TSP=NaN, MOP=NaN",36.0,100.0,89.0

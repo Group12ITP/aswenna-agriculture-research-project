@@ -1,0 +1,4 @@
+Stratum,N,MAE,MAE_over_mean_actual_pct,Coverage,Coverage_95_CI_Wilson
+1,151,180.36,8.24,93.38,"[88.24%, 96.36%]"
+2 to 5,17,313.59,15.08,58.82,"[36.01%, 78.39%]"
+no history/fallback,5,242.51,12.12,80.0,"[37.55%, 96.38%]"

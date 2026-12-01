@@ -1,0 +1,49 @@
+split,method,target,coverage_before,width_before,coverage_after_conformal,width_after_conformal,n
+random_test,Tree (Best Model),Seed_kg_ac,1.0,32.86,0.9167,23.883,36
+random_test,Tree (Best Model),Urea_kg_ac,0.8169,74.7442,0.8873,84.3251,71
+random_test,Tree (Best Model),TSP_kg_ac,0.8627,38.7716,0.902,49.926,51
+random_test,Tree (Best Model),MOP_kg_ac,0.8,25.444,0.8,25.4957,45
+random_test,Tree (Best Model),Labour_days_ac,0.967,45.7316,0.956,39.4017,91
+random_test,Tree (Best Model),Wage_rate,0.9888,3133.0626,0.8989,667.7718,89
+random_test,DL Multi-Task (Single Model + CQR),Seed_kg_ac,0.9722,25.1611,0.9722,26.3516,36
+random_test,DL Multi-Task (Single Model + CQR),Urea_kg_ac,0.9014,102.2008,0.8873,99.6141,71
+random_test,DL Multi-Task (Single Model + CQR),TSP_kg_ac,0.9608,44.4742,0.7843,34.9109,51
+random_test,DL Multi-Task (Single Model + CQR),MOP_kg_ac,0.9333,27.3866,0.8889,26.3273,45
+random_test,DL Multi-Task (Single Model + CQR),Labour_days_ac,0.9341,51.2981,0.8462,47.4525,91
+random_test,DL Multi-Task (Single Model + CQR),Wage_rate,0.9888,2689.5576,0.9213,2094.1748,89
+random_test,5-Model Deep Ensemble + CQR,Seed_kg_ac,1.0,28.2932,0.9722,26.4344,36
+random_test,5-Model Deep Ensemble + CQR,Urea_kg_ac,0.9014,102.4741,0.8028,84.1679,71
+random_test,5-Model Deep Ensemble + CQR,TSP_kg_ac,0.9412,49.6627,0.7843,34.7096,51
+random_test,5-Model Deep Ensemble + CQR,MOP_kg_ac,0.9111,30.4491,0.8667,26.8096,45
+random_test,5-Model Deep Ensemble + CQR,Labour_days_ac,0.967,65.2617,0.8901,60.8421,91
+random_test,5-Model Deep Ensemble + CQR,Wage_rate,0.9888,3157.0464,0.9326,2256.4995,89
+random_test,MC Dropout (T=30) + CQR,Seed_kg_ac,0.9722,26.7674,0.9722,29.9423,36
+random_test,MC Dropout (T=30) + CQR,Urea_kg_ac,0.8873,110.086,0.8592,105.4675,71
+random_test,MC Dropout (T=30) + CQR,TSP_kg_ac,0.902,44.3799,0.7451,36.4704,51
+random_test,MC Dropout (T=30) + CQR,MOP_kg_ac,0.8667,28.6195,0.8222,27.2698,45
+random_test,MC Dropout (T=30) + CQR,Labour_days_ac,0.9231,50.7025,0.8462,47.1674,91
+random_test,MC Dropout (T=30) + CQR,Wage_rate,0.9888,2893.1135,0.9213,2411.644,89
+district_held_out,Tree (Best Model),Seed_kg_ac,0.7667,19.4259,0.8,20.8119,30
+district_held_out,Tree (Best Model),Urea_kg_ac,0.9538,89.2722,0.9692,94.5327,65
+district_held_out,Tree (Best Model),TSP_kg_ac,0.7069,40.8855,0.7069,35.8152,58
+district_held_out,Tree (Best Model),MOP_kg_ac,0.8409,28.3518,0.9318,34.7656,44
+district_held_out,Tree (Best Model),Labour_days_ac,0.6383,44.7109,0.6277,37.1228,94
+district_held_out,Tree (Best Model),Wage_rate,1.0,2899.2252,0.9462,1012.5965,93
+district_held_out,DL Multi-Task (Single Model + CQR),Seed_kg_ac,0.4333,21.6899,0.4333,20.832,30
+district_held_out,DL Multi-Task (Single Model + CQR),Urea_kg_ac,0.9385,79.8867,0.9385,76.9649,65
+district_held_out,DL Multi-Task (Single Model + CQR),TSP_kg_ac,0.7586,47.2598,0.7414,46.2289,58
+district_held_out,DL Multi-Task (Single Model + CQR),MOP_kg_ac,0.7955,27.3316,0.7955,27.9862,44
+district_held_out,DL Multi-Task (Single Model + CQR),Labour_days_ac,0.7872,70.0799,0.6489,64.8194,94
+district_held_out,DL Multi-Task (Single Model + CQR),Wage_rate,1.0,1956.0763,0.6989,1288.5173,93
+district_held_out,5-Model Deep Ensemble + CQR,Seed_kg_ac,0.9,27.1794,0.7333,23.8074,30
+district_held_out,5-Model Deep Ensemble + CQR,Urea_kg_ac,0.9538,95.7162,0.9538,87.624,65
+district_held_out,5-Model Deep Ensemble + CQR,TSP_kg_ac,0.8276,54.2636,0.7586,50.372,58
+district_held_out,5-Model Deep Ensemble + CQR,MOP_kg_ac,0.8636,31.7468,0.7045,26.3503,44
+district_held_out,5-Model Deep Ensemble + CQR,Labour_days_ac,0.8404,65.8543,0.6383,57.5109,94
+district_held_out,5-Model Deep Ensemble + CQR,Wage_rate,1.0,2746.6426,0.8495,1779.2634,93
+district_held_out,MC Dropout (T=30) + CQR,Seed_kg_ac,0.3667,22.4086,0.5333,26.6003,30
+district_held_out,MC Dropout (T=30) + CQR,Urea_kg_ac,0.9077,93.2214,0.9077,90.9401,65
+district_held_out,MC Dropout (T=30) + CQR,TSP_kg_ac,0.7241,48.145,0.7586,50.2993,58
+district_held_out,MC Dropout (T=30) + CQR,MOP_kg_ac,0.6591,27.651,0.7045,28.2976,44
+district_held_out,MC Dropout (T=30) + CQR,Labour_days_ac,0.7553,56.4227,0.7234,51.499,94
+district_held_out,MC Dropout (T=30) + CQR,Wage_rate,0.9785,2113.2637,0.7634,1603.4807,93

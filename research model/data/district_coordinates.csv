@@ -1,0 +1,25 @@
+district,lat,lon,source,verified
+Ampara,7.2975,81.6747,"Survey Department / DCS Sri Lanka District Secretariat Ampara",true
+Ampara (East),7.4167,81.8333,"Approximate centroid of Eastern coastal agrarian belt (Kalmunai/Sammanthurai)",false
+Ampara (West),7.3500,81.5500,"Approximate centroid of Western inland Gal Oya/Uhana agrarian valley",false
+Anuradhapura,8.3114,80.4037,"Survey Department / DCS Sri Lanka District Secretariat Anuradhapura",true
+Badulla,6.9934,81.0550,"Survey Department / DCS Sri Lanka District Secretariat Badulla",true
+Batticaloa,7.7102,81.6924,"Survey Department / DCS Sri Lanka District Secretariat Batticaloa",true
+Gampaha,7.0840,79.9943,"Survey Department / DCS Sri Lanka District Secretariat Gampaha",true
+Hambantota,6.1246,81.1185,"Survey Department / DCS Sri Lanka District Secretariat Hambantota",true
+Jaffna,9.6615,80.0255,"Survey Department / DCS Sri Lanka District Secretariat Jaffna",true
+Kalutara,6.5854,79.9607,"Survey Department / DCS Sri Lanka District Secretariat Kalutara",true
+Kandy,7.2906,80.6337,"Survey Department / DCS Sri Lanka District Secretariat Kandy",true
+Kurunegala,7.4863,80.3623,"Survey Department / DCS Sri Lanka District Secretariat Kurunegala",true
+Mahaweli System B,7.8667,81.1833,"Approximate project centroid at Aralaganwila / Dimbulagala command area",false
+Mahaweli System C,7.6833,81.0500,"Approximate project headquarters at Dehiattakandiya / Girandurukotte",false
+Mahaweli System H,8.1500,80.3000,"Approximate command area centroid at Tambuttegama / Galnewa",false
+Mannar,8.9810,79.9044,"Survey Department / DCS Sri Lanka District Secretariat Mannar",true
+Matale,7.4675,80.6234,"Survey Department / DCS Sri Lanka District Secretariat Matale",true
+Monaragala,6.8714,81.3487,"Survey Department / DCS Sri Lanka District Secretariat Monaragala",true
+Nuwara Eliya,6.9497,80.7891,"Survey Department / DCS Sri Lanka District Secretariat Nuwara Eliya",true
+Polonnaruwa,7.9403,81.0188,"Survey Department / DCS Sri Lanka District Secretariat Polonnaruwa",true
+Puttalam,8.0362,79.8283,"Survey Department / DCS Sri Lanka District Secretariat Puttalam",true
+Trincomalee,8.5874,81.2152,"Survey Department / DCS Sri Lanka District Secretariat Trincomalee",true
+Udawalawa,6.4500,80.8500,"Approximate irrigation scheme command centroid around Embilipitiya / Udawalawe Dam",false
+Vavuniya,8.7542,80.4982,"Survey Department / DCS Sri Lanka District Secretariat Vavuniya",true

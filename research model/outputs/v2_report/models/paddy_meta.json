@@ -1,0 +1,120 @@
+{
+  "scope": "paddy",
+  "features": [
+    "District",
+    "Season",
+    "Irrigation_Type",
+    "Year"
+  ],
+  "alpha": 0.1,
+  "max_year": 2025,
+  "min_year": 2015,
+  "categories": {
+    "District": [
+      "Ampara (East)",
+      "Ampara (West)",
+      "Anuradhapura",
+      "Batticaloa",
+      "Gampaha",
+      "Hambantota",
+      "Kalutara",
+      "Kandy",
+      "Kurunegala",
+      "Mahaweli System B",
+      "Mahaweli System C",
+      "Mahaweli System H",
+      "Mannar",
+      "Polonnaruwa",
+      "Trincomalee",
+      "Udawalawa"
+    ],
+    "Season": [
+      "Maha",
+      "Yala"
+    ],
+    "Irrigation_Type": [
+      "Irrigated",
+      "Rainfed",
+      "Unspecified"
+    ]
+  },
+  "targets": {
+    "Seed_kg_ac": {
+      "model": "RandomForest",
+      "log_transformed": false,
+      "interval_halfwidth_90": 9.860965888312997,
+      "cv_MAE": 4.577155996536217,
+      "skill_vs_baseline": -0.1111803598408374,
+      "n_rows": 147,
+      "crop_counts": {
+        "Paddy": 147
+      }
+    },
+    "Urea_kg_ac": {
+      "model": "RandomForest",
+      "log_transformed": false,
+      "interval_halfwidth_90": 37.07806738457621,
+      "cv_MAE": 14.790960125431067,
+      "skill_vs_baseline": 0.040193292010229364,
+      "n_rows": 255,
+      "crop_counts": {
+        "Paddy": 255
+      }
+    },
+    "TSP_kg_ac": {
+      "model": "Ridge",
+      "log_transformed": false,
+      "interval_halfwidth_90": 14.632806290579635,
+      "cv_MAE": 7.61501017140387,
+      "skill_vs_baseline": -0.07215066149561711,
+      "n_rows": 223,
+      "crop_counts": {
+        "Paddy": 223
+      }
+    },
+    "MOP_kg_ac": {
+      "model": "Ridge",
+      "log_transformed": false,
+      "interval_halfwidth_90": 9.222605713673664,
+      "cv_MAE": 5.467273385853404,
+      "skill_vs_baseline": -0.041292566154628396,
+      "n_rows": 235,
+      "crop_counts": {
+        "Paddy": 235
+      }
+    },
+    "Labour_days_ac": {
+      "model": "RandomForest",
+      "log_transformed": false,
+      "interval_halfwidth_90": 3.403694757173938,
+      "cv_MAE": 1.6564664262798072,
+      "skill_vs_baseline": 0.15073827508362792,
+      "n_rows": 257,
+      "crop_counts": {
+        "Paddy": 257
+      }
+    },
+    "Hired_share": {
+      "model": "Ridge",
+      "log_transformed": false,
+      "interval_halfwidth_90": 0.16066022617775638,
+      "cv_MAE": 0.07478875950425129,
+      "skill_vs_baseline": 0.04987686921737666,
+      "n_rows": 257,
+      "crop_counts": {
+        "Paddy": 257
+      }
+    },
+    "Wage_rate": {
+      "model": "Ridge",
+      "log_transformed": true,
+      "interval_halfwidth_90": 340.82466970836435,
+      "cv_MAE": 149.69896874238822,
+      "skill_vs_baseline": 0.7954685669466591,
+      "n_rows": 254,
+      "crop_counts": {
+        "Paddy": 254
+      }
+    }
+  }
+}

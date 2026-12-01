@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-24T12:45:09+05:30",
+  "running_processes": {
+    "python": [],
+    "node": [
+      {
+        "id": 12460,
+        "name": "node",
+        "working_set_bytes": 42127360,
+        "cpu_seconds": 2.078125
+      },
+      {
+        "id": 19960,
+        "name": "node",
+        "working_set_bytes": 41041920,
+        "cpu_seconds": 5.125
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run_id": 1,
+      "description": "benchmark_cold_latency run 1",
+      "trials": [
+        {
+          "trial": 1,
+          "tree": { "p50_ms": 427.79, "p95_ms": 686.44, "max_ms": 862.41, "mean_ms": 428.75 },
+          "dl": { "p50_ms": 23.16, "p95_ms": 233.98, "max_ms": 507.93, "mean_ms": 49.10 },
+          "ensemble": { "p50_ms": 48.15, "p95_ms": 64.53, "max_ms": 67.26, "mean_ms": 47.82 }
+        },
+        {
+          "trial": 2,
+          "tree": { "p50_ms": 318.65, "p95_ms": 525.06, "max_ms": 1093.95, "mean_ms": 315.27 },
+          "dl": { "p50_ms": 19.27, "p95_ms": 29.21, "max_ms": 30.02, "mean_ms": 18.98 },
+          "ensemble": { "p50_ms": 48.15, "p95_ms": 75.56, "max_ms": 84.26, "mean_ms": 50.56 }
+        },
+        {
+          "trial": 3,
+          "tree": { "p50_ms": 295.53, "p95_ms": 469.90, "max_ms": 525.82, "mean_ms": 301.44 },
+          "dl": { "p50_ms": 17.82, "p95_ms": 34.49, "max_ms": 35.45, "mean_ms": 18.60 },
+          "ensemble": { "p50_ms": 45.98, "p95_ms": 66.55, "max_ms": 70.57, "mean_ms": 44.38 }
+        },
+        {
+          "trial": 4,
+          "tree": { "p50_ms": 270.26, "p95_ms": 533.00, "max_ms": 722.56, "mean_ms": 284.17 },
+          "dl": { "p50_ms": 16.89, "p95_ms": 24.79, "max_ms": 29.68, "mean_ms": 16.47 },
+          "ensemble": { "p50_ms": 45.85, "p95_ms": 56.25, "max_ms": 58.96, "mean_ms": 41.10 }
+        },
+        {
+          "trial": 5,
+          "tree": { "p50_ms": 308.84, "p95_ms": 449.35, "max_ms": 504.82, "mean_ms": 301.98 },
+          "dl": { "p50_ms": 19.56, "p95_ms": 28.89, "max_ms": 30.25, "mean_ms": 18.98 },
+          "ensemble": { "p50_ms": 44.28, "p95_ms": 62.86, "max_ms": 63.24, "mean_ms": 46.26 }
+        }
+      ]
+    },
+    {
+      "run_id": 2,
+      "description": "benchmark_cold_latency run 2",
+      "trials": [
+        {
+          "trial": 1,
+          "tree": { "p50_ms": 350.22, "p95_ms": 464.01, "max_ms": 567.44, "mean_ms": 321.71 },
+          "dl": { "p50_ms": 20.11, "p95_ms": 281.62, "max_ms": 551.64, "mean_ms": 50.78 },
+          "ensemble": { "p50_ms": 46.30, "p95_ms": 80.95, "max_ms": 89.12, "mean_ms": 49.54 }
+        },
+        {
+          "trial": 2,
+          "tree": { "p50_ms": 242.67, "p95_ms": 445.75, "max_ms": 1005.05, "mean_ms": 268.87 },
+          "dl": { "p50_ms": 17.74, "p95_ms": 32.89, "max_ms": 37.18, "mean_ms": 17.64 },
+          "ensemble": { "p50_ms": 49.20, "p95_ms": 74.15, "max_ms": 76.69, "mean_ms": 48.99 }
+        },
+        {
+          "trial": 3,
+          "tree": { "p50_ms": 244.02, "p95_ms": 329.11, "max_ms": 350.11, "mean_ms": 234.88 },
+          "dl": { "p50_ms": 19.07, "p95_ms": 26.17, "max_ms": 27.53, "mean_ms": 16.71 },
+          "ensemble": { "p50_ms": 40.25, "p95_ms": 56.11, "max_ms": 58.47, "mean_ms": 40.52 }
+        },
+        {
+          "trial": 4,
+          "tree": { "p50_ms": 304.61, "p95_ms": 336.12, "max_ms": 390.29, "mean_ms": 269.26 },
+          "dl": { "p50_ms": 30.47, "p95_ms": 48.32, "max_ms": 64.11, "mean_ms": 30.21 },
+          "ensemble": { "p50_ms": 55.89, "p95_ms": 84.48, "max_ms": 87.79, "mean_ms": 57.37 }
+        },
+        {
+          "trial": 5,
+          "tree": { "p50_ms": 283.56, "p95_ms": 566.52, "max_ms": 827.05, "mean_ms": 306.47 },
+          "dl": { "p50_ms": 17.23, "p95_ms": 39.72, "max_ms": 44.70, "mean_ms": 19.19 },
+          "ensemble": { "p50_ms": 52.03, "p95_ms": 139.36, "max_ms": 191.82, "mean_ms": 62.74 }
+        }
+      ]
+    }
+  ],
+  "tree_10_trials_medians": {
+    "median_p50_ms": 300.07,
+    "median_p95_ms": 466.96,
+    "median_max_ms": 645.00,
+    "median_mean_ms": 301.71
+  }
+}

@@ -1,0 +1,49 @@
+split,model,target,MAE,RMSE,R2,MAPE,n
+random_test,Mean/Median Baseline,Seed_kg_ac,5.3709,10.4175,0.7648,62.34,36
+random_test,Mean/Median Baseline,Urea_kg_ac,20.331,28.7239,0.3783,67.65,71
+random_test,Mean/Median Baseline,TSP_kg_ac,9.6078,13.1418,0.7376,30.39,51
+random_test,Mean/Median Baseline,MOP_kg_ac,6.9212,10.8323,0.5408,27.69,45
+random_test,Mean/Median Baseline,Labour_days_ac,4.0787,6.2292,0.981,9.91,91
+random_test,Mean/Median Baseline,Wage_rate,788.1171,1303.0701,-0.0871,38.22,89
+random_test,Tree (RandomForest),Seed_kg_ac,3.9067,5.5249,0.9338,22.36,36
+random_test,Tree (Ridge),Urea_kg_ac,21.091,27.4324,0.433,69.39,71
+random_test,Tree (RandomForest),TSP_kg_ac,8.8257,13.0626,0.7407,30.32,51
+random_test,Tree (RandomForest),MOP_kg_ac,7.6553,11.2362,0.5059,31.21,45
+random_test,Tree (RandomForest),Labour_days_ac,4.8278,8.8468,0.9617,15.43,91
+random_test,Tree (RandomForest),Wage_rate,247.9484,1118.0538,0.1997,8.52,89
+random_test,MLP Baseline (Flat OHE),Seed_kg_ac,27.2679,32.9941,-1.3595,86.64,36
+random_test,MLP Baseline (Flat OHE),Urea_kg_ac,20.5043,26.7261,0.4618,56.25,71
+random_test,MLP Baseline (Flat OHE),TSP_kg_ac,11.2549,16.6802,0.5772,29.15,51
+random_test,MLP Baseline (Flat OHE),MOP_kg_ac,7.3633,12.8497,0.3538,24.4,45
+random_test,MLP Baseline (Flat OHE),Labour_days_ac,19.1624,28.8105,0.5936,33.52,91
+random_test,MLP Baseline (Flat OHE),Wage_rate,887.1627,1460.746,-0.3661,41.38,89
+random_test,Multi-Task Embedding Network,Seed_kg_ac,4.0488,5.2744,0.9397,20.94,36
+random_test,Multi-Task Embedding Network,Urea_kg_ac,19.0623,26.081,0.4875,65.39,71
+random_test,Multi-Task Embedding Network,TSP_kg_ac,10.2461,14.5133,0.6799,27.17,51
+random_test,Multi-Task Embedding Network,MOP_kg_ac,5.9191,10.19,0.5936,22.24,45
+random_test,Multi-Task Embedding Network,Labour_days_ac,9.0869,13.2301,0.9143,22.93,91
+random_test,Multi-Task Embedding Network,Wage_rate,317.0413,1139.7954,0.1682,12.02,89
+district_held_out,Mean/Median Baseline,Seed_kg_ac,18.575,23.3302,-0.2826,250.81,30
+district_held_out,Mean/Median Baseline,Urea_kg_ac,19.6285,25.1301,-0.1048,48.28,65
+district_held_out,Mean/Median Baseline,TSP_kg_ac,21.5636,33.5068,0.0047,46.92,58
+district_held_out,Mean/Median Baseline,MOP_kg_ac,5.0789,7.4409,0.5331,29.77,44
+district_held_out,Mean/Median Baseline,Labour_days_ac,21.7112,40.7448,0.201,27.58,94
+district_held_out,Mean/Median Baseline,Wage_rate,516.9811,618.9815,-0.022,32.3,93
+district_held_out,Tree (RandomForest),Seed_kg_ac,8.7749,13.8032,0.551,60.15,30
+district_held_out,Tree (RandomForest),Urea_kg_ac,16.4214,20.9925,0.229,29.39,65
+district_held_out,Tree (RandomForest),TSP_kg_ac,15.6839,24.2584,0.4783,35.59,58
+district_held_out,Tree (Ridge),MOP_kg_ac,8.2916,9.825,0.186,47.84,44
+district_held_out,Tree (RandomForest),Labour_days_ac,19.2187,31.2766,0.5292,31.9,94
+district_held_out,Tree (Ridge),Wage_rate,193.7048,248.9791,0.8347,12.43,93
+district_held_out,MLP Baseline (Flat OHE),Seed_kg_ac,20.4208,27.2351,-0.7479,75.74,30
+district_held_out,MLP Baseline (Flat OHE),Urea_kg_ac,26.389,33.5521,-0.9694,48.51,65
+district_held_out,MLP Baseline (Flat OHE),TSP_kg_ac,26.0713,39.902,-0.4115,47.23,58
+district_held_out,MLP Baseline (Flat OHE),MOP_kg_ac,7.2733,12.6426,-0.3478,32.24,44
+district_held_out,MLP Baseline (Flat OHE),Labour_days_ac,33.1197,52.4347,-0.3233,43.36,94
+district_held_out,MLP Baseline (Flat OHE),Wage_rate,813.9913,1051.3663,-1.9484,48.77,93
+district_held_out,Multi-Task Embedding Network,Seed_kg_ac,11.6891,14.9205,0.4754,72.99,30
+district_held_out,Multi-Task Embedding Network,Urea_kg_ac,17.0861,22.3034,0.1297,37.91,65
+district_held_out,Multi-Task Embedding Network,TSP_kg_ac,17.9976,25.8659,0.4069,46.03,58
+district_held_out,Multi-Task Embedding Network,MOP_kg_ac,5.8598,7.5939,0.5137,35.62,44
+district_held_out,Multi-Task Embedding Network,Labour_days_ac,24.3012,34.0474,0.4421,68.67,94
+district_held_out,Multi-Task Embedding Network,Wage_rate,235.451,307.3157,0.7481,14.69,93

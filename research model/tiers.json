@@ -1,0 +1,40 @@
+{
+  "_note": "List prices are 2024-25 survey medians (Rs/kg: seed 210, urea 180, TSP 216, MOP 210) from the Cost of Cultivation data. No volume discounts are modelled.",
+  "currency": "LKR",
+  "suppliers": {
+    "default": {
+      "label": "Illustrative supplier (replace with field data)",
+      "illustrative": true,
+      "items": {
+        "seed": {
+          "unit": "kg",
+          "mode": "all_units",
+          "tiers": [
+            {"min_qty": 0, "unit_price": 210}
+          ]
+        },
+        "urea": {
+          "unit": "kg",
+          "mode": "all_units",
+          "tiers": [
+            {"min_qty": 0, "unit_price": 180}
+          ]
+        },
+        "tsp": {
+          "unit": "kg",
+          "mode": "all_units",
+          "tiers": [
+            {"min_qty": 0, "unit_price": 216}
+          ]
+        },
+        "mop": {
+          "unit": "kg",
+          "mode": "incremental",
+          "tiers": [
+            {"min_qty": 0, "unit_price": 210}
+          ]
+        }
+      }
+    }
+  }
+}

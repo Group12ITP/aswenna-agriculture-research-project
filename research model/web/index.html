@@ -1,0 +1,3815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>අස්වැන්න (Aswanna) — Agricultural Input & Cost Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-dark: #0b241a;
+      --forest-sidebar: #0d271e;
+      --forest-sidebar-hover: #15382b;
+      --forest-sidebar-card: #14382c;
+      --emerald: #00a86b;
+      --emerald-dark: #008a57;
+      --emerald-light: #eaf6ef;
+      --emerald-border: #c8e7d4;
+      --bg-page: #f6faf7;
+      --bg-card: #ffffff;
+      --border-card: #e2ece5;
+      --text-dark: #122e22;
+      --text-muted: #5e7b6e;
+      --text-dim: #8fa79c;
+      --text-sidebar: #9eb5aa;
+      --shadow-sm: 0 1px 3px rgba(11, 36, 26, 0.05);
+      --shadow-md: 0 4px 12px rgba(11, 36, 26, 0.06);
+      --shadow-lg: 0 10px 25px rgba(11, 36, 26, 0.08);
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-sinhala: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ---------------------------------------------------- Layout & Sidebar */
+    .app-container {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    aside.sidebar {
+      width: 260px;
+      background-color: var(--forest-sidebar);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 1.5rem 1.25rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      z-index: 40;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand-box {
+      background: var(--forest-sidebar-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 1.1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-emblem {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title-sinhala {
+      font-family: var(--font-sinhala);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle-en {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: #a8d5be;
+      font-weight: 600;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1rem;
+      color: var(--text-sidebar);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      background: var(--forest-sidebar-hover);
+      color: #ffffff;
+    }
+
+    .nav-item.active {
+      background: var(--emerald);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 168, 107, 0.35);
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* Mobile toggle */
+    .mobile-menu-btn {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem;
+      cursor: pointer;
+    }
+
+    /* ---------------------------------------------------- Main View Area */
+    main.main-content {
+      flex: 1;
+      padding: 1.75rem 2.5rem;
+      max-width: 1440px;
+      margin: 0 auto;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Top Navigation Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .page-header-left {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .btn-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-dark);
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-circle:hover {
+      background: #f0f7f3;
+      transform: translateX(-2px);
+    }
+
+    .title-block h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .title-block p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .page-header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .pill-btn, .pill-select {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-pill);
+      padding: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      outline: none;
+    }
+
+    .pill-btn:hover {
+      background: #f7faf8;
+      border-color: #ccdcd2;
+    }
+
+    /* ---------------------------------------------------- Profile / Context Banner */
+    .profile-banner {
+      background: #eaf4ed;
+      border: 1px solid #d2e7d9;
+      border-radius: var(--radius);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-items {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-metric {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .profile-icon {
+      color: var(--emerald-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .profile-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .btn-edit-profile {
+      background: #ffffff;
+      border: 1px solid #cce2d4;
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .btn-edit-profile:hover {
+      background: #f3f9f5;
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    /* ---------------------------------------------------- Warning & Extrapolation Banner */
+    .notices-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .notice-card {
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1.1rem;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      line-height: 1.45;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .notice-card.warning {
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    .notice-card.info {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+
+    .notice-card.danger {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .notice-card svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .model-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      padding: 0.5rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+    }
+
+    .model-selector-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .model-pill-toggle {
+      display: flex;
+      background: #f0f5f2;
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      border: 1px solid #d9e7df;
+    }
+
+    .model-pill-btn {
+      border: none;
+      background: transparent;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .model-pill-btn.active {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 168, 107, 0.3);
+    }
+
+    /* ---------------------------------------------------- Sections Common */
+    .section-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-badge-num {
+      width: 28px;
+      height: 28px;
+      background: var(--forest-dark);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .btn-section-reset {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-section-reset:hover {
+      background: #f4f8f5;
+      border-color: #cbdcd1;
+      color: var(--emerald-dark);
+    }
+
+    /* ---------------------------------------------------- Section 1: Sliders Grid */
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .param-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .param-card:hover {
+      border-color: #c9ded2;
+      box-shadow: var(--shadow-md);
+    }
+
+    .param-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .param-meta-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .param-icon-box {
+      width: 44px;
+      height: 44px;
+      background: #eef7f2;
+      color: var(--emerald-dark);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .param-title-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .param-main-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .param-main-val span.val-unit {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .param-status-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .param-status-tag.ml-default {
+      background: #eaf6ef;
+      color: var(--emerald-dark);
+      border: 1px solid #cae8d6;
+    }
+
+    .param-status-tag.override {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .btn-slider-reset {
+      background: #f4f6f5;
+      border: 1px solid #dce5df;
+      color: var(--text-muted);
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-left: 0.35rem;
+    }
+
+    .btn-slider-reset:hover {
+      background: #ffffff;
+      color: var(--emerald-dark);
+      border-color: var(--emerald);
+    }
+
+    /* Modern Slider Style */
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .range-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #ddeae1;
+      outline: none;
+      transition: background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--forest-dark);
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .range-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: var(--emerald);
+    }
+
+    .range-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--forest-dark);
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .slider-limits {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    /* Collapsible Nutrients / Overrides Drawer */
+    .collapsible-toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px dashed var(--border-card);
+      border-radius: var(--radius);
+      padding: 0.75rem 1.25rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .collapsible-toggle-bar:hover {
+      background: #f7faf8;
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    /* ---------------------------------------------------- Section 2 & 3: Two Columns */
+    .analysis-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .live-cost-cards-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.35fr;
+      gap: 1.25rem;
+    }
+
+    /* Live Projected Cost Box */
+    .projected-cost-box {
+      background: #eef7f0;
+      border: 1px solid #cde8d5;
+      border-radius: var(--radius);
+      padding: 1.5rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .projected-cost-header {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .projected-cost-amount {
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: #058253;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0.6rem 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .projected-cost-amount.loading {
+      opacity: 0.5;
+    }
+
+    .savings-pill {
+      background: #d6f2e0;
+      color: #047849;
+      border: 1px solid #aee4c2;
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      width: fit-content;
+      margin-top: 0.25rem;
+    }
+
+    .permanent-notice-line {
+      background: #f8fafc;
+      border-left: 4px solid #64748b;
+      color: #334155;
+      padding: 0.65rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+    }
+
+    .what-if-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 0.85rem;
+    }
+
+    .placeholder-prices-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #b45309;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .cost-change-pill {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+
+    .estimated-range-box {
+      margin-top: 1.1rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed #c0ded0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .range-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .range-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .range-likely-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .range-bar-container {
+      margin: 0.75rem 0 0.4rem 0;
+    }
+
+    .range-bar-track {
+      position: relative;
+      height: 10px;
+      background: #cbd5e1;
+      border-radius: 5px;
+      overflow: visible;
+    }
+
+    .range-bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      background: #64748b;
+      border-radius: 5px;
+    }
+
+    .range-bar-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .range-marker-pin {
+      width: 16px;
+      height: 16px;
+      background: #0f172a;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    .range-marker-val {
+      position: absolute;
+      top: -24px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .range-bar-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-top: 0.35rem;
+    }
+
+    .range-history-line {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-top: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .range-outside-warning {
+      margin-top: 0.4rem;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.4rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .range-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* Four-Stage Field Cards */
+    .badge-pill-neutral {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stages-field-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 768px) {
+      .stages-field-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stage-field-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stage-card-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .stage-step-num {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stage-step-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .stage-svg-wrap {
+      width: 100%;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-botanical-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 140px;
+    }
+
+    .stage-inputs-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: center;
+      min-height: 28px;
+    }
+
+    .input-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .input-badge.fert {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .input-badge.water {
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+    }
+    .input-badge.harvest {
+      background: #fefce8;
+      color: #854d0e;
+      border: 1px solid #fef08a;
+    }
+
+    /* Explainability Feature Row */
+    .explain-item-row {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .explain-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .explain-item-ci {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .explain-bar-track {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .explain-bar-fill {
+      height: 100%;
+      background: #0f766e;
+      border-radius: 3px;
+    }
+
+    /* Touch Targets Accessibility (Mobile-Friendly) */
+    .model-pill-btn, .btn-section-reset, .btn-edit-profile, .btn-slider-reset, .nav-tab-btn {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .model-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.9rem;
+    }
+
+    /* Tooltip */
+    .tooltip-container {
+      position: relative;
+      display: inline-flex;
+      cursor: help;
+    }
+
+    .tooltip-icon {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #cce4d6;
+      color: #174e37;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tooltip-box {
+      visibility: hidden;
+      width: 250px;
+      background-color: var(--forest-dark);
+      color: #ffffff;
+      text-align: left;
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      position: absolute;
+      z-index: 100;
+      bottom: 135%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+      font-size: 0.75rem;
+      line-height: 1.35;
+      font-weight: 400;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      pointer-events: none;
+    }
+
+    .tooltip-container:hover .tooltip-box {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Donut Breakdown Box */
+    .cost-breakdown-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .breakdown-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .breakdown-content {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .donut-chart-wrap {
+      width: 120px;
+      height: 120px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .donut-center-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .donut-center-val {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .breakdown-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .legend-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-amount {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .legend-percent {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      margin-left: 0.25rem;
+    }
+
+    .breakdown-disclaimer {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      margin-top: 0.6rem;
+      line-height: 1.3;
+    }
+
+    /* ---------------------------------------------------- Section 3: Optimization Feedback */
+    .optimization-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .opt-score-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .opt-score-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .opt-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .opt-score-val {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      line-height: 1;
+    }
+
+    .opt-badge-pill {
+      background: #eaf6ef;
+      color: #047849;
+      border: 1px solid #cae8d6;
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .feedback-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .feedback-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: var(--text-dark);
+    }
+
+    .feedback-item svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feedback-item.positive svg {
+      color: var(--emerald-dark);
+    }
+
+    .feedback-item.notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.8rem;
+      font-weight: 600;
+      color: #92400e;
+    }
+
+    .feedback-item.notice svg {
+      color: #d97706;
+    }
+
+    /* ---------------------------------------------------- TAB 2: Smart Bulk Discount Page */
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .tab-content.active {
+      display: flex;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .discount-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .tier-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 170px;
+      position: relative;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tier-card.active-tier {
+      border: 2px solid var(--forest-dark);
+      box-shadow: 0 6px 18px rgba(11, 36, 26, 0.1);
+    }
+
+    .tier-card-badge {
+      position: absolute;
+      top: -10px;
+      right: 18px;
+      background: var(--forest-dark);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.5px;
+    }
+
+    .tier-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .tier-range {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .tier-disc-rate {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      margin-top: 0.85rem;
+    }
+
+    .tier-price-sub {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .tier-progress-track {
+      height: 4px;
+      background: #e2ece5;
+      border-radius: 2px;
+      margin-top: 0.9rem;
+      overflow: hidden;
+    }
+
+    .tier-progress-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* ---------------------------------------------------- Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(11, 36, 26, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 580px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fafcfb;
+    }
+
+    .modal-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .modal-close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-dim);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 1.5rem 1.75rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.75rem;
+      border-top: 1px solid var(--border-card);
+      background: #fafcfb;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .form-control {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.85rem;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(0, 168, 107, 0.15);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 168, 107, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f7faf8;
+      color: var(--text-dark);
+    }
+
+    /* Toast Notification */
+    #toast-banner {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 2000;
+      font-size: 0.85rem;
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 420px;
+    }
+
+    #toast-banner.show {
+      display: flex;
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .analysis-row {
+        grid-template-columns: 1fr;
+      }
+      .live-cost-cards-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .discount-tiers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+      aside.sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1rem;
+      }
+      .cards-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .live-cost-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      main.main-content {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- ==================================================== Left Sidebar -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-emblem">
+        <!-- SVG Paddy/Rice Sprout Logo -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="50" height="50">
+          <circle cx="32" cy="32" r="30" stroke="#00a86b" stroke-width="1.5" stroke-dasharray="2 3" opacity="0.6"/>
+          <path d="M16 46C18 36 28 26 38 20C40 26 38 36 30 42C24 46 18 46 16 46Z" fill="#00a86b" opacity="0.85"/>
+          <path d="M24 38C28 28 36 18 48 14C48 22 44 30 36 36C30 40 25 39 24 38Z" fill="#34d399"/>
+          <path d="M30 46C30 46 34 32 46 26C45 32 40 40 33 46H30Z" fill="#a7f3d0"/>
+          <path d="M14 50C22 50 32 42 42 32C46 28 50 22 52 14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="48" cy="14" r="2.5" fill="#fde047"/>
+          <circle cx="42" cy="19" r="2.2" fill="#fde047"/>
+          <circle cx="36" cy="25" r="2" fill="#fde047"/>
+        </svg>
+      </div>
+      <div class="brand-title-sinhala">අස්වැන්න</div>
+      <div class="brand-subtitle-en">- ASWANNA -</div>
+    </div>
+
+    <ul class="nav-list">
+      <li>
+        <a class="nav-item" onclick="switchNav('dashboard')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Dashboard
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" onclick="switchNav('cost-prediction')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          Cost Prediction
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" onclick="switchNav('crop-recommendation')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2-2 4-2 6-1 0 2 0 4-2 5-2 1-4 0-4-4z"/></svg>
+          Crop Recommendation
+        </a>
+      </li>
+      <li>
+        <a class="nav-item active" id="nav-btn-simulation" onclick="switchTab('simulation')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Simulation
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" id="nav-btn-smart-discount" onclick="switchTab('smart-discount')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+          Smart Bulk Discount
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" onclick="switchNav('expense-tracker')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Expense Tracker
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" onclick="switchNav('reports')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+          Reports
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" onclick="switchNav('history')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          History
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" onclick="switchNav('alerts')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          Alerts
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- ==================================================== Main Content Area -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="page-header">
+      <div class="page-header-left">
+        <button class="btn-circle" onclick="window.history.back()" title="Go Back">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        </button>
+        <div class="title-block">
+          <h1 id="page-main-title">Simulation</h1>
+          <p id="page-main-subtitle">Adjust cultivation parameters and explore cost-saving strategies for your field.</p>
+        </div>
+      </div>
+
+      <div class="page-header-right">
+        <div class="pill-btn" id="lang-select-pill" style="display: none;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+          <select id="lang-select" style="border: none; background: transparent; font-weight: 600; outline: none; cursor: pointer; color: inherit;">
+            <option value="en">English</option>
+            <option value="si">සිංහල</option>
+            <option value="ta">தமிழ்</option>
+          </select>
+        </div>
+
+        <button class="pill-btn" onclick="openHowItWorksModal()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          How it Works ?
+        </button>
+      </div>
+    </header>
+
+    <!-- Profile Context Banner -->
+    <div class="profile-banner">
+      <div class="profile-items">
+        <div class="profile-metric">
+          <div class="profile-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div class="profile-meta">
+            <span class="profile-label">District</span>
+            <span class="profile-val" id="banner-district-val">Kurunegala</span>
+          </div>
+        </div>
+
+        <div class="profile-metric">
+          <div class="profile-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          </div>
+          <div class="profile-meta">
+            <span class="profile-label">Field Size</span>
+            <span class="profile-val" id="banner-area-val">0.5 Acre</span>
+          </div>
+        </div>
+
+        <div class="profile-metric">
+          <div class="profile-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <div class="profile-meta">
+            <span class="profile-label">Season & Year</span>
+            <span class="profile-val" id="banner-season-val">Maha 2026</span>
+          </div>
+        </div>
+
+        <div class="profile-metric">
+          <div class="profile-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="profile-meta">
+            <span class="profile-label">Crop</span>
+            <span class="profile-val" id="banner-crop-val">Paddy</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-edit-profile" onclick="openEditProfileModal()">
+        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+        Edit Profile
+      </button>
+    </div>
+
+    <!-- Active Engine Status & Model Selector Strip -->
+    <div class="model-status-strip">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span><strong>Engine:</strong> <span id="strip-model-used">Tree ML (tree)</span></span>
+        <span style="color: var(--text-dim);">|</span>
+        <span><strong>Scope:</strong> <span id="strip-scope-used">Paddy</span></span>
+      </div>
+
+      <div class="model-selector-group">
+        <label for="model-radio-tree" style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted);">Model Family:</label>
+        <div class="model-pill-toggle">
+          <button class="model-pill-btn active" id="btn-model-tree" onclick="selectModelFamily('tree')">Tree (Default)</button>
+          <button class="model-pill-btn" id="btn-model-dl" onclick="selectModelFamily('dl')">DL (MLP)</button>
+          <button class="model-pill-btn" id="btn-model-ensemble" onclick="selectModelFamily('ensemble')">Ensemble (5x)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Warning / Extrapolation Notices Container -->
+    <div class="notices-container" id="notices-container">
+      <!-- Injected dynamically based on API responses -->
+    </div>
+
+    <!-- ==================================================== TAB 1: SIMULATION -->
+    <div id="tab-simulation" class="tab-content active">
+      <!-- Permanent Notice Line -->
+      <div class="permanent-notice-line">
+        Cost only; yield is not predicted.
+      </div>
+
+      <!-- Section 1: Simulation Setup -->
+      <section class="section-box">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-badge-num">1</span>
+            <h2 class="section-title">Simulation Setup</h2>
+          </div>
+          <button class="btn-section-reset" onclick="resetAllOverrides()" title="Reset all custom sliders back to ML defaults">
+            <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Reset
+          </button>
+        </div>
+        <div class="what-if-caption">Recomputed from prices x quantities; the model predicts the starting plan.</div>
+
+        <!-- Wireframe Cards: Row 1 (Seed Quantity, Field Size, Workforce) -->
+        <div class="cards-grid-3">
+          <!-- Card 1: Seed Quantity -->
+          <div class="param-card" id="card-slider-seed">
+            <div class="param-card-top">
+              <div class="param-meta-wrap">
+                <div class="param-icon-box">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </div>
+                <div>
+                  <div class="param-title-text">Seed Quantity</div>
+                  <div class="param-main-val"><span id="val-disp-seed">250</span> <span class="val-unit">kg</span></div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center;">
+                <span class="param-status-tag ml-default" id="tag-seed">ML default</span>
+                <button class="btn-slider-reset" id="reset-btn-seed" onclick="resetSingleSlider('seed')" title="Reset seed to ML default" style="display: none;">↺</button>
+              </div>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" class="range-slider" id="slider-seed" min="10" max="500" step="1" value="250" oninput="onSliderDrag('seed', this.value)">
+              <div class="slider-limits">
+                <span>10</span>
+                <span>500</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Field Size -->
+          <div class="param-card" id="card-slider-area">
+            <div class="param-card-top">
+              <div class="param-meta-wrap">
+                <div class="param-icon-box">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                </div>
+                <div>
+                  <div class="param-title-text">Field Size</div>
+                  <div class="param-main-val"><span id="val-disp-area">0.5</span> <span class="val-unit">Acres</span></div>
+                </div>
+              </div>
+              <span class="param-status-tag ml-default">Field area</span>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" class="range-slider" id="slider-area" min="0.1" max="5.0" step="0.1" value="0.5" oninput="onFieldSizeDrag(this.value)">
+              <div class="slider-limits">
+                <span>0.1</span>
+                <span>5.0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Workforce -->
+          <div class="param-card" id="card-slider-workforce">
+            <div class="param-card-top">
+              <div class="param-meta-wrap">
+                <div class="param-icon-box">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <div>
+                  <div class="param-title-text">Workforce</div>
+                  <div class="param-main-val"><span id="val-disp-workforce">5</span> <span class="val-unit">Workers</span></div>
+                </div>
+              </div>
+              <span class="param-status-tag ml-default" id="tag-workforce">Required team</span>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" class="range-slider" id="slider-workforce" min="1" max="20" step="1" value="5" oninput="onWorkforceDrag(this.value)">
+              <div class="slider-limits">
+                <span>1</span>
+                <span>20</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Additional Input Sliders (Urea, TSP, MOP, Labour, Wage) -->
+        <div class="collapsible-toggle-bar" onclick="toggleNutrientSliders()">
+          <span>🧪 Detailed Nutrient & Labor Override Sliders (Urea, TSP, MOP, Labour-days, Wage Rate)</span>
+          <span id="nutrients-toggle-icon">▼</span>
+        </div>
+
+        <div class="cards-grid-3" id="nutrients-sliders-container" style="display: none;">
+          <!-- Urea -->
+          <div class="param-card" id="card-slider-urea">
+            <div class="param-card-top">
+              <div class="param-meta-wrap">
+                <div class="param-icon-box">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                </div>
+                <div>
+                  <div class="param-title-text">Urea Fertilizer</div>
+                  <div class="param-main-val"><span id="val-disp-urea">38.1</span> <span class="val-unit">kg</span></div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center;">
+                <span class="param-status-tag ml-default" id="tag-urea">ML default</span>
+                <button class="btn-slider-reset" id="reset-btn-urea" onclick="resetSingleSlider('urea')" title="Reset Urea" style="display: none;">↺</button>
+              </div>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" class="range-slider" id="slider-urea" min="5" max="300" step="1" value="38" oninput="onSliderDrag('urea', this.value)">
+              <div class="slider-limits"><span>5</span><span>300</span></div>
+            </div>
+          </div>
+
+          <!-- TSP -->
+          <div class="param-card" id="card-slider-tsp">
+            <div class="param-card-top">
+              <div class="param-meta-wrap">
+                <div class="param-icon-box">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                </div>
+                <div>
+                  <div class="param-title-text">TSP Fertilizer</div>
+                  <div class="param-main-val"><span id="val-disp-tsp">11.6</span> <span class="val-unit">kg</span></div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center;">
+                <span class="param-status-tag ml-default" id="tag-tsp">ML default</span>
+                <button class="btn-slider-reset" id="reset-btn-tsp" onclick="resetSingleSlider('tsp')" title="Reset TSP" style="display: none;">↺</button>
+              </div>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" class="range-slider" id="slider-tsp" min="2" max="150" step="1" value="12" oninput="onSliderDrag('tsp', this.value)">
+              <div class="slider-limits"><span>2</span><span>150</span></div>
+            </div>
+          </div>
+
+          <!-- MOP -->
+          <div class="param-card" id="card-slider-mop">
+            <div class="param-card-top">
+              <div class="param-meta-wrap">
+                <div class="param-icon-box">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                </div>
+                <div>
+                  <div class="param-title-text">MOP Fertilizer</div>
+                  <div class="param-main-val"><span id="val-disp-mop">8.0</span> <span class="val-unit">kg</span></div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center;">
+                <span class="param-status-tag ml-default" id="tag-mop">ML default</span>
+                <button class="btn-slider-reset" id="reset-btn-mop" onclick="resetSingleSlider('mop')" title="Reset MOP" style="display: none;">↺</button>
+              </div>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" class="range-slider" id="slider-mop" min="2" max="150" step="1" value="8" oninput="onSliderDrag('mop', this.value)">
+              <div class="slider-limits"><span>2</span><span>150</span></div>
+            </div>
+          </div>
+
+          <!-- Labour Days -->
+          <div class="param-card" id="card-slider-labour">
+            <div class="param-card-top">
+              <div class="param-meta-wrap">
+                <div class="param-icon-box">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <div class="param-title-text">Total Labour Days</div>
+                  <div class="param-main-val"><span id="val-disp-labour">10.1</span> <span class="val-unit">Days</span></div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center;">
+                <span class="param-status-tag ml-default" id="tag-labour">ML default</span>
+                <button class="btn-slider-reset" id="reset-btn-labour" onclick="resetSingleSlider('labour')" title="Reset Labour" style="display: none;">↺</button>
+              </div>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" class="range-slider" id="slider-labour" min="1" max="100" step="0.5" value="10" oninput="onSliderDrag('labour', this.value)">
+              <div class="slider-limits"><span>1</span><span>100</span></div>
+            </div>
+          </div>
+
+          <!-- Wage Rate -->
+          <div class="param-card" id="card-slider-wage">
+            <div class="param-card-top">
+              <div class="param-meta-wrap">
+                <div class="param-icon-box">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <div>
+                  <div class="param-title-text">Wage Rate</div>
+                  <div class="param-main-val"><span id="val-disp-wage">3,281</span> <span class="val-unit">Rs/day</span></div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center;">
+                <span class="param-status-tag ml-default" id="tag-wage">ML default</span>
+                <button class="btn-slider-reset" id="reset-btn-wage" onclick="resetSingleSlider('wage')" title="Reset Wage" style="display: none;">↺</button>
+              </div>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" class="range-slider" id="slider-wage" min="1500" max="6000" step="50" value="3281" oninput="onSliderDrag('wage', this.value)">
+              <div class="slider-limits"><span>Rs. 1,500</span><span>Rs. 6,000</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 & 3: Two Columns Row -->
+      <div class="analysis-row">
+        <!-- Left: Section 2 (Live Cost Analysis) -->
+        <section class="section-box">
+          <div class="section-header">
+            <div class="section-title-wrap">
+              <span class="section-badge-num">2</span>
+              <h2 class="section-title">Live Cost Analysis</h2>
+            </div>
+          </div>
+
+          <div class="live-cost-cards-grid">
+            <!-- Sub-card 1: Live Projected Cost -->
+            <div class="projected-cost-box">
+              <div>
+                <div class="placeholder-prices-banner" id="banner-placeholder-total" style="display: none;">Prices are placeholders</div>
+                <div class="projected-cost-header" id="label-projected-cost-ac">Estimated Total Cost (per 0.5 Acre)</div>
+                <div class="projected-cost-amount" id="disp-total-cost">Rs. 50,041.00</div>
+                <div class="cost-change-pill" id="disp-cost-delta" style="display: none;"></div>
+                <div class="savings-pill" id="badge-total-savings">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>You Save: <strong id="disp-total-savings">Rs. 0.00</strong></span>
+                </div>
+              </div>
+
+              <div class="estimated-range-box">
+                <div class="range-header-row">
+                  <span class="range-title">Prediction Range</span>
+                  <span class="range-likely-text" id="disp-likely-text">Likely between Rs. 0 and Rs. 0</span>
+                </div>
+                <div class="range-bar-container">
+                  <div class="range-bar-track">
+                    <div class="range-bar-fill" id="range-bar-fill"></div>
+                    <div class="range-bar-marker" id="range-bar-marker" style="left: 50%;">
+                      <div class="range-marker-pin"></div>
+                      <div class="range-marker-val" id="range-marker-val">Rs. 0</div>
+                    </div>
+                  </div>
+                  <div class="range-bar-bounds">
+                    <span id="disp-range-low">Rs. 0</span>
+                    <span id="disp-range-high">Rs. 0</span>
+                  </div>
+                </div>
+                <div class="range-history-line" id="disp-history-line">Based on 0 past records for this district and season</div>
+                <div class="range-outside-warning" id="disp-outside-warning" style="display: none;"></div>
+              </div>
+            </div>
+
+            <!-- Sub-card 2: Live Cost Breakdown Donut -->
+            <div class="cost-breakdown-box">
+              <div class="placeholder-prices-banner" id="banner-placeholder-breakdown" style="display: none;">Prices are placeholders</div>
+              <div class="breakdown-title" id="label-breakdown-ac">Live Cost Breakdown (0.5 Acre)</div>
+              <div class="breakdown-content">
+                <!-- SVG Donut Chart -->
+                <div class="donut-chart-wrap">
+                  <svg viewBox="0 0 36 36" width="120" height="120" id="svg-donut">
+                    <!-- Background Circle -->
+                    <circle cx="18" cy="18" r="15.91549430918954" fill="transparent" stroke="#f0f5f2" stroke-width="4.5"/>
+                  </svg>
+                  <div class="donut-center-text">
+                    <div class="donut-center-label">TOTAL</div>
+                    <div class="donut-center-val" id="donut-center-val">Rs. 50k</div>
+                  </div>
+                </div>
+
+                <div class="breakdown-legend" id="breakdown-legend-container">
+                  <!-- Injected dynamically for Seed, Urea, TSP, MOP, Labour -->
+                </div>
+              </div>
+              <div class="breakdown-disclaimer">
+                Seed + fertilizer + labour expenditure only. Machinery & fuel are outside this modeled component.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Section 3 (Optimization Feedback) -->
+        <section class="section-box">
+          <div class="section-header">
+            <div class="section-title-wrap">
+              <span class="section-badge-num">3</span>
+              <h2 class="section-title">Optimization Feedback</h2>
+            </div>
+          </div>
+
+          <div class="optimization-card">
+            <div class="opt-score-block">
+              <span class="opt-score-label">Optimization Score</span>
+              <div class="opt-score-row">
+                <span class="opt-score-val" id="disp-opt-score">95 / 100</span>
+                <span class="opt-badge-pill" id="disp-opt-pill">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span id="disp-opt-pill-text">Good Strategy</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="feedback-items-list" id="feedback-items-container">
+              <!-- Dynamically populated checklist items -->
+              <div class="feedback-item positive">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Seed quantity is aligned with district agronomic baseline.</span>
+              </div>
+              <div class="feedback-item positive">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Workforce capacity matches cultivation schedule.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Section 4: Crop Growth Stages (Four-Stage Field) -->
+      <section class="section-box" id="section-growth-stages">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-badge-num">4</span>
+            <h2 class="section-title" id="txt-field-title">Crop Growth Stages</h2>
+          </div>
+          <span class="badge-pill-neutral" id="txt-illustration-only">Illustration only</span>
+        </div>
+
+        <div class="stages-field-grid">
+          <!-- Stage 1: Planting -->
+          <div class="stage-field-card" id="stage-card-planting">
+            <div class="stage-card-head">
+              <span class="stage-step-num">Stage 1</span>
+              <span class="stage-step-name" id="txt-stage-planting">Planting</span>
+            </div>
+            <div class="stage-svg-wrap">
+              <!-- Invariant Botanical Rice Plant Illustration (Stage 1: Seedling & Shoot) -->
+              <svg class="stage-botanical-svg" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 65 L95 65" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
+                <path d="M50 65 Q45 72 40 76 M50 65 Q50 74 52 78 M50 65 Q55 71 62 75" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/>
+                <ellipse cx="50" cy="64" rx="4.5" ry="3" fill="#ca8a04"/>
+                <path d="M50 62 Q50 48 44 38 Q42 34 38 30" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M50 56 Q52 46 58 38 Q61 34 65 32" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/>
+                <path d="M50 48 L50 24" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="stage-inputs-badges" id="stage-badges-planting">
+              <!-- Dynamically populated: TSP Basal badge, Water badge -->
+            </div>
+          </div>
+
+          <!-- Stage 2: Tillering -->
+          <div class="stage-field-card" id="stage-card-tillering">
+            <div class="stage-card-head">
+              <span class="stage-step-num">Stage 2</span>
+              <span class="stage-step-name" id="txt-stage-tillering">Tillering</span>
+            </div>
+            <div class="stage-svg-wrap">
+              <!-- Invariant Botanical Rice Plant Illustration (Stage 2: Vegetative Tillers Clump) -->
+              <svg class="stage-botanical-svg" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 65 L95 65" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
+                <path d="M50 65 Q40 72 32 78 M50 65 Q47 75 46 79 M50 65 Q54 75 56 79 M50 65 Q60 72 68 77" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M50 65 Q44 50 30 38 Q22 30 16 28" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M50 65 Q46 45 38 28 Q34 20 28 15" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M50 65 Q49 40 50 16" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M50 65 Q54 45 62 28 Q66 20 72 15" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M50 65 Q56 50 70 38 Q78 30 84 28" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="stage-inputs-badges" id="stage-badges-tillering">
+              <!-- Dynamically populated: Urea Top-dressing 1, Water badge -->
+            </div>
+          </div>
+
+          <!-- Stage 3: Flowering -->
+          <div class="stage-field-card" id="stage-card-flowering">
+            <div class="stage-card-head">
+              <span class="stage-step-num">Stage 3</span>
+              <span class="stage-step-name" id="txt-stage-flowering">Flowering</span>
+            </div>
+            <div class="stage-svg-wrap">
+              <!-- Invariant Botanical Rice Plant Illustration (Stage 3: Flowering Panicle) -->
+              <svg class="stage-botanical-svg" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 65 L95 65" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
+                <path d="M50 65 Q40 73 30 78 M50 65 Q50 76 50 79 M50 65 Q60 73 70 78" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M50 65 Q42 45 25 35 Q18 30 10 32" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M50 65 Q58 45 75 35 Q82 30 90 32" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M50 65 L50 25" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M50 25 Q52 16 60 10 Q66 6 72 8" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="56" cy="18" r="2" fill="#eab308"/>
+                <circle cx="61" cy="13" r="2" fill="#eab308"/>
+                <circle cx="67" cy="10" r="2" fill="#eab308"/>
+                <circle cx="72" cy="9" r="1.8" fill="#eab308"/>
+                <path d="M50 25 Q46 18 42 12" stroke="#65a30d" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="45" cy="16" r="1.8" fill="#eab308"/>
+                <circle cx="41" cy="12" r="1.8" fill="#eab308"/>
+              </svg>
+            </div>
+            <div class="stage-inputs-badges" id="stage-badges-flowering">
+              <!-- Dynamically populated: MOP Top-dressing 2, Water badge -->
+            </div>
+          </div>
+
+          <!-- Stage 4: Maturity -->
+          <div class="stage-field-card" id="stage-card-maturity">
+            <div class="stage-card-head">
+              <span class="stage-step-num">Stage 4</span>
+              <span class="stage-step-name" id="txt-stage-maturity">Maturity</span>
+            </div>
+            <div class="stage-svg-wrap">
+              <!-- Invariant Botanical Rice Plant Illustration (Stage 4: Golden Drooping Panicles) -->
+              <svg class="stage-botanical-svg" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 65 L95 65" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
+                <path d="M50 65 Q38 73 28 78 M50 65 Q62 73 72 78" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M50 65 Q40 48 24 40 Q15 36 8 42" stroke="#ca8a04" stroke-width="2" stroke-linecap="round"/>
+                <path d="M50 65 Q60 48 76 40 Q85 36 92 42" stroke="#ca8a04" stroke-width="2" stroke-linecap="round"/>
+                <path d="M50 65 L50 28" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M50 28 Q56 20 68 22 Q76 26 80 34" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="60" cy="20" rx="3" ry="1.8" fill="#eab308" transform="rotate(15 60 20)"/>
+                <ellipse cx="68" cy="23" rx="3" ry="1.8" fill="#eab308" transform="rotate(30 68 23)"/>
+                <ellipse cx="75" cy="28" rx="3" ry="1.8" fill="#eab308" transform="rotate(45 75 28)"/>
+                <ellipse cx="79" cy="34" rx="2.5" ry="1.6" fill="#eab308" transform="rotate(60 79 34)"/>
+                <path d="M50 28 Q44 20 34 24 Q26 30 22 38" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
+                <ellipse cx="42" cy="21" rx="3" ry="1.8" fill="#eab308" transform="rotate(-15 42 21)"/>
+                <ellipse cx="33" cy="26" rx="3" ry="1.8" fill="#eab308" transform="rotate(-30 33 26)"/>
+                <ellipse cx="25" cy="33" rx="2.5" ry="1.6" fill="#eab308" transform="rotate(-50 25 33)"/>
+              </svg>
+            </div>
+            <div class="stage-inputs-badges" id="stage-badges-maturity">
+              <span class="input-badge harvest">🌾 Harvest</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Wage History & General Feature Reliance -->
+      <div class="analysis-row" id="section-history-and-explain">
+        <!-- Left: Wage History Chart & Extrapolation -->
+        <section class="section-box" style="flex: 1.2;">
+          <div class="section-header">
+            <div class="section-title-wrap">
+              <span class="section-badge-num">5</span>
+              <h2 class="section-title" id="txt-wage-chart-title">Observed Mean Paddy Wage & 2026 Prediction</h2>
+            </div>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.8rem;" id="txt-wage-chart-subtitle">
+            Observed historical wage by Year_Start for the selected district, with model 2026 extrapolation and all-district mean reference (unweighted mean across districts and seasons; district mix varies).
+          </p>
+
+          <div class="wage-chart-wrap" style="background: #ffffff; border: 1px solid var(--border-card); border-radius: var(--radius); padding: 1rem; position: relative;">
+            <svg id="svg-wage-chart" viewBox="0 0 620 250" style="width: 100%; height: auto; display: block; overflow: visible;"></svg>
+          </div>
+          <div id="wage-chart-gap-note" style="margin-top: 0.5rem; font-size: 0.78rem; color: #64748b; font-weight: 500;"></div>
+          <div id="wage-chart-extrapolation-note" style="margin-top: 0.5rem; font-size: 0.8rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius-sm); padding: 0.6rem 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid #d97706; background: #ffffff;"></span>
+            <span><strong>2026 Marker:</strong> <span id="txt-extrapolation-label">extrapolation: later than the latest survey year (2025) in the training data</span></span>
+          </div>
+        </section>
+
+        <!-- Right: What the Model Generally Relies On -->
+        <section class="section-box" style="flex: 1;">
+          <div class="section-header" style="flex-direction: column; align-items: flex-start; gap: 0.35rem;">
+            <div class="section-title-wrap">
+              <span class="section-badge-num">6</span>
+              <h2 class="section-title" id="txt-model-relies-title">What the model generally relies on</h2>
+            </div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);" id="txt-model-relies-subtitle">
+              (across all test cases, not an explanation of this prediction)
+            </div>
+            <div style="font-size: 0.8rem; color: #475569; margin-top: 0.25rem; line-height: 1.4;" id="txt-model-relies-explanation">
+              Numbers show how much the average prediction error rises when the feature is shuffled; larger means the model relies on it more. Shows what the model relies on, not whether the reliance helps.
+            </div>
+          </div>
+
+          <!-- Target Tabs (Wage Rate, TSP, Urea, MOP, Seed, Labour) -->
+          <div class="model-pill-toggle" style="margin: 0.6rem 0 0.9rem 0; flex-wrap: wrap;">
+            <button class="model-pill-btn active" id="tab-relies-Wage_rate" onclick="switchExplainTarget('Wage_rate')">Wage Rate</button>
+            <button class="model-pill-btn" id="tab-relies-TSP_kg_ac" onclick="switchExplainTarget('TSP_kg_ac')">TSP</button>
+            <button class="model-pill-btn" id="tab-relies-Urea_kg_ac" onclick="switchExplainTarget('Urea_kg_ac')">Urea</button>
+            <button class="model-pill-btn" id="tab-relies-MOP_kg_ac" onclick="switchExplainTarget('MOP_kg_ac')">MOP</button>
+            <button class="model-pill-btn" id="tab-relies-Seed_kg_ac" onclick="switchExplainTarget('Seed_kg_ac')">Seed</button>
+            <button class="model-pill-btn" id="tab-relies-Labour_days_ac" onclick="switchExplainTarget('Labour_days_ac')">Labour</button>
+          </div>
+
+          <!-- Features Container -->
+          <div id="explain-features-container" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <!-- Dynamically populated rows -->
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================================================== TAB 2: SMART BULK DISCOUNT -->
+    <div id="tab-smart-discount" class="tab-content">
+      <!-- Section 1: Current Selection -->
+      <section class="section-box">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-badge-num">1</span>
+            <h2 class="section-title">Current Selection</h2>
+          </div>
+          <!-- Item filter tabs (Seed, Urea, TSP, MOP) -->
+          <div class="model-pill-toggle">
+            <button class="model-pill-btn active" id="disc-item-seed" onclick="setDiscountFocusItem('seed')">Seed</button>
+            <button class="model-pill-btn" id="disc-item-urea" onclick="setDiscountFocusItem('urea')">Urea</button>
+            <button class="model-pill-btn" id="disc-item-tsp" onclick="setDiscountFocusItem('tsp')">TSP</button>
+            <button class="model-pill-btn" id="disc-item-mop" onclick="setDiscountFocusItem('mop')">MOP</button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
+          <div class="param-card">
+            <div class="param-meta-wrap">
+              <div class="param-icon-box">
+                <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              </div>
+              <div>
+                <div class="param-title-text" id="disc-qty-label">Current Seed Quantity</div>
+                <div class="param-main-val" id="disc-qty-val">250 kg</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="param-card">
+            <div class="param-meta-wrap">
+              <div class="param-icon-box">
+                <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+              </div>
+              <div>
+                <div class="param-title-text">Current Price Tier</div>
+                <div class="param-main-val" id="disc-tier-val">Tier 3</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="param-card">
+            <div class="param-meta-wrap">
+              <div class="param-icon-box">
+                <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+              </div>
+              <div>
+                <div class="param-title-text">Current Discount</div>
+                <div class="param-main-val" id="disc-rate-val">10%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="param-card">
+            <div class="param-meta-wrap">
+              <div class="param-icon-box">
+                <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <div class="param-title-text">Estimated Savings</div>
+                <div class="param-main-val" id="disc-savings-val">Rs. 2,000.00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Discount Tiers -->
+      <section class="section-box">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-badge-num">2</span>
+            <h2 class="section-title">Discount Tiers</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-dim);" id="disc-supplier-label">Default Supplier (All Units Mode)</span>
+        </div>
+
+        <div class="discount-tiers-grid" id="discount-tiers-cards-container">
+          <!-- Populated dynamically from tiers.json -->
+        </div>
+      </section>
+
+      <!-- Section 3 & 4: Progress & Cost Impact -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <!-- Section 3: Discount Progress -->
+        <section class="section-box">
+          <div class="section-header">
+            <div class="section-title-wrap">
+              <span class="section-badge-num">3</span>
+              <h2 class="section-title">Discount Progress</h2>
+            </div>
+          </div>
+
+          <div class="param-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="font-size: 0.88rem; font-weight: 600; color: var(--text-dark);" id="disc-progress-headline">Progress to Next Tier</span>
+              <span style="font-size: 0.82rem; font-weight: 700; color: var(--emerald-dark);" id="disc-progress-pct">50%</span>
+            </div>
+            <div class="tier-progress-track" style="height: 8px;">
+              <div class="tier-progress-fill" id="disc-progress-fill-bar" style="width: 50%;"></div>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.4;" id="disc-progress-hint">
+              Add <strong>25 kg</strong> more to reach <strong>Tier 4</strong> and unlock a <strong>15%</strong> unit discount!
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 4: Cost Impact -->
+        <section class="section-box">
+          <div class="section-header">
+            <div class="section-title-wrap">
+              <span class="section-badge-num">4</span>
+              <h2 class="section-title">Cost Impact & Savings</h2>
+            </div>
+          </div>
+
+          <div class="param-card" id="disc-impact-card">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-card);">
+              <span style="color: var(--text-muted);">List Price Cost:</span>
+              <strong id="impact-list-cost">Rs. 52,500.00</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-card);">
+              <span style="color: var(--text-muted);">Effective Unit Price:</span>
+              <strong id="impact-unit-price">Rs. 180.00 / kg</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.92rem;">
+              <span style="color: var(--emerald-dark); font-weight: 700;">Bulk Tier Discount:</span>
+              <strong style="color: var(--emerald-dark); font-weight: 800;" id="impact-saving-cost">Save Rs. 2,000.00</strong>
+            </div>
+            <div id="impact-step-alert" style="display: none; background: #fef3c7; border: 1px solid #fde68a; border-radius: var(--radius-sm); padding: 0.6rem 0.8rem; font-size: 0.8rem; color: #92400e; font-weight: 600;">
+              💡 <strong>Step Saving Alert:</strong> Buying up to the next threshold actually costs <em>less in total</em> than your current volume!
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ==================================================== Modal: Edit Profile -->
+<div class="modal-backdrop" id="modal-edit-profile">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2>Cultivation Parameters & Profile</h2>
+      <button class="modal-close-btn" onclick="closeEditProfileModal()">&times;</button>
+    </div>
+    <form id="form-edit-profile" onsubmit="event.preventDefault(); applyProfileChanges();">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-crop">Crop</label>
+            <select id="inp-crop" class="form-control">
+              <option value="Paddy" selected>Paddy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inp-district">District</label>
+            <select id="inp-district" class="form-control">
+              <option value="Kurunegala" selected>Kurunegala</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-season">Season</label>
+            <select id="inp-season" class="form-control">
+              <option value="Maha" selected>Maha</option>
+              <option value="Yala">Yala</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inp-irrigation">Irrigation Type</label>
+            <select id="inp-irrigation" class="form-control">
+              <option value="Irrigated" selected>Irrigated</option>
+              <option value="Rainfed">Rainfed</option>
+              <option value="Unspecified">Unspecified</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-area">Field Size (Acres)</label>
+            <input type="number" id="inp-area" class="form-control" value="0.5" min="0.1" max="500" step="0.1" required>
+          </div>
+          <div class="form-group">
+            <label for="inp-year">Cultivation Year</label>
+            <input type="number" id="inp-year" class="form-control" value="2026" min="2010" max="2035" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-working-days">Available Work Days</label>
+            <input type="number" id="inp-working-days" class="form-control" value="14" min="1" max="100" placeholder="e.g. 14">
+          </div>
+          <div class="form-group">
+            <label for="inp-modal-model">ML Model Family</label>
+            <select id="inp-modal-model" class="form-control">
+              <option value="tree" selected>Tree ML (Baseline default)</option>
+              <option value="dl">Deep Learning (MultiTask MLP)</option>
+              <option value="ensemble">Deep Ensemble (5-Model)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeEditProfileModal()">Cancel</button>
+        <button type="submit" class="btn-primary">Apply & Recalculate</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================================================== Modal: How It Works -->
+<div class="modal-backdrop" id="modal-how-it-works">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2>How Aswanna Input & Cost Simulator Works</h2>
+      <button class="modal-close-btn" onclick="closeHowItWorksModal()">&times;</button>
+    </div>
+    <div class="modal-body" style="font-size: 0.88rem; line-height: 1.5; color: var(--text-dark); display: flex; flex-direction: column; gap: 1rem;">
+      <p>
+        <strong>1. ML Input Requirement Prediction:</strong><br>
+        Models trained on Sri Lankan Cost of Cultivation surveys predict required seed quantity, urea, TSP, MOP, labour-days, and daily wage rates given district, crop, season, and irrigation.
+      </p>
+      <p>
+        <strong>2. Smart Bulk Discount Tiers:</strong><br>
+        Suppliers offer volume-based tiered discounts. In <em>all-units</em> mode, crossing a tier threshold applies a reduced price across your entire purchase, creating cost-saving step opportunities.
+      </p>
+      <p>
+        <strong>3. Live Overrides:</strong><br>
+        Drag any slider to customize input quantities. Cards distinguish between <em>ML default</em> predictions and <em>Your override</em>, with instant 1-click resets.
+      </p>
+      <p>
+        <strong>4. Estimated Confidence Range:</strong><br>
+        Cost intervals reflect empirical 90% error bounds from historical survey variance. They are statistical model ranges, not binding financial guarantees.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-primary" onclick="closeHowItWorksModal()">Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Message Container -->
+<div id="toast-banner">
+  <span id="toast-icon">ℹ️</span>
+  <span id="toast-text">Message</span>
+</div>
+
+<!-- ==================================================== JavaScript Logic -->
+<script>
+  // App Global State
+  const state = {
+    crop: "Paddy",
+    district: "Kurunegala",
+    season: "Maha",
+    irrigation: "Irrigated",
+    area_acres: 0.5,
+    year: 2026,          // Default upcoming season: Oct 2026 Maha => year 2026
+    working_days: 14,
+    model: "tree",
+    supplier: "default",
+    overrides: {},       // { seed: num, urea: num, tsp: num, mop: num, labour: num, wage: num }
+    mlDefaults: {},      // Populated from API response
+    discountFocusItem: "seed",
+    lastGoodSimulation: null,
+    serverMetadata: null,
+    serverTiers: null,
+    activeTab: "simulation"
+  };
+
+  let debounceTimer = null;
+  let activeAbortController = null;
+
+  // Formatting Helpers
+  function fmtRs(num, decimals = 2) {
+    if (num === null || num === undefined || isNaN(num)) return "Rs. 0.00";
+    return "Rs. " + Number(num).toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  }
+
+  function fmtKg(num, decimals = 1) {
+    if (num === null || num === undefined || isNaN(num)) return "0 kg";
+    return Number(num).toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    }) + " kg";
+  }
+
+  function showToast(msg, icon = "ℹ️", duration = 5000) {
+    const toast = document.getElementById("toast-banner");
+    document.getElementById("toast-icon").textContent = icon;
+    document.getElementById("toast-text").textContent = msg;
+    toast.classList.add("show");
+    setTimeout(() => {
+      toast.classList.remove("show");
+    }, duration);
+  }
+
+  // Navigation & Tab Switching
+  function switchTab(tabId) {
+    state.activeTab = tabId;
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+
+    const targetTab = document.getElementById(`tab-${tabId}`);
+    if (targetTab) targetTab.classList.add("active");
+
+    if (tabId === "simulation") {
+      document.getElementById("nav-btn-simulation").classList.add("active");
+      document.getElementById("page-main-title").textContent = "Simulation";
+      document.getElementById("page-main-subtitle").textContent = "Adjust cultivation parameters and explore cost-saving strategies for your field.";
+    } else if (tabId === "smart-discount") {
+      document.getElementById("nav-btn-smart-discount").classList.add("active");
+      document.getElementById("page-main-title").textContent = "Smart Bulk Discount";
+      document.getElementById("page-main-subtitle").textContent = "See how bulk seed quantities can reduce your cultivation costs.";
+      renderSmartDiscountView();
+    }
+  }
+
+  function switchNav(navName) {
+    showToast(`The ${navName} module is connected to the SO2 platform.`, "🚀", 3000);
+  }
+
+  function toggleNutrientSliders() {
+    const container = document.getElementById("nutrients-sliders-container");
+    const icon = document.getElementById("nutrients-toggle-icon");
+    if (container.style.display === "none") {
+      container.style.display = "grid";
+      icon.textContent = "▲";
+    } else {
+      container.style.display = "none";
+      icon.textContent = "▼";
+    }
+  }
+
+  // Model Family Selection
+  function selectModelFamily(modelKey) {
+    state.model = modelKey;
+    document.querySelectorAll(".model-pill-btn").forEach(b => b.classList.remove("active"));
+    const activeBtn = document.getElementById(`btn-model-${modelKey}`);
+    if (activeBtn) activeBtn.classList.add("active");
+
+    const modalSelect = document.getElementById("inp-modal-model");
+    if (modalSelect) modalSelect.value = modelKey;
+
+    triggerSimulation();
+  }
+
+  // Modals
+  function openEditProfileModal() {
+    document.getElementById("inp-crop").value = state.crop;
+    document.getElementById("inp-district").value = state.district;
+    document.getElementById("inp-season").value = state.season;
+    document.getElementById("inp-irrigation").value = state.irrigation;
+    document.getElementById("inp-area").value = state.area_acres;
+    document.getElementById("inp-year").value = state.year;
+    document.getElementById("inp-working-days").value = state.working_days || "";
+    document.getElementById("inp-modal-model").value = state.model;
+    document.getElementById("modal-edit-profile").classList.add("open");
+  }
+
+  function closeEditProfileModal() {
+    document.getElementById("modal-edit-profile").classList.remove("open");
+  }
+
+  function applyProfileChanges() {
+    state.crop = document.getElementById("inp-crop").value;
+    state.district = document.getElementById("inp-district").value;
+    state.season = document.getElementById("inp-season").value;
+    state.irrigation = document.getElementById("inp-irrigation").value;
+    state.area_acres = parseFloat(document.getElementById("inp-area").value) || 0.5;
+    state.year = parseInt(document.getElementById("inp-year").value, 10) || 2026;
+    state.working_days = parseInt(document.getElementById("inp-working-days").value, 10) || 14;
+    state.model = document.getElementById("inp-modal-model").value;
+
+    selectModelFamily(state.model);
+    closeEditProfileModal();
+    updateBannerInfo();
+    triggerSimulation();
+  }
+
+  function openHowItWorksModal() {
+    document.getElementById("modal-how-it-works").classList.add("open");
+  }
+
+  function closeHowItWorksModal() {
+    document.getElementById("modal-how-it-works").classList.remove("open");
+  }
+
+  function updateBannerInfo() {
+    document.getElementById("banner-district-val").textContent = state.district;
+    document.getElementById("banner-area-val").textContent = `${state.area_acres} Acre`;
+    document.getElementById("banner-season-val").textContent = `${state.season} ${state.year}`;
+    document.getElementById("banner-crop-val").textContent = state.crop;
+
+    document.getElementById("label-projected-cost-ac").textContent = `Estimated Total Cost (per ${state.area_acres} Acre)`;
+    document.getElementById("label-breakdown-ac").textContent = `Live Cost Breakdown (${state.area_acres} Acre)`;
+  }
+
+  // Slider Drag Handlers
+  function onSliderDrag(itemKey, val) {
+    const num = parseFloat(val);
+    state.overrides[itemKey] = num;
+
+    // Immediate DOM display update
+    const dispEl = document.getElementById(`val-disp-${itemKey}`);
+    if (dispEl) dispEl.textContent = (itemKey === "wage") ? Math.round(num).toLocaleString() : num.toFixed(1);
+
+    // Update Override status badge & reset button
+    const tagEl = document.getElementById(`tag-${itemKey}`);
+    if (tagEl) {
+      tagEl.textContent = "Your override";
+      tagEl.className = "param-status-tag override";
+    }
+    const resetBtn = document.getElementById(`reset-btn-${itemKey}`);
+    if (resetBtn) resetBtn.style.display = "inline-flex";
+
+    debouncedSimulation();
+  }
+
+  function onFieldSizeDrag(val) {
+    const acres = parseFloat(val);
+    state.area_acres = acres;
+    document.getElementById("val-disp-area").textContent = acres.toFixed(1);
+    updateBannerInfo();
+    debouncedSimulation();
+  }
+
+  function onWorkforceDrag(val) {
+    const workers = parseInt(val, 10);
+    document.getElementById("val-disp-workforce").textContent = workers;
+    // Compute working days from workforce
+    if (state.lastGoodSimulation && state.lastGoodSimulation.applied_quantities?.labour_days?.value) {
+      const days = state.lastGoodSimulation.applied_quantities.labour_days.value;
+      state.working_days = Math.max(1, Math.ceil(days / workers));
+    }
+    debouncedSimulation();
+  }
+
+  function resetSingleSlider(itemKey) {
+    delete state.overrides[itemKey];
+
+    const defVal = state.mlDefaults[itemKey];
+    if (defVal !== undefined) {
+      const slider = document.getElementById(`slider-${itemKey}`);
+      if (slider) slider.value = defVal;
+
+      const dispEl = document.getElementById(`val-disp-${itemKey}`);
+      if (dispEl) dispEl.textContent = (itemKey === "wage") ? Math.round(defVal).toLocaleString() : defVal.toFixed(1);
+    }
+
+    const tagEl = document.getElementById(`tag-${itemKey}`);
+    if (tagEl) {
+      tagEl.textContent = "ML default";
+      tagEl.className = "param-status-tag ml-default";
+    }
+    const resetBtn = document.getElementById(`reset-btn-${itemKey}`);
+    if (resetBtn) resetBtn.style.display = "none";
+
+    debouncedSimulation();
+  }
+
+  function resetAllOverrides() {
+    state.overrides = {};
+    ["seed", "urea", "tsp", "mop", "labour", "wage"].forEach(k => {
+      const defVal = state.mlDefaults[k];
+      if (defVal !== undefined) {
+        const slider = document.getElementById(`slider-${k}`);
+        if (slider) slider.value = defVal;
+        const dispEl = document.getElementById(`val-disp-${k}`);
+        if (dispEl) dispEl.textContent = (k === "wage") ? Math.round(defVal).toLocaleString() : defVal.toFixed(1);
+      }
+      const tagEl = document.getElementById(`tag-${k}`);
+      if (tagEl) {
+        tagEl.textContent = "ML default";
+        tagEl.className = "param-status-tag ml-default";
+      }
+      const resetBtn = document.getElementById(`reset-btn-${k}`);
+      if (resetBtn) resetBtn.style.display = "none";
+    });
+
+    triggerSimulation();
+  }
+
+  // Debounced API Execution (300 ms debounce + AbortController)
+  function debouncedSimulation() {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    document.getElementById("disp-total-cost").classList.add("loading");
+
+    debounceTimer = setTimeout(() => {
+      triggerSimulation();
+    }, 300);
+  }
+
+  async function triggerSimulation() {
+    if (activeAbortController) {
+      activeAbortController.abort(); // Cancel stale in-flight request
+    }
+    activeAbortController = new AbortController();
+    const signal = activeAbortController.signal;
+
+    const payload = {
+      crop: state.crop,
+      district: state.district,
+      season: state.season,
+      irrigation: state.irrigation,
+      area_acres: state.area_acres,
+      year: state.year,
+      working_days: state.working_days,
+      model: state.model,
+      supplier: state.supplier
+    };
+
+    // Attach overrides only if set
+    if (state.overrides.seed !== undefined) payload.seed_kg_total = state.overrides.seed;
+    if (state.overrides.urea !== undefined) payload.urea_kg_total = state.overrides.urea;
+    if (state.overrides.tsp !== undefined) payload.tsp_kg_total = state.overrides.tsp;
+    if (state.overrides.mop !== undefined) payload.mop_kg_total = state.overrides.mop;
+    if (state.overrides.labour !== undefined) payload.labour_days_total = state.overrides.labour;
+    if (state.overrides.wage !== undefined) payload.wage_rate = state.overrides.wage;
+
+    try {
+      // Call /simulate and also call /price-simulation for live basket pricing
+      const simPromise = fetch("/simulate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal
+      });
+
+      const pricePayload = {
+        supplier: state.supplier,
+        seed_kg: payload.seed_kg_total,
+        urea_kg: payload.urea_kg_total,
+        tsp_kg: payload.tsp_kg_total,
+        mop_kg: payload.mop_kg_total,
+        labour_days: payload.labour_days_total,
+        wage_rate: payload.wage_rate,
+        working_days: payload.working_days
+      };
+
+      const pricePromise = fetch("/price-simulation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(pricePayload),
+        signal
+      });
+
+      const [simRes] = await Promise.all([simPromise, pricePromise]);
+
+      if (!simRes.ok) {
+        const errData = await simRes.json().catch(() => ({}));
+        const errMsg = errData.detail?.error || errData.detail || "Server returned an error status.";
+        showToast(errMsg, "⚠️", 6000);
+        document.getElementById("disp-total-cost").classList.remove("loading");
+        return; // Keep last good result on screen
+      }
+
+      const simData = await simRes.json();
+      state.lastGoodSimulation = simData;
+      renderSimulationResults(simData);
+    } catch (err) {
+      if (err.name === "AbortError") {
+        return; // Stale request successfully cancelled
+      }
+      showToast("Cannot reach server. Keeping last good estimate on screen.", "❌", 5000);
+    } finally {
+      document.getElementById("disp-total-cost").classList.remove("loading");
+    }
+  }
+
+  function renderSimulationResults(data) {
+    const applied = data.applied_quantities || {};
+    const pricing = data.pricing || {};
+    const pred = data.prediction || {};
+
+    // 1. Store ML defaults if not in override
+    ["seed", "urea", "tsp", "mop", "labour", "wage"].forEach(k => {
+      const apiKey = k === "labour" ? "labour_days" : (k === "wage" ? "wage_rate" : `${k}_kg`);
+      const item = applied[apiKey];
+      if (item && item.source === "ml_default") {
+        state.mlDefaults[k] = item.value;
+      }
+    });
+
+    // 2. Set slider ranges from recorded data (5th to 95th percentile, never 0 to max)
+    if (data.slider_ranges) {
+      ["seed", "urea", "tsp", "mop", "labour"].forEach(k => {
+        const rng = data.slider_ranges[k];
+        if (rng) {
+          const slider = document.getElementById(`slider-${k}`);
+          if (slider) {
+            slider.min = rng.min;
+            slider.max = rng.max;
+            slider.step = rng.step;
+            const card = document.getElementById(`card-slider-${k}`);
+            const limits = card?.querySelector(".slider-limits");
+            if (limits) {
+              limits.innerHTML = `<span>${rng.min} ${rng.unit}</span><span>${rng.max} ${rng.unit}</span>`;
+            }
+          }
+        }
+      });
+    }
+
+    // Sync sliders display if not overridden
+    if (state.overrides.seed === undefined && state.mlDefaults.seed !== undefined) {
+      document.getElementById("slider-seed").value = state.mlDefaults.seed;
+      document.getElementById("val-disp-seed").textContent = state.mlDefaults.seed.toFixed(1);
+    }
+    if (state.overrides.urea === undefined && state.mlDefaults.urea !== undefined) {
+      document.getElementById("slider-urea").value = state.mlDefaults.urea;
+      document.getElementById("val-disp-urea").textContent = state.mlDefaults.urea.toFixed(1);
+    }
+    if (state.overrides.tsp === undefined && state.mlDefaults.tsp !== undefined) {
+      document.getElementById("slider-tsp").value = state.mlDefaults.tsp;
+      document.getElementById("val-disp-tsp").textContent = state.mlDefaults.tsp.toFixed(1);
+    }
+    if (state.overrides.mop === undefined && state.mlDefaults.mop !== undefined) {
+      document.getElementById("slider-mop").value = state.mlDefaults.mop;
+      document.getElementById("val-disp-mop").textContent = state.mlDefaults.mop.toFixed(1);
+    }
+    if (state.overrides.labour === undefined && state.mlDefaults.labour !== undefined) {
+      document.getElementById("slider-labour").value = state.mlDefaults.labour;
+      document.getElementById("val-disp-labour").textContent = state.mlDefaults.labour.toFixed(1);
+    }
+    if (state.overrides.wage === undefined && state.mlDefaults.wage !== undefined) {
+      document.getElementById("slider-wage").value = state.mlDefaults.wage;
+      document.getElementById("val-disp-wage").textContent = Math.round(state.mlDefaults.wage).toLocaleString();
+    }
+
+    // Workforce calculation
+    if (pricing.labour?.workers_needed) {
+      document.getElementById("val-disp-workforce").textContent = pricing.labour.workers_needed;
+      document.getElementById("slider-workforce").value = pricing.labour.workers_needed;
+    }
+
+    // 3. Point Estimate & Delta vs baseline
+    const totalCost = pricing.inputs_expenditure_total_rs || 0;
+    document.getElementById("disp-total-cost").textContent = fmtRs(totalCost);
+
+    // Save baseline if no overrides active
+    if (Object.keys(state.overrides).length === 0) {
+      state.baselineTotal = totalCost;
+    }
+
+    const deltaEl = document.getElementById("disp-cost-delta");
+    if (deltaEl) {
+      if (state.baselineTotal && Object.keys(state.overrides).length > 0) {
+        const diff = totalCost - state.baselineTotal;
+        const diffPct = state.baselineTotal > 0 ? (diff / state.baselineTotal) * 100 : 0;
+        const sign = diff > 0 ? "+" : (diff < 0 ? "-" : "");
+        deltaEl.style.display = "inline-flex";
+        deltaEl.textContent = `${sign}${fmtRs(Math.abs(diff), 0)} (${sign}${diffPct.toFixed(1)}%) vs model starting plan`;
+      } else {
+        deltaEl.style.display = "none";
+      }
+    }
+
+    // 4. Placeholder Prices Banners
+    const isPlaceholder = Boolean(data.is_placeholder_prices);
+    const bannerBreakdown = document.getElementById("banner-placeholder-breakdown");
+    const bannerTotal = document.getElementById("banner-placeholder-total");
+    if (bannerBreakdown) bannerBreakdown.style.display = isPlaceholder ? "inline-block" : "none";
+    if (bannerTotal) bannerTotal.style.display = isPlaceholder ? "inline-block" : "none";
+
+    // 5. Prediction Range Bar
+    const range = pricing.expenditure_range_rs;
+    if (range && range.low != null && range.high != null) {
+      document.getElementById("disp-likely-text").textContent = `Likely between ${fmtRs(range.low, 0)} and ${fmtRs(range.high, 0)}`;
+      document.getElementById("disp-range-low").textContent = fmtRs(range.low, 0);
+      document.getElementById("disp-range-high").textContent = fmtRs(range.high, 0);
+
+      const span = range.high - range.low;
+      let pct = 50;
+      if (span > 0) {
+        pct = Math.max(0, Math.min(100, ((totalCost - range.low) / span) * 100));
+      }
+      const markerEl = document.getElementById("range-bar-marker");
+      if (markerEl) markerEl.style.left = `${pct}%`;
+      const markerVal = document.getElementById("range-marker-val");
+      if (markerVal) markerVal.textContent = fmtRs(totalCost, 0);
+    }
+
+    // History plain line or Slider-edited range note
+    const hist = data.history || {};
+    const nRecs = hist.n_records != null ? hist.n_records : 0;
+    const hasOverrides = Object.keys(state.overrides).length > 0;
+    const historyLine = document.getElementById("disp-history-line");
+    if (historyLine) {
+      if (hasOverrides) {
+        historyLine.textContent = "Range is for the model's plan; your edited quantities are treated as fixed.";
+      } else {
+        historyLine.textContent = `Based on ${nRecs} past records for this district and season`;
+      }
+    }
+
+    // Visible outside range warning
+    const outsideWarning = document.getElementById("disp-outside-warning");
+    if (outsideWarning) {
+      if (hist.outside_range && hist.warning) {
+        outsideWarning.style.display = "block";
+        outsideWarning.textContent = `⚠️ Warning: ${hist.warning}`;
+      } else {
+        outsideWarning.style.display = "none";
+      }
+    }
+
+    // 6. Bulk Savings
+    const savings = pricing.bulk_discount_saving_rs || 0;
+    document.getElementById("disp-total-savings").textContent = fmtRs(savings);
+
+    // 7. Model Used & Notices
+    const modelUsed = data.model_used || pred.model_used || state.model;
+    document.getElementById("strip-model-used").textContent = `${modelUsed.toUpperCase()} (${data.model_used})`;
+    document.getElementById("strip-scope-used").textContent = (pred.model_scope || state.crop).toUpperCase();
+
+    renderNotices(pred.warnings || [], modelUsed, data.wage_basis, data.wage_prediction_2026 || data.wage_prediction);
+
+    // 8. Cost Breakdown Donut
+    renderDonutChart(pricing, totalCost);
+
+    // 9. Optimization Feedback
+    renderOptimizationFeedback(data);
+
+    // 10. Four-Stage Field (Botanical stages + applied nutrient badges)
+    renderGrowthStages(applied, state.irrigation);
+
+    // 11. Wage History Chart (Selected district's recorded means + 2026 extrapolation + all-district reference)
+    renderWageChart(data.district_wage_history || data.wage_history, data.wage_prediction_2026 || data.wage_prediction, data.wage_history);
+
+    // 12. Explainability Panel ("What the model generally relies on")
+    renderExplainabilityPanel(data.explainability);
+
+    // 13. Update Smart Discount tab if currently open
+    if (state.activeTab === "smart-discount") {
+      renderSmartDiscountView();
+    }
+  }
+
+  function renderNotices(warnings, modelUsed, wageBasis, wagePred) {
+    const container = document.getElementById("notices-container");
+    container.innerHTML = "";
+
+    const allNotices = [...(warnings || [])];
+    if (wageBasis) {
+      const parts = [];
+      if (wageBasis.record_after_period) {
+        parts.push(`Wage based on the ${wageBasis.latest_year} ${wageBasis.latest_season || ''} survey (record is later than the requested period).`);
+      } else if (wageBasis.elapsed_months != null) {
+        parts.push(`Wage based on the ${wageBasis.latest_year} ${wageBasis.latest_season || ''} survey, ${wageBasis.gap_years} years old (${wageBasis.elapsed_months} months elapsed).`);
+      } else {
+        parts.push(`Wage based on the ${wageBasis.latest_year} ${wageBasis.latest_season || ''} survey, ${wageBasis.gap_years} years old.`);
+      }
+
+      if (wageBasis.coverage) {
+        parts.push(`Back-test coverage of stated range for bin ${wageBasis.coverage.name}: ${wageBasis.coverage.coverage} (N=${wageBasis.coverage.N}, nominal ${wageBasis.coverage.nominal || '90%'}).`);
+      }
+
+      if (wagePred && wagePred.is_extrapolation && wagePred.extrapolation_label) {
+        parts.push(wagePred.extrapolation_label);
+      }
+
+      allNotices.push(parts.join(' '));
+    }
+
+    // Show warnings and wage notice from API
+    allNotices.forEach(msg => {
+      const card = document.createElement("div");
+      let typeClass = "warning";
+      let icon = `<svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+
+      if (msg.toLowerCase().includes("experimental")) {
+        typeClass = "info";
+        icon = `<svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      } else if (msg.toLowerCase().includes("fallback")) {
+        typeClass = "danger";
+      }
+
+      card.className = `notice-card ${typeClass}`;
+      card.innerHTML = `${icon}<span>${msg}</span>`;
+      container.appendChild(card);
+    });
+  }
+
+  function renderDonutChart(pricing, total) {
+    const items = pricing.items || {};
+    const labour = pricing.labour;
+
+    const segments = [];
+    if (items.seed && items.seed.cost_rs != null) {
+      segments.push({ key: "seed", label: "Seed Cost", cost: items.seed.cost_rs, color: "#0284c7" });
+    }
+    if (items.urea && items.urea.cost_rs != null) {
+      segments.push({ key: "urea", label: "Urea Fertilizer", cost: items.urea.cost_rs, color: "#f59e0b" });
+    }
+    if (items.tsp && items.tsp.cost_rs != null) {
+      segments.push({ key: "tsp", label: "TSP Fertilizer", cost: items.tsp.cost_rs, color: "#10b981" });
+    }
+    if (items.mop && items.mop.cost_rs != null) {
+      segments.push({ key: "mop", label: "MOP Fertilizer", cost: items.mop.cost_rs, color: "#8b5cf6" });
+    }
+    if (labour && labour.cost_rs != null) {
+      segments.push({ key: "labour", label: "Labour Cost", cost: labour.cost_rs, color: "#00a86b" });
+    }
+
+    const safeTotal = total > 0 ? total : 1;
+    let cumulativePct = 0;
+    const segmentsWithPct = segments.map((s, idx) => {
+      const pct = idx === segments.length - 1
+        ? Math.max(0, 100 - cumulativePct)
+        : Math.round((s.cost / safeTotal) * 100);
+      const offset = 25 - cumulativePct;
+      cumulativePct += pct;
+      return { ...s, pct, offset };
+    });
+
+    const svgWrap = document.getElementById("svg-donut");
+    if (svgWrap) {
+      let svgContent = `<circle cx="18" cy="18" r="15.91549430918954" fill="transparent" stroke="#f0f5f2" stroke-width="4.5"/>`;
+      segmentsWithPct.forEach(seg => {
+        svgContent += `<circle cx="18" cy="18" r="15.91549430918954" fill="transparent" stroke="${seg.color}" stroke-width="4.5" stroke-dasharray="${seg.pct} ${100 - seg.pct}" stroke-dashoffset="${seg.offset}"/>`;
+      });
+      svgWrap.innerHTML = svgContent;
+    }
+
+    const legendContainer = document.getElementById("breakdown-legend-container");
+    if (legendContainer) {
+      legendContainer.innerHTML = segmentsWithPct.map(seg => `
+        <div class="legend-row">
+          <span class="legend-indicator">
+            <span class="legend-dot" style="background: ${seg.color};"></span>
+            ${seg.label}
+          </span>
+          <span><strong>${fmtRs(seg.cost, 0)}</strong><span class="legend-percent">(${seg.pct}%)</span></span>
+        </div>
+      `).join("");
+    }
+
+    const centerVal = document.getElementById("donut-center-val");
+    if (centerVal) {
+      centerVal.textContent = `Rs. ${(total / 1000).toFixed(0)}k`;
+    }
+  }
+
+  function renderOptimizationFeedback(data) {
+    const container = document.getElementById("feedback-items-container");
+    container.innerHTML = "";
+
+    const pricing = data.pricing || {};
+    const items = pricing.items || {};
+    const savings = pricing.bulk_discount_saving_rs || 0;
+
+    let score = 92;
+    if (savings > 0) score += 5;
+    if (state.working_days && state.working_days <= 20) score += 2;
+    score = Math.min(99, score);
+
+    document.getElementById("disp-opt-score").textContent = `${score} / 100`;
+
+    // Feedback items
+    const seedItem = items.seed;
+    if (seedItem) {
+      const itemEl = document.createElement("div");
+      itemEl.className = "feedback-item positive";
+      itemEl.innerHTML = `
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span>Seed reaches <strong>Tier ${seedItem.tier_reached}</strong> (@ ${fmtRs(seedItem.tier_unit_price, 0)}/kg).</span>
+      `;
+      container.appendChild(itemEl);
+
+      // Next tier hint
+      if (seedItem.next_tier) {
+        const nt = seedItem.next_tier;
+        const hintEl = document.createElement("div");
+
+        if (nt.total_would_be_lower) {
+          hintEl.className = "feedback-item notice";
+          hintEl.innerHTML = `
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <span><strong>Price Step Quirk:</strong> Adding ${nt.extra_qty_needed} kg Seed reaches the ${nt.min_qty} kg threshold and saves ${fmtRs(Math.abs(nt.extra_cost_rs))} total!</span>
+          `;
+        } else {
+          hintEl.className = "feedback-item positive";
+          hintEl.innerHTML = `
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            <span>Reach next Seed tier at ${nt.min_qty} kg to save an extra ${fmtRs(seedItem.tier_unit_price - nt.unit_price, 0)}/kg.</span>
+          `;
+        }
+        container.appendChild(hintEl);
+      }
+    }
+
+    // Workforce feedback
+    const labourItem = pricing.labour;
+    if (labourItem && labourItem.workers_needed) {
+      const labEl = document.createElement("div");
+      labEl.className = "feedback-item positive";
+      labEl.innerHTML = `
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span>Workforce balanced: ${labourItem.workers_needed} workers for ${state.working_days || 14} scheduled days.</span>
+      `;
+      container.appendChild(labEl);
+    }
+  }
+
+  // Smart Discount Tab Logic
+  function setDiscountFocusItem(itemKey) {
+    state.discountFocusItem = itemKey;
+    document.querySelectorAll("#tab-smart-discount .model-pill-btn").forEach(b => b.classList.remove("active"));
+    const activeBtn = document.getElementById(`disc-item-${itemKey}`);
+    if (activeBtn) activeBtn.classList.add("active");
+    renderSmartDiscountView();
+  }
+
+  function renderSmartDiscountView() {
+    if (!state.lastGoodSimulation || !state.serverTiers) return;
+    const itemKey = state.discountFocusItem;
+    const pricing = state.lastGoodSimulation.pricing || {};
+    const itemPricing = pricing.items?.[itemKey];
+    const supCfg = state.serverTiers.suppliers?.[state.supplier]?.items?.[itemKey];
+
+    if (!itemPricing || !supCfg) return;
+
+    // Current selection cards
+    document.getElementById("disc-qty-label").textContent = `Current ${itemKey.toUpperCase()} Quantity`;
+    document.getElementById("disc-qty-val").textContent = `${itemPricing.quantity} kg`;
+    document.getElementById("disc-tier-val").textContent = `Tier ${itemPricing.tier_reached}`;
+
+    const listPrice = supCfg.tiers[0].unit_price;
+    const effPrice = itemPricing.effective_unit_price;
+    const discPct = Math.round(((listPrice - effPrice) / listPrice) * 100);
+    document.getElementById("disc-rate-val").textContent = `${discPct}%`;
+    document.getElementById("disc-savings-val").textContent = fmtRs(itemPricing.discount_saving_rs);
+
+    // Render Tiers Cards
+    const container = document.getElementById("discount-tiers-cards-container");
+    container.innerHTML = "";
+
+    supCfg.tiers.forEach((t, idx) => {
+      const tierNum = idx + 1;
+      const isActive = (itemPricing.tier_reached === tierNum);
+      const isTop = idx === supCfg.tiers.length - 1;
+      const nextMin = isTop ? "+" : ` — ${supCfg.tiers[idx + 1].min_qty - 1}`;
+      const rangeStr = isTop ? `${t.min_qty}+ kg` : `${t.min_qty}${nextMin} kg`;
+      const tDisc = Math.round(((listPrice - t.unit_price) / listPrice) * 100);
+
+      const card = document.createElement("div");
+      card.className = `tier-card ${isActive ? "active-tier" : ""}`;
+      card.innerHTML = `
+        ${isActive ? '<div class="tier-card-badge">Active</div>' : ''}
+        <div>
+          <div class="tier-name">Tier ${tierNum}</div>
+          <div class="tier-range">${rangeStr}</div>
+          <div class="tier-disc-rate">${tDisc}% Discount</div>
+          <div class="tier-price-sub">${fmtRs(t.unit_price, 0)} / kg</div>
+        </div>
+        <div class="tier-progress-track">
+          <div class="tier-progress-fill" style="width: ${isActive ? '100%' : (itemPricing.quantity >= t.min_qty ? '100%' : '0%')};"></div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    // Discount Progress
+    const nt = itemPricing.next_tier;
+    if (nt) {
+      const curT = supCfg.tiers[itemPricing.tier_reached - 1].min_qty;
+      const nextT = nt.min_qty;
+      const span = nextT - curT;
+      const done = itemPricing.quantity - curT;
+      const pct = Math.min(100, Math.max(0, Math.round((done / span) * 100)));
+
+      document.getElementById("disc-progress-pct").textContent = `${pct}%`;
+      document.getElementById("disc-progress-fill-bar").style.width = `${pct}%`;
+      document.getElementById("disc-progress-hint").innerHTML = `
+        Need <strong>${nt.extra_qty_needed} kg</strong> more to reach <strong>Tier ${itemPricing.tier_reached + 1}</strong> (@ ${fmtRs(nt.unit_price, 0)}/kg).
+      `;
+    } else {
+      document.getElementById("disc-progress-pct").textContent = "100%";
+      document.getElementById("disc-progress-fill-bar").style.width = "100%";
+      document.getElementById("disc-progress-hint").innerHTML = "🎉 You have reached the maximum volume discount tier!";
+    }
+
+    // Cost Impact
+    document.getElementById("impact-list-cost").textContent = fmtRs(itemPricing.list_price_cost_rs);
+    document.getElementById("impact-unit-price").textContent = `${fmtRs(itemPricing.effective_unit_price)} / kg`;
+    document.getElementById("impact-saving-cost").textContent = `Save ${fmtRs(itemPricing.discount_saving_rs)}`;
+
+    const stepAlert = document.getElementById("impact-step-alert");
+    if (nt && nt.total_would_be_lower) {
+      stepAlert.style.display = "block";
+    } else {
+      stepAlert.style.display = "none";
+    }
+  }
+
+  // ==================================================== i18n & Multi-language Scaffolding
+  const I18N = {
+    "en": {
+      "app_title": "SO2 Input Requirement Prediction",
+      "cost_only_notice": "Cost only; yield is not predicted.",
+      "what_if_caption": "Recomputed from prices x quantities; the model predicts the starting plan.",
+      "prices_placeholder": "Prices are placeholders",
+      "prediction_range": "Prediction Range",
+      "likely_between": "Likely between {low} and {high}",
+      "based_on_records": "Based on {n} past records for this district and season",
+      "illustration_only": "Illustration only",
+      "model_relies_on_heading": "What the model generally relies on",
+      "model_relies_on_sub": "(across all test cases, not an explanation of this prediction)",
+      "year_not_supported": "Year: not supported",
+      "wage_history_title": "Observed Mean Paddy Wage & 2026 Prediction",
+      "extrapolation_label": "extrapolation: later than the latest survey year (2025) in the training data",
+      "stage_planting": "Planting",
+      "stage_tillering": "Tillering",
+      "stage_flowering": "Flowering",
+      "stage_maturity": "Maturity",
+      "field_illustration_title": "Crop Growth Stages",
+      "seed_qty": "Seed Quantity",
+      "urea_fert": "Urea Fertilizer",
+      "tsp_fert": "TSP Fertilizer",
+      "mop_fert": "MOP Fertilizer",
+      "labour_days": "Total Labour Days",
+      "wage_rate": "Daily Wage Rate",
+      "field_size": "Field Size",
+      "workforce": "Workforce",
+      "live_cost_analysis": "Live Cost Analysis",
+      "simulation_setup": "Simulation Setup",
+      "reset": "Reset",
+      "estimated_total_cost": "Estimated Total Cost",
+      "you_save": "You Save",
+      "live_cost_breakdown": "Live Cost Breakdown",
+      "water_applied": "Water applied",
+      "fertilizer_applied": "Fertilizer applied"
+    },
+    "si": {
+      "_status": "needs native review",
+      "app_title": "needs native review",
+      "cost_only_notice": "needs native review",
+      "what_if_caption": "needs native review",
+      "prices_placeholder": "needs native review",
+      "prediction_range": "needs native review",
+      "likely_between": "needs native review",
+      "based_on_records": "needs native review",
+      "illustration_only": "needs native review",
+      "model_relies_on_heading": "needs native review",
+      "model_relies_on_sub": "needs native review",
+      "year_not_supported": "needs native review",
+      "wage_history_title": "needs native review",
+      "extrapolation_label": "needs native review",
+      "stage_planting": "needs native review",
+      "stage_tillering": "needs native review",
+      "stage_flowering": "needs native review",
+      "stage_maturity": "needs native review",
+      "field_illustration_title": "needs native review",
+      "seed_qty": "needs native review",
+      "urea_fert": "needs native review",
+      "tsp_fert": "needs native review",
+      "mop_fert": "needs native review",
+      "labour_days": "needs native review",
+      "wage_rate": "needs native review",
+      "field_size": "needs native review",
+      "workforce": "needs native review",
+      "live_cost_analysis": "needs native review",
+      "simulation_setup": "needs native review",
+      "reset": "needs native review",
+      "estimated_total_cost": "needs native review",
+      "you_save": "needs native review",
+      "live_cost_breakdown": "needs native review",
+      "water_applied": "needs native review",
+      "fertilizer_applied": "needs native review"
+    },
+    "ta": {
+      "_status": "needs native review",
+      "app_title": "needs native review",
+      "cost_only_notice": "needs native review",
+      "what_if_caption": "needs native review",
+      "prices_placeholder": "needs native review",
+      "prediction_range": "needs native review",
+      "likely_between": "needs native review",
+      "based_on_records": "needs native review",
+      "illustration_only": "needs native review",
+      "model_relies_on_heading": "needs native review",
+      "model_relies_on_sub": "needs native review",
+      "year_not_supported": "needs native review",
+      "wage_history_title": "needs native review",
+      "extrapolation_label": "needs native review",
+      "stage_planting": "needs native review",
+      "stage_tillering": "needs native review",
+      "stage_flowering": "needs native review",
+      "stage_maturity": "needs native review",
+      "field_illustration_title": "needs native review",
+      "seed_qty": "needs native review",
+      "urea_fert": "needs native review",
+      "tsp_fert": "needs native review",
+      "mop_fert": "needs native review",
+      "labour_days": "needs native review",
+      "wage_rate": "needs native review",
+      "field_size": "needs native review",
+      "workforce": "needs native review",
+      "live_cost_analysis": "needs native review",
+      "simulation_setup": "needs native review",
+      "reset": "needs native review",
+      "estimated_total_cost": "needs native review",
+      "you_save": "needs native review",
+      "live_cost_breakdown": "needs native review",
+      "water_applied": "needs native review",
+      "fertilizer_applied": "needs native review"
+    }
+  };
+
+  let currentLang = "en";
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    const dict = I18N[lang] || I18N.en;
+
+    const setTxt = (id, key) => {
+      const el = document.getElementById(id);
+      if (el && dict[key]) el.textContent = dict[key];
+    };
+
+    setTxt("txt-illustration-only", "illustration_only");
+    setTxt("txt-field-title", "field_illustration_title");
+    setTxt("txt-stage-planting", "stage_planting");
+    setTxt("txt-stage-tillering", "stage_tillering");
+    setTxt("txt-stage-flowering", "stage_flowering");
+    setTxt("txt-stage-maturity", "stage_maturity");
+    setTxt("txt-wage-chart-title", "wage_history_title");
+    setTxt("txt-extrapolation-label", "extrapolation_label");
+    setTxt("txt-model-relies-title", "model_relies_on_heading");
+    setTxt("txt-model-relies-subtitle", "model_relies_on_sub");
+
+    if (state.lastGoodSimulation) {
+      renderSimulationResults(state.lastGoodSimulation);
+    }
+  }
+
+  // ==================================================== Four-Stage Field Rendering
+  function renderGrowthStages(applied, irrigation) {
+    const isIrrigated = String(irrigation || state.irrigation).toLowerCase() === "irrigated";
+    const tspVal = applied?.tsp_kg?.value ?? (state.overrides.tsp ?? state.mlDefaults.tsp ?? 0);
+    const ureaVal = applied?.urea_kg?.value ?? (state.overrides.urea ?? state.mlDefaults.urea ?? 0);
+    const mopVal = applied?.mop_kg?.value ?? (state.overrides.mop ?? state.mlDefaults.mop ?? 0);
+
+    // Stage 1: Planting (Basal application)
+    const b1 = document.getElementById("stage-badges-planting");
+    if (b1) {
+      b1.innerHTML = "";
+      if (tspVal > 0) {
+        b1.innerHTML += `<span class="input-badge fert">🧪 TSP (Basal)</span>`;
+      }
+      if (isIrrigated) {
+        b1.innerHTML += `<span class="input-badge water">💧 Water</span>`;
+      }
+    }
+
+    // Stage 2: Tillering (Top-dressing 1)
+    const b2 = document.getElementById("stage-badges-tillering");
+    if (b2) {
+      b2.innerHTML = "";
+      if (ureaVal > 0) {
+        b2.innerHTML += `<span class="input-badge fert">🧪 Urea (Top Dressing)</span>`;
+      }
+      if (isIrrigated) {
+        b2.innerHTML += `<span class="input-badge water">💧 Water</span>`;
+      }
+    }
+
+    // Stage 3: Flowering (Top-dressing 2)
+    const b3 = document.getElementById("stage-badges-flowering");
+    if (b3) {
+      b3.innerHTML = "";
+      if (mopVal > 0) {
+        b3.innerHTML += `<span class="input-badge fert">🧪 MOP</span>`;
+      }
+      if (ureaVal > 0) {
+        b3.innerHTML += `<span class="input-badge fert">🧪 Urea</span>`;
+      }
+      if (isIrrigated) {
+        b3.innerHTML += `<span class="input-badge water">💧 Water</span>`;
+      }
+    }
+
+    // Stage 4: Maturity (Harvest only, botanical drawing invariant)
+    const b4 = document.getElementById("stage-badges-maturity");
+    if (b4) {
+      b4.innerHTML = `<span class="input-badge harvest">🌾 Harvest</span>`;
+    }
+  }
+
+  // Flag to hide language selector until native review of Sinhala and Tamil translations
+  const ENABLE_LANGUAGE_SELECTOR = false;
+
+  // ==================================================== Wage History Chart Rendering
+  function renderWageChart(distHistory, wagePred, allDistrictMean) {
+    const svg = document.getElementById("svg-wage-chart");
+    if (!svg) return;
+
+    let series = [];
+    let missingYears = [];
+    let districtName = state.district || "Selected District";
+    let allMeanSeries = [];
+
+    if (distHistory && distHistory.series) {
+      series = distHistory.series;
+      missingYears = distHistory.missing_years || [];
+      districtName = distHistory.district || districtName;
+      allMeanSeries = distHistory.all_district_mean || allDistrictMean || [];
+    } else if (Array.isArray(distHistory)) {
+      series = distHistory;
+      allMeanSeries = allDistrictMean || [];
+    }
+
+    if (!series || series.length === 0) {
+      svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" fill="#64748b" font-size="12">No wage history data available for ${districtName}.</text>`;
+      return;
+    }
+
+    // Gap note under chart
+    const gapNoteEl = document.getElementById("wage-chart-gap-note");
+    if (gapNoteEl) {
+      if (missingYears.length > 0) {
+        gapNoteEl.innerHTML = `<span style="color: #b45309; font-weight: 700;">⚠️ Data Gap:</span> No recorded paddy survey rows in <strong>${missingYears.join(', ')}</strong> for ${districtName}; gap is shown unjoined.`;
+      } else {
+        gapNoteEl.innerHTML = `<span style="color: #15803d; font-weight: 700;">✓ Full Coverage:</span> Continuous annual paddy survey records available for ${districtName} (2015–2025).`;
+      }
+    }
+
+    let pred2026 = wagePred;
+    if (!pred2026 && state.lastGoodSimulation?.wage_prediction_2026) {
+      pred2026 = state.lastGoodSimulation.wage_prediction_2026;
+    }
+
+    const W = 620, H = 250;
+    const padL = 65, padR = 40, padT = 30, padB = 40;
+    const chartW = W - padL - padR;
+    const chartH = H - padT - padB;
+
+    const minYear = 2015, maxYear = 2026;
+    let minW = 800, maxW = 4600;
+
+    series.forEach(p => {
+      if (p.observed_mean_wage < minW) minW = Math.floor(p.observed_mean_wage / 500) * 500;
+      if (p.observed_mean_wage > maxW) maxW = Math.ceil(p.observed_mean_wage / 500) * 500;
+    });
+
+    if (allMeanSeries) {
+      allMeanSeries.forEach(p => {
+        if (p.observed_mean_wage < minW) minW = Math.floor(p.observed_mean_wage / 500) * 500;
+        if (p.observed_mean_wage > maxW) maxW = Math.ceil(p.observed_mean_wage / 500) * 500;
+      });
+    }
+
+    if (pred2026 && pred2026.point != null) {
+      if (pred2026.point < minW) minW = Math.floor(pred2026.point / 500) * 500;
+      if (pred2026.point > maxW) maxW = Math.ceil(pred2026.point / 500) * 500;
+      if (pred2026.low != null && pred2026.low < minW) minW = Math.floor(pred2026.low / 500) * 500;
+      if (pred2026.high != null && pred2026.high > maxW) maxW = Math.ceil(pred2026.high / 500) * 500;
+    }
+
+    const getX = yr => padL + ((yr - minYear) / (maxYear - minYear)) * chartW;
+    const getY = val => padT + chartH - ((val - minW) / (maxW - minW)) * chartH;
+
+    let svgHtml = "";
+
+    // Gridlines & Y-axis labels
+    const step = 1000;
+    const startTick = Math.ceil(minW / step) * step;
+    for (let w = startTick; w <= maxW; w += step) {
+      const y = getY(w);
+      svgHtml += `
+        <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="${padL - 10}" y="${y + 4}" fill="#64748b" font-size="11" font-weight="600" text-anchor="end">Rs. ${w.toLocaleString()}</text>
+      `;
+    }
+
+    // X-axis line & Year ticks
+    svgHtml += `<line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="#cbd5e1" stroke-width="1.5"/>`;
+    for (let yr = minYear; yr <= maxYear; yr++) {
+      const x = getX(yr);
+      const isExtrap = yr === 2026;
+      const isMissing = missingYears.includes(yr);
+      svgHtml += `
+        <line x1="${x}" y1="${padT + chartH}" x2="${x}" y2="${padT + chartH + 5}" stroke="#94a3b8" stroke-width="1"/>
+        <text x="${x}" y="${padT + chartH + 18}" fill="${isExtrap ? '#d97706' : (isMissing ? '#94a3b8' : '#64748b')}" font-size="${isExtrap ? 11 : 10}" font-weight="${isExtrap ? 800 : (isMissing ? 400 : 600)}" text-anchor="middle">${yr}</text>
+      `;
+    }
+
+    // Reference Line: All-District Mean
+    if (allMeanSeries && allMeanSeries.length > 1) {
+      const allPathD = allMeanSeries.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${getX(p.year)} ${getY(p.observed_mean_wage)}`).join(" ");
+      svgHtml += `
+        <path d="${allPathD}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <text x="${getX(2025) - 4}" y="${getY(allMeanSeries[allMeanSeries.length - 1].observed_mean_wage) - 8}" fill="#64748b" font-size="9" font-weight="700" text-anchor="end">all-district mean</text>
+      `;
+    }
+
+    // Selected District Solid Segments (handling gaps)
+    const sortedSeries = [...series].sort((a, b) => a.year - b.year);
+    const segments = [];
+    let curSeg = [];
+    sortedSeries.forEach((p, idx) => {
+      if (idx === 0) {
+        curSeg.push(p);
+      } else {
+        if (p.year === sortedSeries[idx - 1].year + 1) {
+          curSeg.push(p);
+        } else {
+          segments.push(curSeg);
+          curSeg = [p];
+        }
+      }
+    });
+    if (curSeg.length > 0) segments.push(curSeg);
+
+    segments.forEach(seg => {
+      if (seg.length > 1) {
+        const segD = seg.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${getX(p.year)} ${getY(p.observed_mean_wage)}`).join(" ");
+        svgHtml += `<path d="${segD}" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>`;
+      }
+    });
+
+    // District Observed Points (filled dots)
+    sortedSeries.forEach(p => {
+      const x = getX(p.year);
+      const y = getY(p.observed_mean_wage);
+      svgHtml += `
+        <circle cx="${x}" cy="${y}" r="4" fill="#0f766e" stroke="#ffffff" stroke-width="2">
+          <title>${districtName} ${p.year}: Rs. ${Math.round(p.observed_mean_wage).toLocaleString()}/day (Recorded Mean)</title>
+        </circle>
+      `;
+    });
+
+    // 2026 Point (Hollow Marker + Extrapolation Dashed Line + Interval Whisker)
+    if (pred2026 && pred2026.point != null) {
+      const x = getX(2026);
+      const y = getY(pred2026.point);
+
+      // Dashed connector from last recorded year
+      if (sortedSeries.length > 0) {
+        const lastRec = sortedSeries[sortedSeries.length - 1];
+        svgHtml += `
+          <line x1="${getX(lastRec.year)}" y1="${getY(lastRec.observed_mean_wage)}" x2="${x}" y2="${y}"
+                stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round"/>
+        `;
+      }
+
+      // Interval whisker (low to high)
+      if (pred2026.low != null && pred2026.high != null) {
+        const yLo = getY(pred2026.low);
+        const yHi = getY(pred2026.high);
+        svgHtml += `
+          <line x1="${x}" y1="${yLo}" x2="${x}" y2="${yHi}" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+          <line x1="${x - 6}" y1="${yLo}" x2="${x + 6}" y2="${yLo}" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+          <line x1="${x - 6}" y1="${yHi}" x2="${x + 6}" y2="${yHi}" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+          <text x="${x + 10}" y="${yHi + 4}" fill="#b45309" font-size="9" font-weight="700">High: Rs. ${Math.round(pred2026.high).toLocaleString()}</text>
+          <text x="${x + 10}" y="${yLo + 4}" fill="#b45309" font-size="9" font-weight="700">Low: Rs. ${Math.round(pred2026.low).toLocaleString()}</text>
+        `;
+      }
+
+      // Hollow marker
+      svgHtml += `
+        <circle cx="${x}" cy="${y}" r="6" fill="#ffffff" stroke="#d97706" stroke-width="3">
+          <title>${districtName} 2026 Extrapolation: Rs. ${Math.round(pred2026.point).toLocaleString()}/day</title>
+        </circle>
+        <text x="${x}" y="${y - 12}" fill="#b45309" font-size="11" font-weight="800" text-anchor="middle">
+          Rs. ${Math.round(pred2026.point).toLocaleString()}
+        </text>
+      `;
+    }
+
+    svg.innerHTML = svgHtml;
+  }
+
+  // ==================================================== Explainability Panel Rendering
+  let currentExplainTarget = "Wage_rate";
+
+  function switchExplainTarget(targetKey) {
+    currentExplainTarget = targetKey;
+    document.querySelectorAll('[id^="tab-relies-"]').forEach(btn => btn.classList.remove("active"));
+    const activeBtn = document.getElementById(`tab-relies-${targetKey}`);
+    if (activeBtn) activeBtn.classList.add("active");
+
+    const explainData = state.lastGoodSimulation?.explainability || state.serverExplainability;
+    renderExplainabilityPanel(explainData, targetKey);
+  }
+
+  function renderExplainabilityPanel(explainData, activeTarget = currentExplainTarget) {
+    if (!explainData) return;
+    const tgtData = explainData[activeTarget];
+    const container = document.getElementById("explain-features-container");
+    if (!container) return;
+
+    if (!tgtData) {
+      container.innerHTML = `<div style="font-size: 0.85rem; color: #64748b; padding: 0.5rem;">No explainability data available for this target.</div>`;
+      return;
+    }
+
+    let html = "";
+    const features = tgtData.features || [];
+    let maxImp = 1;
+    features.forEach(f => {
+      if (f.importance > maxImp) maxImp = f.importance;
+    });
+
+    features.forEach(f => {
+      const pct = Math.min(100, Math.max(8, (f.importance / maxImp) * 100));
+      html += `
+        <div class="explain-item-row">
+          <div class="explain-item-header">
+            <span>${f.feature}</span>
+            <span>${f.importance.toFixed(2)} ${f.unit}</span>
+          </div>
+          <div class="explain-item-ci">
+            95% CI: ${f.ci_lo.toFixed(2)} to ${f.ci_hi.toFixed(2)} ${f.unit}
+          </div>
+          <div class="explain-bar-track">
+            <div class="explain-bar-fill" style="width: ${pct}%;"></div>
+          </div>
+        </div>
+      `;
+    });
+
+    // Special rule for TSP: show "Year: not supported"
+    if (tgtData.year_not_supported) {
+      html += `
+        <div class="explain-item-row" style="background: #fffbeb; border-color: #fde68a;">
+          <div class="explain-item-header" style="color: #92400e;">
+            <span>Year: not supported</span>
+            <span style="font-size: 0.75rem; font-weight: 600;">Restricted 95% CI is negative</span>
+          </div>
+          <div class="explain-item-ci" style="color: #b45309;">
+            Confidence interval does not exclude zero with positive sign across specifications.
+          </div>
+        </div>
+      `;
+    }
+
+    if (!features.length && !tgtData.year_not_supported) {
+      html = `<div style="font-size: 0.85rem; color: #64748b; padding: 0.5rem;">No features with 95% interval excluding zero.</div>`;
+    }
+
+    container.innerHTML = html;
+  }
+
+  // App Initialization
+  async function initApp() {
+    updateBannerInfo();
+
+    // Language selector visibility controlled by native review flag
+    const langPill = document.getElementById("lang-select-pill");
+    if (langPill) {
+      langPill.style.display = ENABLE_LANGUAGE_SELECTOR ? "inline-flex" : "none";
+    }
+
+    // Hook language selector
+    const langSel = document.getElementById("lang-select");
+    if (langSel) {
+      langSel.addEventListener("change", (e) => {
+        setLanguage(e.target.value);
+      });
+    }
+
+    // 1. Fetch metadata to populate dropdowns
+    try {
+      const mRes = await fetch("/metadata");
+      if (mRes.ok) {
+        state.serverMetadata = await mRes.json();
+        populateDropdowns();
+      }
+    } catch (e) {
+      console.warn("Metadata load failed:", e);
+    }
+
+    // 2. Fetch tiers
+    try {
+      const tRes = await fetch("/tiers");
+      if (tRes.ok) {
+        state.serverTiers = await tRes.json();
+      }
+    } catch (e) {
+      console.warn("Tiers load failed:", e);
+    }
+
+    // 3. Initial Simulation Run
+    triggerSimulation();
+  }
+
+  function populateDropdowns() {
+    if (!state.serverMetadata) return;
+    const pooled = state.serverMetadata.pooled || state.serverMetadata.paddy;
+    if (!pooled) return;
+
+    // Crop dropdown
+    const cropSel = document.getElementById("inp-crop");
+    if (cropSel && pooled.categories?.Crop) {
+      cropSel.innerHTML = "";
+      const optPaddy = document.createElement("option");
+      optPaddy.value = "Paddy";
+      optPaddy.textContent = "Paddy (Rice)";
+      cropSel.appendChild(optPaddy);
+
+      pooled.categories.Crop.forEach(c => {
+        if (c.toLowerCase() !== "paddy") {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          cropSel.appendChild(opt);
+        }
+      });
+      cropSel.value = state.crop;
+    }
+
+    // District dropdown
+    const distSel = document.getElementById("inp-district");
+    if (distSel && pooled.categories?.District) {
+      distSel.innerHTML = "";
+      pooled.categories.District.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        if (d === state.district) opt.selected = true;
+        distSel.appendChild(opt);
+      });
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", initApp);
+</script>
+
+</body>
+</html>

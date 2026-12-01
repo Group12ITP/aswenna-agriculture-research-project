@@ -1,0 +1,155 @@
+{
+  "crop": "cassava",
+  "classes": [
+    "Cassava Bacterial Blight (CBB)",
+    "Cassava Brown Streak Disease (CBSD)",
+    "Cassava Green Mottle (CGM)",
+    "Cassava Mosaic Disease (CMD)",
+    "Healthy"
+  ],
+  "img": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "resize": 256,
+  "not_sure_threshold": 0.8,
+  "selected_epoch": 8,
+  "seed": 42,
+  "cfg": {
+    "img": 224,
+    "resize": 256,
+    "batch": 64,
+    "head_epochs": 1,
+    "full_epochs": 7,
+    "lr_head": 0.001,
+    "lr_full": 0.0003,
+    "wd": 0.0001,
+    "scale": [
+      0.35,
+      1.0
+    ],
+    "ratio": [
+      0.75,
+      1.3333333333333333
+    ],
+    "crop_frac": 0.6,
+    "threshold": 0.8,
+    "workers": 2,
+    "smoke": false
+  },
+  "test": {
+    "n": 3210,
+    "accuracy": 0.8445482866043613,
+    "macro_f1": 0.7288484671834776,
+    "per_class": {
+      "Cassava Bacterial Blight (CBB)": {
+        "precision": 0.5290697674418605,
+        "recall": 0.5723270440251572,
+        "f1": 0.5498489425981873,
+        "support": 159
+      },
+      "Cassava Brown Streak Disease (CBSD)": {
+        "precision": 0.7611940298507462,
+        "recall": 0.7369942196531792,
+        "f1": 0.748898678414097,
+        "support": 346
+      },
+      "Cassava Green Mottle (CGM)": {
+        "precision": 0.7714285714285715,
+        "recall": 0.6864406779661016,
+        "f1": 0.726457399103139,
+        "support": 354
+      },
+      "Cassava Mosaic Disease (CMD)": {
+        "precision": 0.9288597376387487,
+        "recall": 0.9553710430721328,
+        "f1": 0.9419288820670249,
+        "support": 1927
+      },
+      "Healthy": {
+        "precision": 0.6921182266009852,
+        "recall": 0.6627358490566038,
+        "f1": 0.6771084337349398,
+        "support": 424
+      }
+    },
+    "false_healthy": {
+      "k": 125,
+      "n": 2786,
+      "rate": 0.04486719310839914,
+      "ci95": [
+        0.03778659273430433,
+        0.05320122535543953
+      ]
+    },
+    "not_sure": {
+      "threshold": 0.8,
+      "coverage": 0.8024922118380062,
+      "precision_on_accepted": 0.922360248447205
+    }
+  },
+  "test_center60": {
+    "n": 3210,
+    "accuracy": 0.829595015576324,
+    "macro_f1": 0.7154362308688537,
+    "per_class": {
+      "Cassava Bacterial Blight (CBB)": {
+        "precision": 0.5660377358490566,
+        "recall": 0.5660377358490566,
+        "f1": 0.5660377358490566,
+        "support": 159
+      },
+      "Cassava Brown Streak Disease (CBSD)": {
+        "precision": 0.7507987220447284,
+        "recall": 0.6791907514450867,
+        "f1": 0.7132018209408194,
+        "support": 346
+      },
+      "Cassava Green Mottle (CGM)": {
+        "precision": 0.6717948717948717,
+        "recall": 0.7401129943502824,
+        "f1": 0.7043010752688172,
+        "support": 354
+      },
+      "Cassava Mosaic Disease (CMD)": {
+        "precision": 0.927394438722966,
+        "recall": 0.9346133886870783,
+        "f1": 0.9309899198759369,
+        "support": 1927
+      },
+      "Healthy": {
+        "precision": 0.6773399014778325,
+        "recall": 0.6485849056603774,
+        "f1": 0.6626506024096386,
+        "support": 424
+      }
+    },
+    "false_healthy": {
+      "k": 131,
+      "n": 2786,
+      "rate": 0.047020818377602296,
+      "ci95": [
+        0.039764717747093226,
+        0.055524419815412104
+      ]
+    },
+    "not_sure": {
+      "threshold": 0.8,
+      "coverage": 0.773208722741433,
+      "precision_on_accepted": 0.9210314262691378
+    }
+  },
+  "gate_passed": true,
+  "split_sizes": {
+    "train": 14977,
+    "val": 3210,
+    "test": 3210
+  }
+}

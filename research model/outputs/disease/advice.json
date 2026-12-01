@@ -1,0 +1,263 @@
+{
+  "fetch_date": "2026-10-25",
+  "fetched_urls": [
+    {
+      "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/bacterial-blight",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/bacterial-leaf-streak",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "http://www.knowledgebank.irri.org/step-by-step-production/growth/pests-and-diseases/diseases",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/blast-leaf-collar",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/brown-spot",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/stem-borer",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "https://rice-diseases.irri.org/contents",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/rice-hispa",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "http://www.knowledgebank.irri.org/step-by-step-production/growth/soil-fertility",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/tungro",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "https://doa.gov.lk/rrdi_commonricediseases/",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "https://doa.gov.lk/rrdi_ricediseases_riceblast/",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "https://doa.gov.lk/rrdi_ricediseases_brownspot/",
+      "date": "2026-10-25",
+      "status": 200
+    },
+    {
+      "url": "https://doa.gov.lk/rrdi_ricediseases_bacterialleafblight/",
+      "date": "2026-10-25",
+      "status": 200
+    }
+  ],
+  "bacterial_leaf_blight": {
+    "label": "bacterial_leaf_blight",
+    "display_name": "Bacterial Leaf Blight",
+    "kind": "disease",
+    "summary": "A serious bacterial infection caused by Xanthomonas oryzae pv. oryzae that produces seedling wilting and yellowing water-soaked stripes with wavy margins on mature leaves.",
+    "what_to_do": [
+      "Plant resistant rice varieties suited to your locality.",
+      "Apply nitrogen in balanced split doses or based on a leaf color chart, avoiding excess nitrogen.",
+      "Ensure good field and nursery drainage, stopping irrigation and allowing fields to dry upon disease detection.",
+      "Clear weed hosts and plow under remaining rice stubble, straw, and volunteer seedlings.",
+      "Apply potassium fertilizer upon disease detection to manage further spread."
+    ],
+    "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+    "sources": [
+      {
+        "title": "IRRI Rice Doctor - Bacterial Blight",
+        "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/bacterial-blight"
+      },
+      {
+        "title": "Department of Agriculture Sri Lanka - Bacterial Leaf Blight",
+        "url": "https://doa.gov.lk/rrdi_ricediseases_bacterialleafblight/"
+      }
+    ],
+    "status": "draft, not expert reviewed"
+  },
+  "bacterial_leaf_streak": {
+    "label": "bacterial_leaf_streak",
+    "display_name": "Bacterial Leaf Streak",
+    "kind": "disease",
+    "summary": "A bacterial infection caused by Xanthomonas oryzae pv. oryzicola characterized by narrow brownish lesions between leaf veins that exude amber droplets.",
+    "what_to_do": [
+      "Plant resistant cultivars recommended by local agricultural services.",
+      "Ask your agricultural extension officer for the correct hot-water seed treatment procedure.",
+      "Avoid excessive nitrogen fertilizer and ensure balanced crop nutrition.",
+      "Keep fields clean by removing weed hosts and plowing under rice stubble, straw, and volunteer seedlings.",
+      "Ensure good field drainage and allow fallow fields to dry thoroughly."
+    ],
+    "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+    "sources": [
+      {
+        "title": "IRRI Rice Doctor - Bacterial Leaf Streak",
+        "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/bacterial-leaf-streak"
+      }
+    ],
+    "status": "draft, not expert reviewed"
+  },
+  "bacterial_panicle_blight": {
+    "label": "bacterial_panicle_blight",
+    "display_name": "Bacterial Panicle Blight",
+    "kind": "disease",
+    "summary": "No guidance source was found for this class in the pages consulted.",
+    "what_to_do": [],
+    "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+    "sources": [],
+    "status": "no guidance source found"
+  },
+  "blast": {
+    "label": "blast",
+    "display_name": "Blast",
+    "kind": "disease",
+    "summary": "A damaging fungal disease caused by Magnaporthe oryzae producing diamond-shaped leaf lesions, nodal rot, and rotten neck panicle infections.",
+    "what_to_do": [
+      "Cultivate blast-resistant rice varieties adapted to the growing area.",
+      "Adjust planting time to sow early after the onset of the rainy season.",
+      "Split nitrogen fertilizer into small, balanced doses or follow a leaf color chart rather than single heavy applications.",
+      "Maintain an even water layer in the field to prevent plant drought stress.",
+      "Use certified disease-free seed paddy and abstain from adding infected straw to the field."
+    ],
+    "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+    "sources": [
+      {
+        "title": "IRRI Rice Doctor - Blast (Leaf and Collar)",
+        "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/blast-leaf-collar"
+      },
+      {
+        "title": "Department of Agriculture Sri Lanka - Rice Blast",
+        "url": "https://doa.gov.lk/rrdi_ricediseases_riceblast/"
+      }
+    ],
+    "status": "draft, not expert reviewed"
+  },
+  "brown_spot": {
+    "label": "brown_spot",
+    "display_name": "Brown Spot",
+    "kind": "disease",
+    "summary": "A seed-borne fungal disease caused by Bipolaris oryzae causing circular brown spots with gray centers on leaves and blackened glumes, often associated with soil nutrient deficiencies.",
+    "what_to_do": [
+      "Monitor soil fertility and apply balanced fertilizers and organic fertilizer according to local guidance.",
+      "Choose resistant rice cultivars to reduce susceptibility.",
+      "Ask your agricultural extension officer for the correct hot-water seed treatment procedure.",
+      "Use certified seed paddy free from the disease.",
+      "Practice crop rotation and proper land leveling, and abstain from adding disease-infected straw to the field."
+    ],
+    "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+    "sources": [
+      {
+        "title": "IRRI Rice Doctor - Brown Spot",
+        "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/brown-spot"
+      },
+      {
+        "title": "Department of Agriculture Sri Lanka - Brown Spot",
+        "url": "https://doa.gov.lk/rrdi_ricediseases_brownspot/"
+      }
+    ],
+    "status": "draft, not expert reviewed"
+  },
+  "dead_heart": {
+    "label": "dead_heart",
+    "display_name": "Dead Heart (Stem Borer)",
+    "kind": "pest damage",
+    "summary": "Stem borer caterpillars bore into tillers and sever the growing point, causing the central shoot to dry and die during vegetative growth.",
+    "what_to_do": [
+      "Plant resistant varieties recommended for your region.",
+      "Inspect seedbeds regularly and manually pick off visible egg masses before transplanting.",
+      "Cut seedling leaf tips before planting out to reduce carry-over of stem borer eggs.",
+      "Coordinate synchronous planting with neighboring farmers across the farming tract.",
+      "Harvest rice stems close to ground level and plow or submerge remaining stubble to destroy hidden larvae and pupae."
+    ],
+    "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+    "sources": [
+      {
+        "title": "IRRI Rice Doctor - Stem Borer",
+        "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/stem-borer"
+      }
+    ],
+    "status": "draft, not expert reviewed"
+  },
+  "downy_mildew": {
+    "label": "downy_mildew",
+    "display_name": "Downy Mildew",
+    "kind": "disease",
+    "summary": "No guidance source was found for this class in the pages consulted.",
+    "what_to_do": [],
+    "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+    "sources": [],
+    "status": "no guidance source found"
+  },
+  "hispa": {
+    "label": "hispa",
+    "display_name": "Rice Hispa",
+    "kind": "pest damage",
+    "summary": "Spiny beetles and their leaf-mining larvae scrape green leaf tissue, producing parallel white streaks and withered leaves.",
+    "what_to_do": [
+      "Avoid over-fertilizing the field with nitrogen.",
+      "Adopt close plant spacing to provide greater leaf densities that can tolerate higher hispa numbers.",
+      "Cut shoot tips before transplanting to prevent egg laying.",
+      "Clip and bury shoots in the mud to reduce grub populations.",
+      "Conserve natural biological control agents including small parasitic wasps that attack hispa eggs and larvae."
+    ],
+    "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+    "sources": [
+      {
+        "title": "IRRI Rice Doctor - Rice Hispa",
+        "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/rice-hispa"
+      }
+    ],
+    "status": "draft, not expert reviewed"
+  },
+  "normal": {
+    "label": "normal",
+    "display_name": "Normal (Healthy)",
+    "kind": "healthy",
+    "summary": "Looks healthy in this photo. This is not a guarantee, especially for close-ups. Check several leaves and contact your agricultural extension officer if symptoms continue.",
+    "what_to_do": [],
+    "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+    "sources": [],
+    "status": "app note, not agronomic advice"
+  },
+  "tungro": {
+    "label": "tungro",
+    "display_name": "Tungro",
+    "kind": "disease",
+    "summary": "A viral disease spread by green leafhoppers that leads to severe plant stunting and orange-yellow leaf discoloration.",
+    "what_to_do": [
+      "Select rice varieties resistant to the tungro virus and its leafhopper vector.",
+      "Coordinate synchronized planting across neighboring farms to break continuous pest cycles.",
+      "Adjust planting times to when green leafhoppers are not in season or abundant.",
+      "Plow under rice stubble immediately after harvest to eliminate virus reservoirs and leafhopper breeding grounds."
+    ],
+    "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+    "sources": [
+      {
+        "title": "IRRI Rice Doctor - Tungro",
+        "url": "http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/tungro"
+      }
+    ],
+    "status": "draft, not expert reviewed"
+  }
+}

@@ -1,0 +1,23 @@
+District,Irrigation_Type,latest_wage_year,latest_wage_season,elapsed_months,elapsed_bin
+Ampara (East),Irrigated,2025,Yala,18,13-18
+Ampara (West),Irrigated,2024,Maha,24,>18
+Anuradhapura,Irrigated,2025,Yala,18,13-18
+Batticaloa,Rainfed,2024,Maha,24,>18
+Gampaha,Irrigated,2018,Maha,96,>18
+Gampaha,Rainfed,2025,Yala,18,13-18
+Hambantota,Irrigated,2024,Maha,24,>18
+Kalutara,Rainfed,2025,Yala,18,13-18
+Kandy,Irrigated,2022,Maha,48,>18
+Kandy,Rainfed,2025,Yala,18,13-18
+Kurunegala,Irrigated,2025,Yala,18,13-18
+Kurunegala,Rainfed,2025,Yala,18,13-18
+Mahaweli System B,Irrigated,2025,Yala,18,13-18
+Mahaweli System C,Irrigated,2025,Yala,18,13-18
+Mahaweli System C,Unspecified,2018,Maha,96,>18
+Mahaweli System H,Irrigated,2025,Yala,18,13-18
+Mahaweli System H,Unspecified,2018,Maha,96,>18
+Mannar,Irrigated,2023,Maha,36,>18
+Polonnaruwa,Irrigated,2025,Yala,18,13-18
+Polonnaruwa,Unspecified,2021,Maha,60,>18
+Trincomalee,Irrigated,2025,Yala,18,13-18
+Udawalawa,Irrigated,2024,Maha,24,>18

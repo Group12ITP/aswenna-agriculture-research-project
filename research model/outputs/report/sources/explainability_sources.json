@@ -1,0 +1,25 @@
+{
+  "wage_year_effect_pct": "8.94%",
+  "wage_observed_cagr_pct": "10.96%",
+  "tsp_restricted_imp": "-2.08",
+  "wage_restricted_imp": "+401.08",
+  "beta_unstd_year": 0.085619,
+  "wage_cagr_15_25_pct": 10.96,
+  "mean_pct_change_yearly": 11.12,
+  "wage_2015_mean": 1062.33,
+  "wage_2025_mean": 3005.77,
+  "err_relative_signed_by_year": {
+    "2021": 7.65,
+    "2022": 11.21,
+    "2023": 11.35,
+    "2024": -2.44,
+    "2025": -3.02
+  },
+  "err_pct_strings": {
+    "2021": "8%",
+    "2022": "11%",
+    "2023": "11%",
+    "2024": "2%",
+    "2025": "3%"
+  }
+}

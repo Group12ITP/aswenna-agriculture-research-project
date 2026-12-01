@@ -1,0 +1,5 @@
+{
+  "model_dir": "outputs/disease/zoom_out",
+  "not_sure_threshold": 0.8,
+  "note": "Operating threshold chosen for the app; the training meta records 0.3 (val-chosen for precision 0.95). Both are reported."
+}

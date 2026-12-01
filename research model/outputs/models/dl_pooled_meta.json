@@ -1,0 +1,48 @@
+{
+  "scope": "pooled",
+  "model": "MultiTaskMLP",
+  "targets": {
+    "Seed_kg_ac": {
+      "interval_halfwidth_90": 10.89085,
+      "n_cal": 212,
+      "coverage_90_pooled": 0.9057,
+      "coverage_90_nested": 0.8915
+    },
+    "Urea_kg_ac": {
+      "interval_halfwidth_90": 42.23155,
+      "n_cal": 428,
+      "coverage_90_pooled": 0.9042,
+      "coverage_90_nested": 0.8995
+    },
+    "TSP_kg_ac": {
+      "interval_halfwidth_90": 21.8143,
+      "n_cal": 331,
+      "coverage_90_pooled": 0.9033,
+      "coverage_90_nested": 0.8943
+    },
+    "MOP_kg_ac": {
+      "interval_halfwidth_90": 13.80775,
+      "n_cal": 294,
+      "coverage_90_pooled": 0.9048,
+      "coverage_90_nested": 0.9048
+    },
+    "Labour_days_ac": {
+      "interval_halfwidth_90": 16.2893,
+      "n_cal": 592,
+      "coverage_90_pooled": 0.902,
+      "coverage_90_nested": 0.9003
+    },
+    "Hired_share": {
+      "interval_halfwidth_90": 0.16115,
+      "n_cal": 591,
+      "coverage_90_pooled": 0.9019,
+      "coverage_90_nested": 0.9019
+    },
+    "Wage_rate": {
+      "interval_halfwidth_90": 354.82485,
+      "n_cal": 587,
+      "coverage_90_pooled": 0.9029,
+      "coverage_90_nested": 0.8773
+    }
+  }
+}

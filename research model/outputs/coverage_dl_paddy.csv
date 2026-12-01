@@ -1,0 +1,15 @@
+scope,target,cv,model,coverage_90_pooled,coverage_90_nested,mean_width,n_cal
+paddy,Seed_kg_ac,year,MultiTaskMLP,0.9116,0.9048,19.3715,147
+paddy,Urea_kg_ac,year,MultiTaskMLP,0.9059,0.8784,67.6194,255
+paddy,TSP_kg_ac,year,MultiTaskMLP,0.9058,0.8924,29.9585,223
+paddy,MOP_kg_ac,year,MultiTaskMLP,0.9064,0.8979,20.8336,235
+paddy,Labour_days_ac,year,MultiTaskMLP,0.9066,0.8949,8.1853,257
+paddy,Hired_share,year,MultiTaskMLP,0.9066,0.9066,0.3241,257
+paddy,Wage_rate,year,MultiTaskMLP,0.9055,0.8819,820.7786,254
+paddy,Seed_kg_ac,district,MultiTaskMLP,0.9116,0.8776,60.6781,147
+paddy,Urea_kg_ac,district,MultiTaskMLP,0.9059,0.898,90.6528,255
+paddy,TSP_kg_ac,district,MultiTaskMLP,0.9058,0.9058,29.6945,223
+paddy,MOP_kg_ac,district,MultiTaskMLP,0.9064,0.8936,31.2664,235
+paddy,Labour_days_ac,district,MultiTaskMLP,0.9066,0.8716,27.9297,257
+paddy,Hired_share,district,MultiTaskMLP,0.9066,0.9027,0.4767,257
+paddy,Wage_rate,district,MultiTaskMLP,0.9055,0.9055,1250.9544,254

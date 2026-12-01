@@ -1,0 +1,23 @@
+test_notorch_venv/
+__pycache__/
+*.pyc
+.venv/
+outputs_backup/
+
+# Node / MERN
+node_modules/
+dist/
+.vite/
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Disease datasets and model checkpoints
+data/disease/
+.venv-disease/
+checkpoints/
+.checkpoints/
+*.ckpt
+*.pt
+*.pth

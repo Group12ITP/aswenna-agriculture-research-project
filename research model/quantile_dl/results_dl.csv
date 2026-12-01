@@ -1,0 +1,13 @@
+split,target,MAE,RMSE,R2,MAPE,n
+random_test,Seed_kg_ac,4.0488,5.2744,0.9397,20.94,36
+random_test,Urea_kg_ac,19.0623,26.081,0.4875,65.39,71
+random_test,TSP_kg_ac,10.2461,14.5133,0.6799,27.17,51
+random_test,MOP_kg_ac,5.9191,10.19,0.5936,22.24,45
+random_test,Labour_days_ac,9.0869,13.2301,0.9143,22.93,91
+random_test,Wage_rate,317.0413,1139.7954,0.1682,12.02,89
+district_held_out,Seed_kg_ac,9.568,14.8309,0.4817,129.39,30
+district_held_out,Urea_kg_ac,19.2609,25.5846,-0.1451,42.35,65
+district_held_out,TSP_kg_ac,16.494,25.4368,0.4264,41.26,58
+district_held_out,MOP_kg_ac,4.9987,7.4815,0.528,29.52,44
+district_held_out,Labour_days_ac,22.5881,32.2184,0.5004,51.2,94
+district_held_out,Wage_rate,640.2081,1103.6875,-2.2492,34.86,93

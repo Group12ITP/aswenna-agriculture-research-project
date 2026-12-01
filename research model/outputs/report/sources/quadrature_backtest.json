@@ -1,0 +1,18 @@
+{
+  "n_quadrature": 80,
+  "cov_quadrature_all": 96.25,
+  "cov_quadrature_2125": 91.18,
+  "med_width_quadrature_pct": 60.42,
+  "cov_by_year": {
+    "2018": 100.0,
+    "2019": 100.0,
+    "2020": 100.0,
+    "2021": 60.0,
+    "2022": 100.0,
+    "2023": 100.0,
+    "2024": 94.1,
+    "2025": 100.0
+  },
+  "generated_by": "scripts/evaluate_range_v1.py::compute_quadrature_metrics()",
+  "generated_at": "2026-10-20T16:24:30.477813+00:00"
+}

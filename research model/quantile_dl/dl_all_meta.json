@@ -1,0 +1,42 @@
+{
+  "scope": "all",
+  "model": "MultiTaskQuantileTabularNet",
+  "targets": {
+    "Seed_kg_ac": {
+      "interval_halfwidth_90": 12.5806,
+      "coverage_90_native": 0.9722,
+      "mean_width": 25.1611,
+      "n_cal": 36
+    },
+    "Urea_kg_ac": {
+      "interval_halfwidth_90": 51.1004,
+      "coverage_90_native": 0.9014,
+      "mean_width": 102.2008,
+      "n_cal": 71
+    },
+    "TSP_kg_ac": {
+      "interval_halfwidth_90": 22.2371,
+      "coverage_90_native": 0.9608,
+      "mean_width": 44.4742,
+      "n_cal": 51
+    },
+    "MOP_kg_ac": {
+      "interval_halfwidth_90": 13.6933,
+      "coverage_90_native": 0.9333,
+      "mean_width": 27.3866,
+      "n_cal": 45
+    },
+    "Labour_days_ac": {
+      "interval_halfwidth_90": 25.649,
+      "coverage_90_native": 0.9341,
+      "mean_width": 51.2981,
+      "n_cal": 91
+    },
+    "Wage_rate": {
+      "interval_halfwidth_90": 1344.7788,
+      "coverage_90_native": 0.9888,
+      "mean_width": 2689.5576,
+      "n_cal": 89
+    }
+  }
+}

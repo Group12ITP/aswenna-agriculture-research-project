@@ -1,0 +1,155 @@
+District,Season,Irrigation_Type,Year,item,point,low,high,unit,model_used,git_commit,date
+Ampara (East),Maha,Irrigated,2026,Seed_kg_ac,68.8,61.0,76.7,kg/ac,averaged,57b35fd781,2026-10-21
+Ampara (East),Maha,Irrigated,2026,Urea_kg_ac,83.6,46.0,121.2,kg/ac,averaged,57b35fd781,2026-10-21
+Ampara (East),Maha,Irrigated,2026,TSP_kg_ac,26.2,8.6,43.7,kg/ac,averaged,57b35fd781,2026-10-21
+Ampara (East),Maha,Irrigated,2026,MOP_kg_ac,19.4,7.7,31.1,kg/ac,averaged,57b35fd781,2026-10-21
+Ampara (East),Maha,Irrigated,2026,Labour_days_ac,12.0,8.2,15.7,days/ac,averaged,57b35fd781,2026-10-21
+Ampara (East),Maha,Irrigated,2026,Wage_rate,3876.0,3268.0,4597.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Ampara (East),Maha,Irrigated,2026,Total_expenditure,85053.0,60983.0,109123.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Ampara (West),Maha,Irrigated,2026,Seed_kg_ac,53.9,46.1,61.8,kg/ac,averaged,57b35fd781,2026-10-21
+Ampara (West),Maha,Irrigated,2026,Urea_kg_ac,84.8,47.2,122.3,kg/ac,averaged,57b35fd781,2026-10-21
+Ampara (West),Maha,Irrigated,2026,TSP_kg_ac,27.2,9.6,44.7,kg/ac,averaged,57b35fd781,2026-10-21
+Ampara (West),Maha,Irrigated,2026,MOP_kg_ac,18.3,6.6,30.0,kg/ac,averaged,57b35fd781,2026-10-21
+Ampara (West),Maha,Irrigated,2026,Labour_days_ac,16.3,12.5,20.0,days/ac,averaged,57b35fd781,2026-10-21
+Ampara (West),Maha,Irrigated,2026,Wage_rate,3590.0,3027.0,4258.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Ampara (West),Maha,Irrigated,2026,Total_expenditure,94279.0,69305.0,119253.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Anuradhapura,Maha,Irrigated,2026,Seed_kg_ac,50.0,42.2,57.8,kg/ac,averaged,57b35fd781,2026-10-21
+Anuradhapura,Maha,Irrigated,2026,Urea_kg_ac,79.9,42.3,117.5,kg/ac,averaged,57b35fd781,2026-10-21
+Anuradhapura,Maha,Irrigated,2026,TSP_kg_ac,26.9,9.4,44.5,kg/ac,averaged,57b35fd781,2026-10-21
+Anuradhapura,Maha,Irrigated,2026,MOP_kg_ac,17.5,5.8,29.2,kg/ac,averaged,57b35fd781,2026-10-21
+Anuradhapura,Maha,Irrigated,2026,Labour_days_ac,16.6,12.9,20.4,days/ac,averaged,57b35fd781,2026-10-21
+Anuradhapura,Maha,Irrigated,2026,Wage_rate,3639.0,3068.0,4316.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Anuradhapura,Maha,Irrigated,2026,Total_expenditure,94274.0,68750.0,119798.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Batticaloa,Maha,Rainfed,2026,Seed_kg_ac,71.7,63.9,79.5,kg/ac,averaged,57b35fd781,2026-10-21
+Batticaloa,Maha,Rainfed,2026,Urea_kg_ac,69.3,31.7,106.9,kg/ac,averaged,57b35fd781,2026-10-21
+Batticaloa,Maha,Rainfed,2026,TSP_kg_ac,26.3,8.7,43.8,kg/ac,averaged,57b35fd781,2026-10-21
+Batticaloa,Maha,Rainfed,2026,MOP_kg_ac,19.4,7.7,31.1,kg/ac,averaged,57b35fd781,2026-10-21
+Batticaloa,Maha,Rainfed,2026,Labour_days_ac,8.0,4.3,11.7,days/ac,averaged,57b35fd781,2026-10-21
+Batticaloa,Maha,Rainfed,2026,Wage_rate,3819.0,3220.0,4530.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Batticaloa,Maha,Rainfed,2026,Total_expenditure,67121.0,45946.0,88296.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Gampaha,Maha,Irrigated,2026,Seed_kg_ac,40.0,32.2,47.9,kg/ac,averaged,57b35fd781,2026-10-21
+Gampaha,Maha,Irrigated,2026,Urea_kg_ac,67.4,29.8,105.0,kg/ac,averaged,57b35fd781,2026-10-21
+Gampaha,Maha,Irrigated,2026,TSP_kg_ac,23.9,6.4,41.5,kg/ac,averaged,57b35fd781,2026-10-21
+Gampaha,Maha,Irrigated,2026,MOP_kg_ac,32.2,20.5,43.9,kg/ac,averaged,57b35fd781,2026-10-21
+Gampaha,Maha,Irrigated,2026,Labour_days_ac,15.2,11.5,19.0,days/ac,averaged,57b35fd781,2026-10-21
+Gampaha,Maha,Irrigated,2026,Wage_rate,2951.0,2488.0,3500.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Gampaha,Maha,Irrigated,2026,Total_expenditure,77311.0,56712.0,97910.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Gampaha,Maha,Rainfed,2026,Seed_kg_ac,36.2,28.4,44.0,kg/ac,averaged,57b35fd781,2026-10-21
+Gampaha,Maha,Rainfed,2026,Urea_kg_ac,39.4,1.8,76.9,kg/ac,averaged,57b35fd781,2026-10-21
+Gampaha,Maha,Rainfed,2026,TSP_kg_ac,26.5,8.9,44.0,kg/ac,averaged,57b35fd781,2026-10-21
+Gampaha,Maha,Rainfed,2026,MOP_kg_ac,28.8,17.1,40.5,kg/ac,averaged,57b35fd781,2026-10-21
+Gampaha,Maha,Rainfed,2026,Labour_days_ac,16.4,12.6,20.1,days/ac,averaged,57b35fd781,2026-10-21
+Gampaha,Maha,Rainfed,2026,Wage_rate,3737.0,3151.0,4432.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Gampaha,Maha,Rainfed,2026,Total_expenditure,87753.0,61707.0,113799.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Hambantota,Maha,Irrigated,2026,Seed_kg_ac,71.0,63.2,78.8,kg/ac,averaged,57b35fd781,2026-10-21
+Hambantota,Maha,Irrigated,2026,Urea_kg_ac,93.7,56.1,131.3,kg/ac,averaged,57b35fd781,2026-10-21
+Hambantota,Maha,Irrigated,2026,TSP_kg_ac,23.3,5.8,40.9,kg/ac,averaged,57b35fd781,2026-10-21
+Hambantota,Maha,Irrigated,2026,MOP_kg_ac,23.4,11.7,35.1,kg/ac,averaged,57b35fd781,2026-10-21
+Hambantota,Maha,Irrigated,2026,Labour_days_ac,16.6,12.8,20.3,days/ac,averaged,57b35fd781,2026-10-21
+Hambantota,Maha,Irrigated,2026,Wage_rate,3959.0,3338.0,4695.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Hambantota,Maha,Irrigated,2026,Total_expenditure,106732.0,79245.0,134219.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Kalutara,Maha,Rainfed,2026,Seed_kg_ac,35.5,27.7,43.3,kg/ac,averaged,57b35fd781,2026-10-21
+Kalutara,Maha,Rainfed,2026,Urea_kg_ac,38.4,0.9,76.0,kg/ac,averaged,57b35fd781,2026-10-21
+Kalutara,Maha,Rainfed,2026,TSP_kg_ac,21.9,4.4,39.5,kg/ac,averaged,57b35fd781,2026-10-21
+Kalutara,Maha,Rainfed,2026,MOP_kg_ac,28.8,17.1,40.5,kg/ac,averaged,57b35fd781,2026-10-21
+Kalutara,Maha,Rainfed,2026,Labour_days_ac,17.1,13.4,20.9,days/ac,averaged,57b35fd781,2026-10-21
+Kalutara,Maha,Rainfed,2026,Wage_rate,3684.0,3106.0,4370.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Kalutara,Maha,Rainfed,2026,Total_expenditure,88141.0,61938.0,114344.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Kandy,Maha,Irrigated,2026,Seed_kg_ac,37.2,29.3,45.0,kg/ac,averaged,57b35fd781,2026-10-21
+Kandy,Maha,Irrigated,2026,Urea_kg_ac,55.6,18.0,93.1,kg/ac,averaged,57b35fd781,2026-10-21
+Kandy,Maha,Irrigated,2026,TSP_kg_ac,18.4,0.8,35.9,kg/ac,averaged,57b35fd781,2026-10-21
+Kandy,Maha,Irrigated,2026,MOP_kg_ac,31.1,19.4,42.7,kg/ac,averaged,57b35fd781,2026-10-21
+Kandy,Maha,Irrigated,2026,Labour_days_ac,37.2,33.4,40.9,days/ac,averaged,57b35fd781,2026-10-21
+Kandy,Maha,Irrigated,2026,Wage_rate,3063.0,2583.0,3633.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Kandy,Maha,Irrigated,2026,Total_expenditure,142269.0,110026.0,174512.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Kandy,Maha,Rainfed,2026,Seed_kg_ac,35.1,27.3,42.9,kg/ac,averaged,57b35fd781,2026-10-21
+Kandy,Maha,Rainfed,2026,Urea_kg_ac,39.8,2.3,77.4,kg/ac,averaged,57b35fd781,2026-10-21
+Kandy,Maha,Rainfed,2026,TSP_kg_ac,24.4,6.9,42.0,kg/ac,averaged,57b35fd781,2026-10-21
+Kandy,Maha,Rainfed,2026,MOP_kg_ac,23.6,11.9,35.3,kg/ac,averaged,57b35fd781,2026-10-21
+Kandy,Maha,Rainfed,2026,Labour_days_ac,35.1,31.3,38.8,days/ac,averaged,57b35fd781,2026-10-21
+Kandy,Maha,Rainfed,2026,Wage_rate,3420.0,2884.0,4057.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Kandy,Maha,Rainfed,2026,Total_expenditure,144803.0,110222.0,179384.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Kurunegala,Maha,Irrigated,2026,Seed_kg_ac,41.5,33.7,49.3,kg/ac,averaged,57b35fd781,2026-10-21
+Kurunegala,Maha,Irrigated,2026,Urea_kg_ac,73.1,35.6,110.7,kg/ac,averaged,57b35fd781,2026-10-21
+Kurunegala,Maha,Irrigated,2026,TSP_kg_ac,21.9,4.3,39.4,kg/ac,averaged,57b35fd781,2026-10-21
+Kurunegala,Maha,Irrigated,2026,MOP_kg_ac,18.8,7.1,30.5,kg/ac,averaged,57b35fd781,2026-10-21
+Kurunegala,Maha,Irrigated,2026,Labour_days_ac,20.6,16.9,24.3,days/ac,averaged,57b35fd781,2026-10-21
+Kurunegala,Maha,Irrigated,2026,Wage_rate,3200.0,2698.0,3795.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Kurunegala,Maha,Irrigated,2026,Total_expenditure,96471.0,71803.0,121139.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Kurunegala,Maha,Rainfed,2026,Seed_kg_ac,37.9,30.0,45.7,kg/ac,averaged,57b35fd781,2026-10-21
+Kurunegala,Maha,Rainfed,2026,Urea_kg_ac,47.4,9.8,85.0,kg/ac,averaged,57b35fd781,2026-10-21
+Kurunegala,Maha,Rainfed,2026,TSP_kg_ac,23.2,5.6,40.7,kg/ac,averaged,57b35fd781,2026-10-21
+Kurunegala,Maha,Rainfed,2026,MOP_kg_ac,16.6,4.9,28.3,kg/ac,averaged,57b35fd781,2026-10-21
+Kurunegala,Maha,Rainfed,2026,Labour_days_ac,16.6,12.9,20.4,days/ac,averaged,57b35fd781,2026-10-21
+Kurunegala,Maha,Rainfed,2026,Wage_rate,3171.0,2674.0,3761.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Kurunegala,Maha,Rainfed,2026,Total_expenditure,77627.0,54939.0,100315.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Mahaweli System B,Maha,Irrigated,2026,Seed_kg_ac,41.9,34.1,49.7,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System B,Maha,Irrigated,2026,Urea_kg_ac,85.8,48.2,123.4,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System B,Maha,Irrigated,2026,TSP_kg_ac,27.8,10.2,45.3,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System B,Maha,Irrigated,2026,MOP_kg_ac,20.0,8.3,31.7,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System B,Maha,Irrigated,2026,Labour_days_ac,16.8,13.1,20.5,days/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System B,Maha,Irrigated,2026,Wage_rate,3519.0,2967.0,4174.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Mahaweli System B,Maha,Irrigated,2026,Total_expenditure,93567.0,68869.0,118265.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Irrigated,2026,Seed_kg_ac,40.1,32.3,47.9,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Irrigated,2026,Urea_kg_ac,76.7,39.1,114.3,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Irrigated,2026,TSP_kg_ac,25.0,7.4,42.5,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Irrigated,2026,MOP_kg_ac,19.7,8.0,31.4,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Irrigated,2026,Labour_days_ac,18.1,14.3,21.8,days/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Irrigated,2026,Wage_rate,3526.0,2973.0,4182.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Irrigated,2026,Total_expenditure,95585.0,69955.0,121215.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Unspecified,2026,Seed_kg_ac,38.7,30.8,46.5,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Unspecified,2026,Urea_kg_ac,80.3,42.7,117.9,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Unspecified,2026,TSP_kg_ac,24.4,6.8,41.9,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Unspecified,2026,MOP_kg_ac,18.0,6.3,29.7,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Unspecified,2026,Labour_days_ac,18.0,14.3,21.7,days/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Unspecified,2026,Wage_rate,2753.0,2321.0,3265.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Mahaweli System C,Maha,Unspecified,2026,Total_expenditure,81185.0,60701.0,101669.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Irrigated,2026,Seed_kg_ac,47.3,39.5,55.1,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Irrigated,2026,Urea_kg_ac,86.5,48.9,124.1,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Irrigated,2026,TSP_kg_ac,31.2,13.7,48.8,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Irrigated,2026,MOP_kg_ac,21.6,9.9,33.3,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Irrigated,2026,Labour_days_ac,19.9,16.1,23.6,days/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Irrigated,2026,Wage_rate,3408.0,2873.0,4042.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Irrigated,2026,Total_expenditure,104597.0,78760.0,130434.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Unspecified,2026,Seed_kg_ac,51.4,43.6,59.2,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Unspecified,2026,Urea_kg_ac,86.5,48.9,124.0,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Unspecified,2026,TSP_kg_ac,31.1,13.5,48.6,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Unspecified,2026,MOP_kg_ac,20.4,8.7,32.1,kg/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Unspecified,2026,Labour_days_ac,18.7,14.9,22.4,days/ac,averaged,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Unspecified,2026,Wage_rate,2688.0,2266.0,3188.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Mahaweli System H,Maha,Unspecified,2026,Total_expenditure,87118.0,66669.0,107567.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Mannar,Maha,Irrigated,2026,Seed_kg_ac,45.5,37.6,53.3,kg/ac,averaged,57b35fd781,2026-10-21
+Mannar,Maha,Irrigated,2026,Urea_kg_ac,82.8,45.2,120.3,kg/ac,averaged,57b35fd781,2026-10-21
+Mannar,Maha,Irrigated,2026,TSP_kg_ac,34.5,16.9,52.0,kg/ac,averaged,57b35fd781,2026-10-21
+Mannar,Maha,Irrigated,2026,MOP_kg_ac,21.5,9.8,33.2,kg/ac,averaged,57b35fd781,2026-10-21
+Mannar,Maha,Irrigated,2026,Labour_days_ac,14.1,10.4,17.9,days/ac,averaged,57b35fd781,2026-10-21
+Mannar,Maha,Irrigated,2026,Wage_rate,3707.0,3126.0,4397.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Mannar,Maha,Irrigated,2026,Total_expenditure,88695.0,64282.0,113108.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Irrigated,2026,Seed_kg_ac,45.5,37.7,53.4,kg/ac,averaged,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Irrigated,2026,Urea_kg_ac,84.8,47.2,122.3,kg/ac,averaged,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Irrigated,2026,TSP_kg_ac,29.8,12.2,47.3,kg/ac,averaged,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Irrigated,2026,MOP_kg_ac,20.8,9.1,32.5,kg/ac,averaged,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Irrigated,2026,Labour_days_ac,16.9,13.2,20.7,days/ac,averaged,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Irrigated,2026,Wage_rate,3730.0,3145.0,4424.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Irrigated,2026,Total_expenditure,98661.0,72383.0,124939.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Unspecified,2026,Seed_kg_ac,43.0,35.2,50.8,kg/ac,averaged,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Unspecified,2026,Urea_kg_ac,51.4,13.8,89.0,kg/ac,averaged,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Unspecified,2026,TSP_kg_ac,29.9,12.3,47.4,kg/ac,averaged,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Unspecified,2026,MOP_kg_ac,15.6,3.9,27.2,kg/ac,averaged,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Unspecified,2026,Labour_days_ac,17.9,14.2,21.7,days/ac,averaged,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Unspecified,2026,Wage_rate,3072.0,2590.0,3643.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Polonnaruwa,Maha,Unspecified,2026,Total_expenditure,83005.0,60314.0,105696.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Trincomalee,Maha,Irrigated,2026,Seed_kg_ac,52.9,45.0,60.7,kg/ac,averaged,57b35fd781,2026-10-21
+Trincomalee,Maha,Irrigated,2026,Urea_kg_ac,85.8,48.2,123.4,kg/ac,averaged,57b35fd781,2026-10-21
+Trincomalee,Maha,Irrigated,2026,TSP_kg_ac,30.1,12.6,47.7,kg/ac,averaged,57b35fd781,2026-10-21
+Trincomalee,Maha,Irrigated,2026,MOP_kg_ac,17.6,5.9,29.3,kg/ac,averaged,57b35fd781,2026-10-21
+Trincomalee,Maha,Irrigated,2026,Labour_days_ac,13.3,9.6,17.0,days/ac,averaged,57b35fd781,2026-10-21
+Trincomalee,Maha,Irrigated,2026,Wage_rate,3697.0,3117.0,4384.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Trincomalee,Maha,Irrigated,2026,Total_expenditure,85392.0,61699.0,109085.0,Rs/ac,quadrature,57b35fd781,2026-10-21
+Udawalawa,Maha,Irrigated,2026,Seed_kg_ac,57.7,49.9,65.6,kg/ac,averaged,57b35fd781,2026-10-21
+Udawalawa,Maha,Irrigated,2026,Urea_kg_ac,97.6,60.0,135.2,kg/ac,averaged,57b35fd781,2026-10-21
+Udawalawa,Maha,Irrigated,2026,TSP_kg_ac,29.4,11.9,47.0,kg/ac,averaged,57b35fd781,2026-10-21
+Udawalawa,Maha,Irrigated,2026,MOP_kg_ac,20.7,9.0,32.4,kg/ac,averaged,57b35fd781,2026-10-21
+Udawalawa,Maha,Irrigated,2026,Labour_days_ac,17.2,13.5,21.0,days/ac,averaged,57b35fd781,2026-10-21
+Udawalawa,Maha,Irrigated,2026,Wage_rate,3716.0,3133.0,4407.0,Rs/day,prev-wage,57b35fd781,2026-10-21
+Udawalawa,Maha,Irrigated,2026,Total_expenditure,103720.0,77361.0,130079.0,Rs/ac,quadrature,57b35fd781,2026-10-21

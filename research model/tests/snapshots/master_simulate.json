@@ -1,0 +1,689 @@
+{
+  "paddy_Anuradhapura_Maha_Irrigated_2025": {
+    "prediction": {
+      "request": {
+        "crop": "Paddy",
+        "district": "Anuradhapura",
+        "season": "Maha",
+        "irrigation": "Irrigated",
+        "area_acres": 1.0,
+        "year": 2025,
+        "model": "tree"
+      },
+      "model_scope": "paddy",
+      "warnings": [],
+      "model_used": "tree",
+      "year_used": 2025
+    },
+    "model_used": "tree",
+    "year_used": 2025,
+    "applied_quantities": {
+      "seed_kg": {
+        "value": 50.0,
+        "source": "ml_default"
+      },
+      "urea_kg": {
+        "value": 79.9,
+        "source": "ml_default"
+      },
+      "tsp_kg": {
+        "value": 26.9,
+        "source": "ml_default"
+      },
+      "mop_kg": {
+        "value": 17.6,
+        "source": "ml_default"
+      },
+      "labour_days": {
+        "value": 16.6,
+        "source": "ml_default"
+      },
+      "wage_rate": {
+        "value": 3340,
+        "source": "ml_default"
+      }
+    },
+    "pricing": {
+      "items": {
+        "seed": {
+          "quantity": 50.0,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 210,
+          "effective_unit_price": 210.0,
+          "cost_rs": 10500,
+          "list_price_cost_rs": 10500,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "urea": {
+          "quantity": 79.9,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 180,
+          "effective_unit_price": 180.0,
+          "cost_rs": 14382,
+          "list_price_cost_rs": 14382,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "tsp": {
+          "quantity": 26.9,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 216,
+          "effective_unit_price": 216.0,
+          "cost_rs": 5810,
+          "list_price_cost_rs": 5810,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "mop": {
+          "quantity": 17.6,
+          "unit": "kg",
+          "mode": "incremental",
+          "tier_reached": 1,
+          "tier_unit_price": 210,
+          "effective_unit_price": 210.0,
+          "cost_rs": 3696,
+          "list_price_cost_rs": 3696,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        }
+      },
+      "labour": {
+        "labour_days": 16.6,
+        "wage_rate_rs_per_day": 3340,
+        "cost_rs": 55444
+      },
+      "inputs_expenditure_total_rs": 89832,
+      "bulk_discount_saving_rs": 0,
+      "note": "Seed + fertilizer + labour expenditure only - NOT total production cost (machinery, fuel, etc. are outside this component).",
+      "range_method": "quadrature",
+      "expenditure_range_rs": {
+        "low": 66091,
+        "high": 113573,
+        "basis": "ML 90% ranges for quantities/wage not overridden"
+      }
+    },
+    "supplier": {
+      "key": "default",
+      "label": "Illustrative supplier (replace with field data)",
+      "illustrative": true
+    }
+  },
+  "paddy_Gampaha_Maha_Irrigated_2026": {
+    "prediction": {
+      "request": {
+        "crop": "Paddy",
+        "district": "Gampaha",
+        "season": "Maha",
+        "irrigation": "Irrigated",
+        "area_acres": 1.0,
+        "year": 2026,
+        "model": "tree"
+      },
+      "model_scope": "paddy",
+      "warnings": [
+        "Year 2026 is beyond training data (up to 2025); wage and other predictions are extrapolated (tree models hold the latest level, linear models extrapolate the trend)."
+      ],
+      "model_used": "tree",
+      "year_used": 2026
+    },
+    "model_used": "tree",
+    "year_used": 2026,
+    "applied_quantities": {
+      "seed_kg": {
+        "value": 40.0,
+        "source": "ml_default"
+      },
+      "urea_kg": {
+        "value": 67.4,
+        "source": "ml_default"
+      },
+      "tsp_kg": {
+        "value": 23.9,
+        "source": "ml_default"
+      },
+      "mop_kg": {
+        "value": 32.2,
+        "source": "ml_default"
+      },
+      "labour_days": {
+        "value": 15.2,
+        "source": "ml_default"
+      },
+      "wage_rate": {
+        "value": 2951,
+        "source": "ml_default"
+      }
+    },
+    "pricing": {
+      "items": {
+        "seed": {
+          "quantity": 40.0,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 210,
+          "effective_unit_price": 210.0,
+          "cost_rs": 8400,
+          "list_price_cost_rs": 8400,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "urea": {
+          "quantity": 67.4,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 180,
+          "effective_unit_price": 180.0,
+          "cost_rs": 12132,
+          "list_price_cost_rs": 12132,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "tsp": {
+          "quantity": 23.9,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 216,
+          "effective_unit_price": 216.0,
+          "cost_rs": 5162,
+          "list_price_cost_rs": 5162,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "mop": {
+          "quantity": 32.2,
+          "unit": "kg",
+          "mode": "incremental",
+          "tier_reached": 1,
+          "tier_unit_price": 210,
+          "effective_unit_price": 210.0,
+          "cost_rs": 6762,
+          "list_price_cost_rs": 6762,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        }
+      },
+      "labour": {
+        "labour_days": 15.2,
+        "wage_rate_rs_per_day": 2951,
+        "cost_rs": 44855
+      },
+      "inputs_expenditure_total_rs": 77311,
+      "bulk_discount_saving_rs": 0,
+      "note": "Seed + fertilizer + labour expenditure only - NOT total production cost (machinery, fuel, etc. are outside this component).",
+      "range_method": "quadrature",
+      "expenditure_range_rs": {
+        "low": 56628,
+        "high": 97994,
+        "basis": "ML 90% ranges for quantities/wage not overridden"
+      }
+    },
+    "supplier": {
+      "key": "default",
+      "label": "Illustrative supplier (replace with field data)",
+      "illustrative": true
+    }
+  },
+  "paddy_Kurunegala_Yala_Rainfed_2025": {
+    "prediction": {
+      "request": {
+        "crop": "Paddy",
+        "district": "Kurunegala",
+        "season": "Yala",
+        "irrigation": "Rainfed",
+        "area_acres": 1.0,
+        "year": 2025,
+        "model": "tree"
+      },
+      "model_scope": "paddy",
+      "warnings": [],
+      "model_used": "tree",
+      "year_used": 2025
+    },
+    "model_used": "tree",
+    "year_used": 2025,
+    "applied_quantities": {
+      "seed_kg": {
+        "value": 38.2,
+        "source": "ml_default"
+      },
+      "urea_kg": {
+        "value": 51.5,
+        "source": "ml_default"
+      },
+      "tsp_kg": {
+        "value": 23.6,
+        "source": "ml_default"
+      },
+      "mop_kg": {
+        "value": 18.0,
+        "source": "ml_default"
+      },
+      "labour_days": {
+        "value": 16.8,
+        "source": "ml_default"
+      },
+      "wage_rate": {
+        "value": 2737,
+        "source": "ml_default"
+      }
+    },
+    "pricing": {
+      "items": {
+        "seed": {
+          "quantity": 38.2,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 210,
+          "effective_unit_price": 210.0,
+          "cost_rs": 8022,
+          "list_price_cost_rs": 8022,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "urea": {
+          "quantity": 51.5,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 180,
+          "effective_unit_price": 180.0,
+          "cost_rs": 9270,
+          "list_price_cost_rs": 9270,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "tsp": {
+          "quantity": 23.6,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 216,
+          "effective_unit_price": 216.0,
+          "cost_rs": 5098,
+          "list_price_cost_rs": 5098,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "mop": {
+          "quantity": 18.0,
+          "unit": "kg",
+          "mode": "incremental",
+          "tier_reached": 1,
+          "tier_unit_price": 210,
+          "effective_unit_price": 210.0,
+          "cost_rs": 3780,
+          "list_price_cost_rs": 3780,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        }
+      },
+      "labour": {
+        "labour_days": 16.8,
+        "wage_rate_rs_per_day": 2737,
+        "cost_rs": 45982
+      },
+      "inputs_expenditure_total_rs": 72152,
+      "bulk_discount_saving_rs": 0,
+      "note": "Seed + fertilizer + labour expenditure only - NOT total production cost (machinery, fuel, etc. are outside this component).",
+      "range_method": "quadrature",
+      "expenditure_range_rs": {
+        "low": 52188,
+        "high": 92116,
+        "basis": "ML 90% ranges for quantities/wage not overridden"
+      }
+    },
+    "supplier": {
+      "key": "default",
+      "label": "Illustrative supplier (replace with field data)",
+      "illustrative": true
+    }
+  },
+  "maize_Anuradhapura_Maha_2025": {
+    "prediction": {
+      "request": {
+        "crop": "Maize",
+        "district": "Anuradhapura",
+        "season": "Maha",
+        "irrigation": "Unspecified",
+        "area_acres": 1.0,
+        "year": 2025,
+        "model": "tree"
+      },
+      "model_scope": "pooled",
+      "warnings": [
+        "Seed: low confidence (13 training rows for Maize)."
+      ],
+      "model_used": "tree",
+      "year_used": 2025
+    },
+    "model_used": "tree",
+    "year_used": 2025,
+    "applied_quantities": {
+      "seed_kg": {
+        "value": 5.4,
+        "source": "ml_default"
+      },
+      "urea_kg": {
+        "value": 137.4,
+        "source": "ml_default"
+      },
+      "tsp_kg": {
+        "value": 51.9,
+        "source": "ml_default"
+      },
+      "mop_kg": {
+        "value": 30.2,
+        "source": "ml_default"
+      },
+      "labour_days": {
+        "value": 25.3,
+        "source": "ml_default"
+      },
+      "wage_rate": {
+        "value": 2888,
+        "source": "ml_default"
+      }
+    },
+    "pricing": {
+      "items": {
+        "seed": {
+          "quantity": 5.4,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 210,
+          "effective_unit_price": 210.0,
+          "cost_rs": 1134,
+          "list_price_cost_rs": 1134,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "urea": {
+          "quantity": 137.4,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 180,
+          "effective_unit_price": 180.0,
+          "cost_rs": 24732,
+          "list_price_cost_rs": 24732,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "tsp": {
+          "quantity": 51.9,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 216,
+          "effective_unit_price": 216.0,
+          "cost_rs": 11210,
+          "list_price_cost_rs": 11210,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "mop": {
+          "quantity": 30.2,
+          "unit": "kg",
+          "mode": "incremental",
+          "tier_reached": 1,
+          "tier_unit_price": 210,
+          "effective_unit_price": 210.0,
+          "cost_rs": 6342,
+          "list_price_cost_rs": 6342,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        }
+      },
+      "labour": {
+        "labour_days": 25.3,
+        "wage_rate_rs_per_day": 2888,
+        "cost_rs": 73066
+      },
+      "inputs_expenditure_total_rs": 116484,
+      "bulk_discount_saving_rs": 0,
+      "note": "Seed + fertilizer + labour expenditure only - NOT total production cost (machinery, fuel, etc. are outside this component).",
+      "range_method": "sum_of_bounds",
+      "expenditure_range_rs": {
+        "low": 56561,
+        "high": 196250,
+        "basis": "ML 90% ranges for quantities/wage not overridden"
+      }
+    },
+    "supplier": {
+      "key": "default",
+      "label": "Illustrative supplier (replace with field data)",
+      "illustrative": true
+    }
+  },
+  "big_onion_Kandy_Maha_2025": {
+    "prediction": {
+      "request": {
+        "crop": "Big Onion",
+        "district": "Kandy",
+        "season": "Maha",
+        "irrigation": "Unspecified",
+        "area_acres": 1.0,
+        "year": 2025,
+        "model": "tree"
+      },
+      "model_scope": "pooled",
+      "warnings": [
+        "Seed: low confidence (3 training rows for Big Onion).",
+        "UREA: low confidence (7 training rows for Big Onion).",
+        "TSP: low confidence (7 training rows for Big Onion).",
+        "MOP: no training data for Big Onion; not predicted.",
+        "Labour-days: low confidence (9 training rows for Big Onion).",
+        "Hired share: low confidence (8 training rows for Big Onion).",
+        "Wage rate: low confidence (8 training rows for Big Onion)."
+      ],
+      "model_used": "tree",
+      "year_used": 2025
+    },
+    "model_used": "tree",
+    "year_used": 2025,
+    "applied_quantities": {
+      "seed_kg": {
+        "value": 6.1,
+        "source": "ml_default"
+      },
+      "urea_kg": {
+        "value": 71.7,
+        "source": "ml_default"
+      },
+      "tsp_kg": {
+        "value": 69.8,
+        "source": "ml_default"
+      },
+      "mop_kg": {
+        "value": null,
+        "source": "unavailable"
+      },
+      "labour_days": {
+        "value": 53.3,
+        "source": "ml_default"
+      },
+      "wage_rate": {
+        "value": 2504,
+        "source": "ml_default"
+      }
+    },
+    "pricing": {
+      "items": {
+        "seed": {
+          "quantity": 6.1,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 210,
+          "effective_unit_price": 210.0,
+          "cost_rs": 1281,
+          "list_price_cost_rs": 1281,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "urea": {
+          "quantity": 71.7,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 180,
+          "effective_unit_price": 180.0,
+          "cost_rs": 12906,
+          "list_price_cost_rs": 12906,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "tsp": {
+          "quantity": 69.8,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 216,
+          "effective_unit_price": 216.0,
+          "cost_rs": 15077,
+          "list_price_cost_rs": 15077,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        }
+      },
+      "labour": {
+        "labour_days": 53.3,
+        "wage_rate_rs_per_day": 2504,
+        "cost_rs": 133463
+      },
+      "inputs_expenditure_total_rs": 162727,
+      "bulk_discount_saving_rs": 0,
+      "note": "Seed + fertilizer + labour expenditure only - NOT total production cost (machinery, fuel, etc. are outside this component).",
+      "range_method": "sum_of_bounds",
+      "expenditure_range_rs": {
+        "low": 97584,
+        "high": 248665,
+        "basis": "ML 90% ranges for quantities/wage not overridden"
+      }
+    },
+    "supplier": {
+      "key": "default",
+      "label": "Illustrative supplier (replace with field data)",
+      "illustrative": true
+    }
+  },
+  "red_onion_Maha_2025": {
+    "prediction": {
+      "request": {
+        "crop": "Red Onion",
+        "district": "Jaffna",
+        "season": "Maha",
+        "irrigation": "Unspecified",
+        "area_acres": 1.0,
+        "year": 2025,
+        "model": "tree"
+      },
+      "model_scope": "pooled",
+      "warnings": [
+        "Seed: no training data for Red Onion; not predicted.",
+        "MOP: low confidence (7 training rows for Red Onion)."
+      ],
+      "model_used": "tree",
+      "year_used": 2025
+    },
+    "model_used": "tree",
+    "year_used": 2025,
+    "applied_quantities": {
+      "seed_kg": {
+        "value": null,
+        "source": "unavailable"
+      },
+      "urea_kg": {
+        "value": 72.5,
+        "source": "ml_default"
+      },
+      "tsp_kg": {
+        "value": 74.4,
+        "source": "ml_default"
+      },
+      "mop_kg": {
+        "value": 44.2,
+        "source": "ml_default"
+      },
+      "labour_days": {
+        "value": 62.8,
+        "source": "ml_default"
+      },
+      "wage_rate": {
+        "value": 2537,
+        "source": "ml_default"
+      }
+    },
+    "pricing": {
+      "items": {
+        "urea": {
+          "quantity": 72.5,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 180,
+          "effective_unit_price": 180.0,
+          "cost_rs": 13050,
+          "list_price_cost_rs": 13050,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "tsp": {
+          "quantity": 74.4,
+          "unit": "kg",
+          "mode": "all_units",
+          "tier_reached": 1,
+          "tier_unit_price": 216,
+          "effective_unit_price": 216.0,
+          "cost_rs": 16070,
+          "list_price_cost_rs": 16070,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        },
+        "mop": {
+          "quantity": 44.2,
+          "unit": "kg",
+          "mode": "incremental",
+          "tier_reached": 1,
+          "tier_unit_price": 210,
+          "effective_unit_price": 210.0,
+          "cost_rs": 9282,
+          "list_price_cost_rs": 9282,
+          "discount_saving_rs": 0,
+          "next_tier": null
+        }
+      },
+      "labour": {
+        "labour_days": 62.8,
+        "wage_rate_rs_per_day": 2537,
+        "cost_rs": 159324
+      },
+      "inputs_expenditure_total_rs": 197726,
+      "bulk_discount_saving_rs": 0,
+      "note": "Seed + fertilizer + labour expenditure only - NOT total production cost (machinery, fuel, etc. are outside this component).",
+      "range_method": "sum_of_bounds",
+      "expenditure_range_rs": {
+        "low": 125952,
+        "high": 291032,
+        "basis": "ML 90% ranges for quantities/wage not overridden"
+      }
+    },
+    "supplier": {
+      "key": "default",
+      "label": "Illustrative supplier (replace with field data)",
+      "illustrative": true
+    }
+  }
+}

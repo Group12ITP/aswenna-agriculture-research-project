@@ -1,0 +1,11 @@
+,bacterial_leaf_blight,bacterial_leaf_streak,bacterial_panicle_blight,blast,brown_spot,dead_heart,downy_mildew,hispa,normal,tungro
+bacterial_leaf_blight,71,0,0,2,1,1,0,0,0,0
+bacterial_leaf_streak,0,59,0,1,0,0,0,0,0,0
+bacterial_panicle_blight,0,0,47,0,0,0,0,0,1,0
+blast,0,0,0,234,4,0,5,5,3,4
+brown_spot,1,0,0,3,130,0,2,0,0,0
+dead_heart,0,0,1,0,1,216,0,0,0,0
+downy_mildew,0,0,0,3,1,0,81,1,0,3
+hispa,2,1,0,2,0,0,1,255,2,2
+normal,0,0,1,0,1,1,0,10,233,1
+tungro,0,0,0,1,0,0,0,2,1,147

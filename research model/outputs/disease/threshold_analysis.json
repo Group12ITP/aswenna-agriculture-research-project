@@ -1,0 +1,26 @@
+{
+  "rule": "The lowest threshold on a 0.01 grid from 0.30 to 0.99 whose validation precision (accuracy among accepted images) is at least 0.98 with at least 100 accepted validation images.",
+  "chosen_threshold": 0.8,
+  "not_sure_threshold": 0.8,
+  "threshold_target_precision": 0.98,
+  "validation_coverage": 0.9552341597796144,
+  "validation_precision": 0.9805335255948089,
+  "test_coverage": 0.9475388601036269,
+  "test_precision": 0.9801777170198222,
+  "test_rejected_accuracy": 0.48148148148148145,
+  "validation": {
+    "coverage": 0.9552341597796144,
+    "precision": 0.9805335255948089,
+    "accepted": 1387,
+    "total": 1452
+  },
+  "test": {
+    "coverage": 0.9475388601036269,
+    "precision": 0.9801777170198222,
+    "accepted": 1463,
+    "rejected": 81,
+    "rejected_accuracy": 0.48148148148148145,
+    "total": 1544
+  },
+  "date": "2026-10-24"
+}

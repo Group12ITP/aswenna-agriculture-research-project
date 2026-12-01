@@ -1,0 +1,23 @@
+District,Irrigation_Type,latest_wage_year,latest_wage_season,gap_years,stratum
+Ampara (East),Irrigated,2025,Yala,1,gap1
+Ampara (West),Irrigated,2024,Maha,2,gap2_5
+Anuradhapura,Irrigated,2025,Yala,1,gap1
+Batticaloa,Rainfed,2024,Maha,2,gap2_5
+Gampaha,Irrigated,2018,Maha,8,gap6plus
+Gampaha,Rainfed,2025,Yala,1,gap1
+Hambantota,Irrigated,2024,Maha,2,gap2_5
+Kalutara,Rainfed,2025,Yala,1,gap1
+Kandy,Irrigated,2022,Maha,4,gap2_5
+Kandy,Rainfed,2025,Yala,1,gap1
+Kurunegala,Irrigated,2025,Yala,1,gap1
+Kurunegala,Rainfed,2025,Yala,1,gap1
+Mahaweli System B,Irrigated,2025,Yala,1,gap1
+Mahaweli System C,Irrigated,2025,Yala,1,gap1
+Mahaweli System C,Unspecified,2018,Maha,8,gap6plus
+Mahaweli System H,Irrigated,2025,Yala,1,gap1
+Mahaweli System H,Unspecified,2018,Maha,8,gap6plus
+Mannar,Irrigated,2023,Maha,3,gap2_5
+Polonnaruwa,Irrigated,2025,Yala,1,gap1
+Polonnaruwa,Unspecified,2021,Maha,5,gap2_5
+Trincomalee,Irrigated,2025,Yala,1,gap1
+Udawalawa,Irrigated,2024,Maha,2,gap2_5

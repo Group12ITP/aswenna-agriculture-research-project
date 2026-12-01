@@ -1,0 +1,385 @@
+{
+  "fetch_date": "2026-10-28",
+  "fetched_urls": [
+    {
+      "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/cassava_mosaic_diseases_520.htm",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/cassava_brown_streak_disease_439.htm",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/cassava_bacterial_blight_173.htm",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/cassava_green_mottle_068.htm",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://ipm.ucanr.edu/agriculture/tomato/bacterial-spot",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://ipm.ucanr.edu/agriculture/tomato/early-blight",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/tomato_early_blight_211.htm",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://ipm.ucanr.edu/agriculture/tomato/late-blight",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://blogs.cornell.edu/livegpath/gallery/tomato/tomato-leaf-mold/",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/tomato-leaf-mold/",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/tomato_leaf_mould_076.htm",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://blogs.cornell.edu/livegpath/gallery/tomato/tomato-septoria-leaf-spot/",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://u.osu.edu/vegnetnews/2022/07/09/septoria-leaf-spot-in-commercial-organic-and-garden-tomatoes/",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://ipm.ucanr.edu/PMG/PESTNOTES/pn7405.html",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/tomato_target_spot_163.htm",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl",
+      "date": "2026-10-28",
+      "status": 200
+    },
+    {
+      "url": "https://ipm.ucanr.edu/agriculture/tomato/tobacco-mosaic/",
+      "date": "2026-10-28",
+      "status": 200
+    }
+  ],
+  "cassava": {
+    "Cassava Bacterial Blight (CBB)": {
+      "label": "Cassava Bacterial Blight (CBB)",
+      "display_name": "Cassava Bacterial Blight (CBB)",
+      "kind": "disease",
+      "summary": "A bacterial disease that causes angular water-soaked leaf spots, wilting and dieback.",
+      "what_to_do": [
+        "Carefully choose cuttings for planting and do not take them from diseased plantations.",
+        "Do not plant new plots of cassava next to those that are infected by the disease.",
+        "Do not plant crops of cassava one after another on the same land, especially if the last crop had the disease.",
+        "Always clean the tools used in cassava plantations.",
+        "Collect all stems and other debris after harvest and burn or bury them."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "Pacific Pests, Pathogens and Weeds - Cassava bacterial blight",
+          "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/cassava_bacterial_blight_173.htm"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Cassava Brown Streak Disease (CBSD)": {
+      "label": "Cassava Brown Streak Disease (CBSD)",
+      "display_name": "Cassava Brown Streak Disease (CBSD)",
+      "kind": "disease",
+      "summary": "A viral disease that can cause yellow patches on leaves, brown streaks on stems and root rot.",
+      "what_to_do": [
+        "Only take cuttings from plants monitored during growth for the absence of symptoms on leaves and roots.",
+        "Rogue plants showing signs of leaf and stem symptoms.",
+        "Enquire about tolerant and resistant varieties available locally."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "Pacific Pests, Pathogens and Weeds - Cassava brown streak disease",
+          "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/cassava_brown_streak_disease_439.htm"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Cassava Green Mottle (CGM)": {
+      "label": "Cassava Green Mottle (CGM)",
+      "display_name": "Cassava Green Mottle (CGM)",
+      "kind": "disease",
+      "summary": "A disease that causes green mottling and distortion of young cassava leaves.",
+      "what_to_do": [
+        "Take cuttings for propagation only from plants free from symptoms that produced high yields.",
+        "Remove plants with symptoms as soon as they are seen, and burn them.",
+        "Do not take cuttings from affected areas to other areas.",
+        "Avoid chemical treatments because chemical control is not appropriate for this disease."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "Pacific Pests, Pathogens and Weeds - Cassava green mottle",
+          "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/cassava_green_mottle_068.htm"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Cassava Mosaic Disease (CMD)": {
+      "label": "Cassava Mosaic Disease (CMD)",
+      "display_name": "Cassava Mosaic Disease (CMD)",
+      "kind": "disease",
+      "summary": "A viral disease that causes mottled, distorted leaves and stunted plants, spread by whiteflies and by infected cuttings.",
+      "what_to_do": [
+        "Select cuttings from a disease-free source noting plants that remained disease-free in the previous crop.",
+        "Rogue infected plants as soon as symptoms are seen.",
+        "Collect and destroy stems of plants that showed symptoms and do not use them as planting material."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "Pacific Pests, Pathogens and Weeds - Cassava mosaic diseases",
+          "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/cassava_mosaic_diseases_520.htm"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Healthy": {
+      "label": "Healthy",
+      "display_name": "Healthy",
+      "kind": "healthy",
+      "summary": "Looks healthy in this photo. This is not a guarantee, especially for close-ups. Check several leaves and contact your agricultural extension officer if symptoms continue.",
+      "what_to_do": [],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [],
+      "status": "app note, not agronomic advice"
+    }
+  },
+  "tomato": {
+    "Tomato___Bacterial_spot": {
+      "label": "Tomato___Bacterial_spot",
+      "display_name": "Bacterial spot",
+      "kind": "disease",
+      "summary": "A bacterial infection that causes dark, water-soaked spots on leaves and scabby lesions on fruits.",
+      "what_to_do": [
+        "Use pathogen-free seed and disease-free transplants when possible.",
+        "Avoid sprinkler irrigation.",
+        "Keep cull piles away from greenhouse and field operations.",
+        "Rotate with a nonhost crop."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "UC IPM Pest Management Guidelines - Tomato Bacterial Spot",
+          "url": "https://ipm.ucanr.edu/agriculture/tomato/bacterial-spot"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Tomato___Early_blight": {
+      "label": "Tomato___Early_blight",
+      "display_name": "Early blight",
+      "kind": "disease",
+      "summary": "A fungal disease causing dark leathery spots with concentric rings on older leaves and stems.",
+      "what_to_do": [
+        "Water only at the base of the plant and avoid overhead irrigation.",
+        "Space plants so that air circulates around them.",
+        "Remove a few branches from the lower part of the plants to allow better airflow at the base.",
+        "Rotate away from crops that belong to the tomato family.",
+        "Destroy nightshades and volunteer tomato and potato plants."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "UC IPM Pest Management Guidelines - Tomato Early Blight",
+          "url": "https://ipm.ucanr.edu/agriculture/tomato/early-blight"
+        },
+        {
+          "title": "Pacific Pests, Pathogens and Weeds - Tomato early blight",
+          "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/tomato_early_blight_211.htm"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Tomato___Late_blight": {
+      "label": "Tomato___Late_blight",
+      "display_name": "Late blight",
+      "kind": "disease",
+      "summary": "A destructive water mold disease that produces rapidly spreading water-soaked oily lesions on foliage and brown firm rots on fruit in cool, wet conditions.",
+      "what_to_do": [
+        "Remove nearby volunteer tomato, potato, and nightshade plants.",
+        "Check transplants to ensure they are free of late blight before planting.",
+        "Avoid sprinkler irrigation if possible because it favors disease development.",
+        "Grow tomato varieties resistant to locally present races of the fungus."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "UC IPM Pest Management Guidelines - Tomato Late Blight",
+          "url": "https://ipm.ucanr.edu/agriculture/tomato/late-blight"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Tomato___Leaf_Mold": {
+      "label": "Tomato___Leaf_Mold",
+      "display_name": "Leaf mold",
+      "kind": "disease",
+      "summary": "A fungal disease causing pale green to yellow spots on the upper leaf surface and olive-green velvety mold on the lower leaf surface.",
+      "what_to_do": [
+        "Provide water to the base of plants rather than using sprinklers that wet leaves.",
+        "Improve air movement around plants by spacing, staking or trellising, and pruning excess branches and dead leaves.",
+        "Change the location where tomatoes are grown and remove tomato plant debris after the last harvest.",
+        "Select resistant or less susceptible varieties."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "Cornell Livegpath - Tomato Leaf Mold",
+          "url": "https://blogs.cornell.edu/livegpath/gallery/tomato/tomato-leaf-mold/"
+        },
+        {
+          "title": "Cornell Vegetables - Tomato Leaf Mold",
+          "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/tomato-leaf-mold/"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "label": "Tomato___Septoria_leaf_spot",
+      "display_name": "Septoria leaf spot",
+      "kind": "disease",
+      "summary": "A fungal disease that produces small circular spots with dark brown margins and gray centers containing tiny black fruiting bodies on lower leaves.",
+      "what_to_do": [
+        "Use seed that has been tested for pathogen presence or produced in its absence.",
+        "Control weed hosts and volunteer tomato plants in and near tomato production fields.",
+        "Use drip irrigation when feasible to avoid splash dispersal.",
+        "Do not conduct work in crops with this disease when wet.",
+        "Use plastic or straw mulch to provide a barrier between infested crop debris in the soil and subsequent crops."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "Cornell Livegpath - Tomato Septoria Leaf Spot",
+          "url": "https://blogs.cornell.edu/livegpath/gallery/tomato/tomato-septoria-leaf-spot/"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "label": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "display_name": "Spider mites (two-spotted spider mite)",
+      "kind": "pest damage",
+      "summary": "Tiny sap-sucking pests that produce fine yellow stippling and delicate webbing on the underside of leaves, worsening in hot and dusty conditions.",
+      "what_to_do": [
+        "Water plants enough so they are not drought stressed.",
+        "Keep dust down by planting ground covers, using mulches, and irrigating regularly.",
+        "Avoid broad-spectrum insecticide treatments that kill natural enemies of mites.",
+        "Apply a water spray or mist to the undersides of leaves if plants are infested.",
+        "Protect natural enemies that help control mite populations."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "UC IPM Pest Notes - Spider Mites",
+          "url": "https://ipm.ucanr.edu/PMG/PESTNOTES/pn7405.html"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Tomato___Target_Spot": {
+      "label": "Tomato___Target_Spot",
+      "display_name": "Target spot",
+      "kind": "disease",
+      "summary": "A fungal infection causing dark brown circular leaf lesions with subtle concentric rings and premature defoliation.",
+      "what_to_do": [
+        "Check all seedlings in the nursery and throw away any with leaf spots.",
+        "Remove a few branches from the lower part of the plants to allow better airflow at the base.",
+        "Remove and burn the lower leaves as soon as the disease is seen.",
+        "Collect and burn as much of the crop as possible when the harvest is complete.",
+        "Do not plant new crops next to older ones that have the disease."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "Pacific Pests, Pathogens and Weeds - Tomato target spot",
+          "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/tomato_target_spot_163.htm"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "display_name": "Tomato yellow leaf curl virus",
+      "kind": "disease",
+      "summary": "A viral disease spread by whiteflies that causes upward leaf curling, yellow margins, and severe plant stunting.",
+      "what_to_do": [
+        "Select resistant varieties.",
+        "Use virus-free and whitefly-free transplants.",
+        "Do not import tomato transplants from areas known to have the virus.",
+        "Cover plants with floating row covers of fine mesh to protect from whitefly infestations.",
+        "Practice good weed management in and around fields to the extent feasible."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "UC IPM Pest Management Guidelines - Tomato Yellow Leaf Curl",
+          "url": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "label": "Tomato___Tomato_mosaic_virus",
+      "display_name": "Tomato mosaic virus",
+      "kind": "disease",
+      "summary": "A viral disease that causes mottled light and dark green patterns, leaf distortion, and reduced fruit quality, spread easily by contact.",
+      "what_to_do": [
+        "Use seed that has been treated to eliminate seedborne inoculum.",
+        "Practice extreme sanitation because the disease is easily spread when plants are handled.",
+        "Select cultivars that have genetic resistance to specific tomato-infecting tobamoviruses."
+      ],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [
+        {
+          "title": "UC IPM Pest Management Guidelines - Tobacco Mosaic",
+          "url": "https://ipm.ucanr.edu/agriculture/tomato/tobacco-mosaic/"
+        }
+      ],
+      "status": "draft, not expert reviewed"
+    },
+    "Tomato___healthy": {
+      "label": "Tomato___healthy",
+      "display_name": "Healthy",
+      "kind": "healthy",
+      "summary": "Looks healthy in this photo. This is not a guarantee, especially for close-ups. Check several leaves and contact your agricultural extension officer if symptoms continue.",
+      "what_to_do": [],
+      "when_to_get_help": "Contact your agricultural extension officer if symptoms spread, return, or you are unsure.",
+      "sources": [],
+      "status": "app note, not agronomic advice"
+    }
+  }
+}

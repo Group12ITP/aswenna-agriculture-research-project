@@ -1,0 +1,6 @@
+target,unit,mean_abs_diff,mean_median,rel_diff_pct
+Seed_kg_ac,kg/ac,1.0189,46.3612,2.2
+Urea_kg_ac,kg/ac,9.0728,68.472,13.25
+TSP_kg_ac,kg/ac,2.5773,26.9597,9.56
+MOP_kg_ac,kg/ac,1.259,23.3114,5.4
+Labour_days_ac,days/ac,0.4474,17.4115,2.57

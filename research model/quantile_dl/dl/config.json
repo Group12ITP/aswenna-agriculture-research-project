@@ -1,0 +1,73 @@
+{
+  "target_names": [
+    "seed",
+    "urea",
+    "TSP",
+    "MOP",
+    "labour_days",
+    "wage_rate"
+  ],
+  "target_col_map": {
+    "seed": "Seed_kg_ac",
+    "urea": "Urea_kg_ac",
+    "TSP": "TSP_kg_ac",
+    "MOP": "MOP_kg_ac",
+    "labour_days": "Labour_days_ac",
+    "wage_rate": "Wage_rate"
+  },
+  "log_targets": [
+    "MOP",
+    "TSP",
+    "labour_days",
+    "urea",
+    "wage_rate"
+  ],
+  "cat_cols": [
+    "Crop",
+    "District",
+    "Season",
+    "Irrigation_Type"
+  ],
+  "num_cols": [
+    "area_acres",
+    "Year"
+  ],
+  "emb_dims": {
+    "Crop": [
+      24,
+      12
+    ],
+    "District": [
+      26,
+      13
+    ],
+    "Season": [
+      3,
+      4
+    ],
+    "Irrigation_Type": [
+      4,
+      4
+    ]
+  },
+  "hidden_dims": [
+    128,
+    64,
+    32
+  ],
+  "quantiles": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "task_weights": {
+    "seed": 0.0299,
+    "urea": 1.1652,
+    "TSP": 1.1807,
+    "MOP": 1.3894,
+    "labour_days": 0.7574,
+    "wage_rate": 1.4774
+  },
+  "scope": "all",
+  "seed": 42
+}

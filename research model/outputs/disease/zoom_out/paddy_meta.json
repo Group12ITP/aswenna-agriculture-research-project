@@ -1,0 +1,57 @@
+{
+  "classes": [
+    "bacterial_leaf_blight",
+    "bacterial_leaf_streak",
+    "bacterial_panicle_blight",
+    "blast",
+    "brown_spot",
+    "dead_heart",
+    "downy_mildew",
+    "hispa",
+    "normal",
+    "tungro"
+  ],
+  "input_size": 224,
+  "resize_to": [
+    256,
+    256
+  ],
+  "resize_mode": "squash (no aspect ratio kept), bilinear",
+  "test_preprocess": "resize to 256x256, center crop 224x224, divide by 255, normalize with mean/std",
+  "mean": [
+    0.48500001430511475,
+    0.4560000002384186,
+    0.4059999883174896
+  ],
+  "std": [
+    0.2290000021457672,
+    0.2240000069141388,
+    0.22499999403953552
+  ],
+  "not_sure_threshold": 0.3,
+  "threshold_target_precision": 0.95,
+  "metrics": {
+    "test_accuracy": 0.9540155440414507,
+    "test_macro_f1": 0.9548780221132624,
+    "majority_baseline_accuracy": 0.15997409326424872,
+    "test_accuracy_center60": 0.9501295336787565,
+    "test_macro_f1_center60": 0.9457451895480574,
+    "test_coverage_at_threshold": 0.9993523316062176,
+    "test_precision_at_threshold": 0.9539857420609202,
+    "best_val_selection_score": 0.9485627260372784
+  },
+  "split_counts": {
+    "train": 7411,
+    "test": 1544,
+    "val": 1452
+  },
+  "seed": 42,
+  "experiment": "zoom_robust (pre-registered, random-resized-crop)",
+  "model": "torchvision mobilenet_v3_large (ImageNet pretrained), new head",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "sklearn": "1.6.1"
+  },
+  "date": "2026-10-25T19:57:25"
+}

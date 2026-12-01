@@ -1,0 +1,19 @@
+{
+  "n_labour_budget": 171,
+  "cov_labour_budget_all": 97.66,
+  "cov_labour_budget_2125": 97.37,
+  "cov_labour_budget_2325": 95.77,
+  "med_width_labour_budget_pct": 80.38,
+  "cov_by_year": {
+    "2018": 100.0,
+    "2019": 100.0,
+    "2020": 92.3,
+    "2021": 100.0,
+    "2022": 100.0,
+    "2023": 92.6,
+    "2024": 96.8,
+    "2025": 100.0
+  },
+  "generated_by": "scripts/evaluate_release_v3.py::evaluate_labour_budget_range()",
+  "generated_at": "2026-10-20T16:24:30.570578+00:00"
+}

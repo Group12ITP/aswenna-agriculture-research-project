@@ -1,0 +1,13 @@
+split,target,coverage_90,mean_width,median_width,n
+random_test,Seed_kg_ac,0.9722,25.1611,27.1165,36
+random_test,Urea_kg_ac,0.9014,102.2008,98.0481,71
+random_test,TSP_kg_ac,0.9608,44.4742,33.9343,51
+random_test,MOP_kg_ac,0.9333,27.3866,16.4141,45
+random_test,Labour_days_ac,0.9341,51.2981,22.59,91
+random_test,Wage_rate,0.9888,2689.5576,2317.1677,89
+district_held_out,Seed_kg_ac,0.7,33.3416,35.4729,30
+district_held_out,Urea_kg_ac,0.9231,115.6965,101.9075,65
+district_held_out,TSP_kg_ac,0.7759,54.7089,32.7551,58
+district_held_out,MOP_kg_ac,0.8636,29.4366,24.2527,44
+district_held_out,Labour_days_ac,0.7553,66.2418,55.2046,94
+district_held_out,Wage_rate,0.8925,4412.3647,3345.45,93

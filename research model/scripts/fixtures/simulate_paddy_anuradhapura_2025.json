@@ -1,0 +1,513 @@
+{
+  "prediction": {
+    "request": {
+      "crop": "Paddy",
+      "district": "Anuradhapura",
+      "season": "Maha",
+      "irrigation": "Irrigated",
+      "area_acres": 2.0,
+      "year": 2025,
+      "model": "tree"
+    },
+    "model_scope": "paddy",
+    "warnings": [],
+    "model_used": "tree",
+    "year_used": 2025
+  },
+  "model_used": "tree",
+  "year_used": 2025,
+  "applied_quantities": {
+    "seed_kg": {
+      "value": 100.0,
+      "source": "ml_default"
+    },
+    "urea_kg": {
+      "value": 159.8,
+      "source": "ml_default"
+    },
+    "tsp_kg": {
+      "value": 53.8,
+      "source": "ml_default"
+    },
+    "mop_kg": {
+      "value": 35.2,
+      "source": "ml_default"
+    },
+    "labour_days": {
+      "value": 33.3,
+      "source": "ml_default"
+    },
+    "wage_rate": {
+      "value": 3340,
+      "source": "ml_default"
+    }
+  },
+  "pricing": {
+    "items": {
+      "seed": {
+        "quantity": 100.0,
+        "unit": "kg",
+        "mode": "all_units",
+        "tier_reached": 3,
+        "tier_unit_price": 190,
+        "effective_unit_price": 190.0,
+        "cost_rs": 19000,
+        "list_price_cost_rs": 21000,
+        "discount_saving_rs": 2000,
+        "next_tier": {
+          "min_qty": 250,
+          "unit_price": 180,
+          "extra_qty_needed": 150.0,
+          "cost_at_threshold_rs": 45000,
+          "extra_cost_rs": 26000,
+          "total_would_be_lower": false
+        }
+      },
+      "urea": {
+        "quantity": 159.8,
+        "unit": "kg",
+        "mode": "all_units",
+        "tier_reached": 2,
+        "tier_unit_price": 175,
+        "effective_unit_price": 175.0,
+        "cost_rs": 27965,
+        "list_price_cost_rs": 28764,
+        "discount_saving_rs": 799,
+        "next_tier": {
+          "min_qty": 250,
+          "unit_price": 168,
+          "extra_qty_needed": 90.2,
+          "cost_at_threshold_rs": 42000,
+          "extra_cost_rs": 14035,
+          "total_would_be_lower": false
+        }
+      },
+      "tsp": {
+        "quantity": 53.8,
+        "unit": "kg",
+        "mode": "all_units",
+        "tier_reached": 2,
+        "tier_unit_price": 208,
+        "effective_unit_price": 208.0,
+        "cost_rs": 11190,
+        "list_price_cost_rs": 11621,
+        "discount_saving_rs": 430,
+        "next_tier": {
+          "min_qty": 150,
+          "unit_price": 200,
+          "extra_qty_needed": 96.2,
+          "cost_at_threshold_rs": 30000,
+          "extra_cost_rs": 18810,
+          "total_would_be_lower": false
+        }
+      },
+      "mop": {
+        "quantity": 35.2,
+        "unit": "kg",
+        "mode": "incremental",
+        "tier_reached": 1,
+        "tier_unit_price": 210,
+        "effective_unit_price": 210.0,
+        "cost_rs": 7392,
+        "list_price_cost_rs": 7392,
+        "discount_saving_rs": 0,
+        "next_tier": {
+          "min_qty": 50,
+          "unit_price": 202,
+          "extra_qty_needed": 14.8,
+          "cost_at_threshold_rs": 10500,
+          "extra_cost_rs": 3108,
+          "total_would_be_lower": false
+        }
+      }
+    },
+    "labour": {
+      "labour_days": 33.3,
+      "wage_rate_rs_per_day": 3340,
+      "cost_rs": 111222
+    },
+    "inputs_expenditure_total_rs": 176769,
+    "bulk_discount_saving_rs": 3229,
+    "note": "Seed + fertilizer + labour expenditure only - NOT total production cost (machinery, fuel, etc. are outside this component).",
+    "range_method": "quadrature",
+    "expenditure_range_rs": {
+      "low": 129744,
+      "high": 223794,
+      "basis": "ML 90% ranges for quantities/wage not overridden"
+    }
+  },
+  "supplier": {
+    "key": "default",
+    "label": "Illustrative supplier (replace with field data)",
+    "illustrative": true
+  },
+  "history": {
+    "n_records": 8,
+    "outside_range": false,
+    "warning": null,
+    "district": "Anuradhapura",
+    "season": "Maha"
+  },
+  "slider_ranges": {
+    "seed": {
+      "min": 94.8,
+      "max": 101.5,
+      "step": 1.0,
+      "unit": "kg"
+    },
+    "urea": {
+      "min": 79.3,
+      "max": 173.3,
+      "step": 1.0,
+      "unit": "kg"
+    },
+    "tsp": {
+      "min": 46.5,
+      "max": 64.5,
+      "step": 1.0,
+      "unit": "kg"
+    },
+    "mop": {
+      "min": 26.8,
+      "max": 41.3,
+      "step": 1.0,
+      "unit": "kg"
+    },
+    "labour": {
+      "min": 28.0,
+      "max": 37.1,
+      "step": 0.5,
+      "unit": "days"
+    }
+  },
+  "is_placeholder_prices": true,
+  "wage_history": [
+    {
+      "year": 2015,
+      "observed_mean_wage": 1062.33
+    },
+    {
+      "year": 2016,
+      "observed_mean_wage": 1169.07
+    },
+    {
+      "year": 2017,
+      "observed_mean_wage": 1288.39
+    },
+    {
+      "year": 2018,
+      "observed_mean_wage": 1343.17
+    },
+    {
+      "year": 2019,
+      "observed_mean_wage": 1416.57
+    },
+    {
+      "year": 2020,
+      "observed_mean_wage": 1576.54
+    },
+    {
+      "year": 2021,
+      "observed_mean_wage": 1883.61
+    },
+    {
+      "year": 2022,
+      "observed_mean_wage": 2186.66
+    },
+    {
+      "year": 2023,
+      "observed_mean_wage": 2672.21
+    },
+    {
+      "year": 2024,
+      "observed_mean_wage": 2866.74
+    },
+    {
+      "year": 2025,
+      "observed_mean_wage": 3005.77
+    }
+  ],
+  "district_wage_history": {
+    "district": "Anuradhapura",
+    "series": [
+      {
+        "year": 2015,
+        "observed_mean_wage": 1029.5
+      },
+      {
+        "year": 2016,
+        "observed_mean_wage": 1194.24
+      },
+      {
+        "year": 2017,
+        "observed_mean_wage": 1223.5
+      },
+      {
+        "year": 2018,
+        "observed_mean_wage": 1317.5
+      },
+      {
+        "year": 2019,
+        "observed_mean_wage": 1371.0
+      },
+      {
+        "year": 2020,
+        "observed_mean_wage": 1517.0
+      },
+      {
+        "year": 2021,
+        "observed_mean_wage": 1555.0
+      },
+      {
+        "year": 2022,
+        "observed_mean_wage": 2013.5
+      },
+      {
+        "year": 2023,
+        "observed_mean_wage": 2691.0
+      },
+      {
+        "year": 2024,
+        "observed_mean_wage": 2915.5
+      },
+      {
+        "year": 2025,
+        "observed_mean_wage": 3247.0
+      }
+    ],
+    "missing_years": [],
+    "all_district_mean": [
+      {
+        "year": 2015,
+        "observed_mean_wage": 1062.33
+      },
+      {
+        "year": 2016,
+        "observed_mean_wage": 1169.07
+      },
+      {
+        "year": 2017,
+        "observed_mean_wage": 1288.39
+      },
+      {
+        "year": 2018,
+        "observed_mean_wage": 1343.17
+      },
+      {
+        "year": 2019,
+        "observed_mean_wage": 1416.57
+      },
+      {
+        "year": 2020,
+        "observed_mean_wage": 1576.54
+      },
+      {
+        "year": 2021,
+        "observed_mean_wage": 1883.61
+      },
+      {
+        "year": 2022,
+        "observed_mean_wage": 2186.66
+      },
+      {
+        "year": 2023,
+        "observed_mean_wage": 2672.21
+      },
+      {
+        "year": 2024,
+        "observed_mean_wage": 2866.74
+      },
+      {
+        "year": 2025,
+        "observed_mean_wage": 3005.77
+      }
+    ]
+  },
+  "wage_prediction": {
+    "year": 2025,
+    "point": 3340,
+    "low": 2817,
+    "high": 3962,
+    "is_extrapolation": false,
+    "extrapolation_label": "extrapolation: later than the latest survey year (2025) in the training data"
+  },
+  "wage_prediction_2026": {
+    "year": 2026,
+    "point": 3639,
+    "low": 3068,
+    "high": 4316,
+    "is_extrapolation": true,
+    "extrapolation_label": "extrapolation: later than the latest survey year (2025) in the training data"
+  },
+  "explainability": {
+    "Seed_kg_ac": {
+      "heading": "What the model generally relies on",
+      "subtitle": "across all test cases, not an explanation of this prediction",
+      "explanation": "Numbers show how much the average prediction error rises when the feature is shuffled; larger means the model relies on it more. Shows what the model relies on, not whether the reliance helps.",
+      "features": [
+        {
+          "feature": "District",
+          "importance": 7.99,
+          "ci_lo": 5.65,
+          "ci_hi": 11.24,
+          "unit": "kg/ac"
+        },
+        {
+          "feature": "Irrigation_Type",
+          "importance": 0.37,
+          "ci_lo": 0.12,
+          "ci_hi": 0.64,
+          "unit": "kg/ac"
+        }
+      ],
+      "year_not_supported": false,
+      "year_note": null
+    },
+    "Urea_kg_ac": {
+      "heading": "What the model generally relies on",
+      "subtitle": "across all test cases, not an explanation of this prediction",
+      "explanation": "Numbers show how much the average prediction error rises when the feature is shuffled; larger means the model relies on it more. Shows what the model relies on, not whether the reliance helps.",
+      "features": [
+        {
+          "feature": "Irrigation_Type",
+          "importance": 3.42,
+          "ci_lo": 1.72,
+          "ci_hi": 5.37,
+          "unit": "kg/ac"
+        },
+        {
+          "feature": "Year",
+          "importance": 2.26,
+          "ci_lo": 1.38,
+          "ci_hi": 3.17,
+          "unit": "kg/ac"
+        },
+        {
+          "feature": "District",
+          "importance": 0.84,
+          "ci_lo": 0.22,
+          "ci_hi": 1.54,
+          "unit": "kg/ac"
+        }
+      ],
+      "year_not_supported": false,
+      "year_note": null
+    },
+    "TSP_kg_ac": {
+      "heading": "What the model generally relies on",
+      "subtitle": "across all test cases, not an explanation of this prediction",
+      "explanation": "Numbers show how much the average prediction error rises when the feature is shuffled; larger means the model relies on it more. Shows what the model relies on, not whether the reliance helps.",
+      "features": [
+        {
+          "feature": "District",
+          "importance": 0.38,
+          "ci_lo": 0.13,
+          "ci_hi": 0.65,
+          "unit": "kg/ac"
+        }
+      ],
+      "year_not_supported": true,
+      "year_note": "Year: not supported"
+    },
+    "MOP_kg_ac": {
+      "heading": "What the model generally relies on",
+      "subtitle": "across all test cases, not an explanation of this prediction",
+      "explanation": "Numbers show how much the average prediction error rises when the feature is shuffled; larger means the model relies on it more. Shows what the model relies on, not whether the reliance helps.",
+      "features": [
+        {
+          "feature": "District",
+          "importance": 1.33,
+          "ci_lo": 0.9,
+          "ci_hi": 1.75,
+          "unit": "kg/ac"
+        },
+        {
+          "feature": "Irrigation_Type",
+          "importance": 0.26,
+          "ci_lo": 0.08,
+          "ci_hi": 0.45,
+          "unit": "kg/ac"
+        }
+      ],
+      "year_not_supported": false,
+      "year_note": null
+    },
+    "Labour_days_ac": {
+      "heading": "What the model generally relies on",
+      "subtitle": "across all test cases, not an explanation of this prediction",
+      "explanation": "Numbers show how much the average prediction error rises when the feature is shuffled; larger means the model relies on it more. Shows what the model relies on, not whether the reliance helps.",
+      "features": [
+        {
+          "feature": "District",
+          "importance": 3.09,
+          "ci_lo": 1.91,
+          "ci_hi": 5.07,
+          "unit": "days/ac"
+        },
+        {
+          "feature": "Irrigation_Type",
+          "importance": 0.23,
+          "ci_lo": 0.04,
+          "ci_hi": 0.49,
+          "unit": "days/ac"
+        }
+      ],
+      "year_not_supported": false,
+      "year_note": null
+    },
+    "Wage_rate": {
+      "heading": "What the model generally relies on",
+      "subtitle": "across all test cases, not an explanation of this prediction",
+      "explanation": "Numbers show how much the average prediction error rises when the feature is shuffled; larger means the model relies on it more. Shows what the model relies on, not whether the reliance helps.",
+      "features": [
+        {
+          "feature": "Year",
+          "importance": 261.16,
+          "ci_lo": 237.29,
+          "ci_hi": 289.9,
+          "unit": "Rs/day"
+        },
+        {
+          "feature": "log_prev_wage",
+          "importance": 84.11,
+          "ci_lo": 67.68,
+          "ci_hi": 105.42,
+          "unit": "Rs/day"
+        },
+        {
+          "feature": "District",
+          "importance": 22.72,
+          "ci_lo": 6.79,
+          "ci_hi": 44.35,
+          "unit": "Rs/day"
+        },
+        {
+          "feature": "Season",
+          "importance": 13.96,
+          "ci_lo": 6.0,
+          "ci_hi": 21.96,
+          "unit": "Rs/day"
+        }
+      ],
+      "year_not_supported": false,
+      "year_note": null
+    }
+  },
+  "wage_basis": {
+    "latest_year": 2025,
+    "latest_season": "Yala",
+    "elapsed_months": 6,
+    "gap_years": 0,
+    "coverage": {
+      "name": "<=12",
+      "coverage": "94.24%",
+      "N": 139,
+      "nominal": "90%"
+    }
+  },
+  "labour_share": {
+    "value": 0.41,
+    "low": 0.25,
+    "high": 0.57
+  }
+}
