@@ -4,12 +4,12 @@ import pandas as pd
 import numpy as np
 
 def export():
-    base_dir = Path(r"c:\Users\MSI\Desktop\Research\Profit Folder\profit_engine")
+    base_dir = Path(__file__).resolve().parent
     joined_df = pd.read_csv(base_dir / "joined_cost_price.csv")
     vehicles_df = pd.read_csv(base_dir / "vehicles.csv")
     ec_df = pd.read_csv(base_dir / "economic_centres.csv")
     dist_df = pd.read_csv(base_dir / "district_distances.csv")
-    prices_long_df = pd.read_csv(Path(r"c:\Users\MSI\Desktop\Research\Profit Folder\Price folder\etl\_output\master_prices_long.csv"))
+    prices_long_df = pd.read_csv(base_dir.parent / "Price folder" / "etl" / "_output" / "master_prices_long.csv")
     coc_df = pd.read_csv(base_dir.parent / "COC folder" / "data" / "processed" / "coc_model_ready.csv")
 
     # Build crop summaries for pilot joined crops
